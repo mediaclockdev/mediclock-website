@@ -58,14 +58,14 @@ foreach ([
     'logos',            /* "Our Happy Clients" — client logos sliding past, on the hero's dark */
     'reviews',          /* "EXCELLENT" + Google reviews, three to a row with arrows — straight after the clients, as social proof up front */
     // 'stats',         /* four numbers that count up — now scroll over the hero phones (the reel in hero.php) */
-    'work',             /* case studies, one wide card at a time */
+    'work',             /* case studies, one wide card at a time, moving on by itself */
     'pillars',          /* design, build, launch */
 
     // 'features',      /* three big promises, a phone each — hidden for now; remove the // to bring it back */
     'steps',            /* how it works, four steps */
-    'pricing',          /* three tiers */
+    // 'pricing',       /* three tiers — hidden for now, with the cost question in the FAQ (data/landing-v2/common.php); to bring it back, remove both // and see "Section rhythm" in landing-v2.css */
     // 'landing/reviews', /* the original page's review slider — replaced by v2's own (now under the client logos) */
-    'faq',              /* five questions */
+    'faq',              /* six questions */
     'landing/contact',  /* "Let's talk" + the quote form (#lp-quote) */
 ] as $lpSection) {
     include str_starts_with($lpSection, 'landing/')

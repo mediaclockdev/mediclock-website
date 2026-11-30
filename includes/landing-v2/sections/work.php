@@ -1,8 +1,10 @@
 <?php
 /* * Landing v2 : our work — one wide dark card per app, swiped sideways.
    The track is a native scroll-snap row, so it swipes on a phone, scrolls
-   with a trackpad and works with no JavaScript at all. landing-v2.js only
-   adds the arrows' behaviour and keeps the dots in step.
+   with a trackpad and works with no JavaScript at all. landing-v2.js adds
+   the arrows' behaviour, keeps the dots in step and moves the row on by
+   itself: data-lp2-autoplay is how long each card stays, in milliseconds
+   (remove the attribute to stop it moving).
 
    Each card: tag, name, one line, two facts, one phone screen. The next card
    peeks in at the edge so it is obvious there is more to see. */
@@ -17,7 +19,8 @@ $lpWork = $lp['v2_work'];
         <!-- <p class="lp2-section-lead" data-lp2-reveal><?= $e($lp['v2_work_lead']) ?></p> -->
     </div>
 
-    <div class="lp2-work-carousel" data-lp2-carousel>
+    <!-- <div class="lp2-work-carousel" data-lp2-carousel> -->
+    <div class="lp2-work-carousel" data-lp2-carousel data-lp2-autoplay="3000">
         <!-- the arrows sit on the current card's left and right edges, like
              build.appetiser.com.au; the dots stay under the row -->
         <div class="lp2-work-stage">

@@ -18,7 +18,7 @@
      .lp2-work       white          case studies — dark cards, swiped sideways
      .lp2-features   white          three big promises, a phone each
      .lp2-steps      grey           how it works — four steps on a line
-     .lp2-pricing    white          three tiers, the popular one dark
+     .lp2-pricing    white          three tiers, the popular one dark (hidden for now)
      .lp-reviews     grey           the original page's review slider
      .lp2-faq        white          five questions, title beside the list
      .lp-contact     dark           the original page's "Let's talk" + form
@@ -1136,7 +1136,7 @@ p.lp2-section-lead {
   );
 }
 p.lp2-case-tag {
-  margin: 0 0 14px;
+  margin: 0 0 8px;
   font-size: 1rem;  /* was 0.875rem */
   font-weight: 700;
   letter-spacing: 0.1em;
@@ -2574,11 +2574,13 @@ p.lp2-faq-call {
      work        grey   (cards dark)
      pillars     white  (cards grey, their tiles white)
      steps       grey
-     pricing     white  (cards white with a hairline and soft shadow, the popular one dark)
-     faq         grey
+     faq         white  (was grey, while pricing sat between it and steps)
      contact     dark
-   Reviews moving up flipped work → pricing; the rules below set those
-   four (the per-section values earlier in the file are the old order).
+   Pricing is hidden for now (page.php). With it back after steps it is
+   white, so FAQ goes back to grey: delete the two FAQ rules below.
+   Reviews moving up flipped work → pricing, and hiding pricing flipped
+   FAQ; the rules below set those (the per-section values earlier in the
+   file are the old order).
    With "features" back in (after pillars), flip everything below it.
    ------------------------------------------------------------ */
 .lp2-main .lp-reviews,
@@ -2612,6 +2614,14 @@ p.lp2-faq-call {
 }
 .lp2-main .lp2-price:not(.is-popular) {
   box-shadow: 0 10px 30px -12px rgba(15, 28, 34, 0.14);
+}
+/* FAQ, while pricing is hidden: white, so it does not run into the grey
+   steps above — and its plus circles grey, as white ones would not show */
+.lp2-main .lp2-faq {
+  background: #fff;
+}
+.lp2-main .lp2-faq-icon {
+  background: var(--lp-grey);
 }
 
 /* ------------------------------------------------------------

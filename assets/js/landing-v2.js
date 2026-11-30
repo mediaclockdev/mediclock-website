@@ -130,7 +130,7 @@
   /* * Carousels (Our work) — each row is native scroll-snap, so swiping and
      trackpads already work. This wires the arrows to step one card at a
      time, keeps the dots on the card in view, and greys out an arrow at
-     either end. */
+     either end. With data-lp2-autoplay it also moves on by itself (below). */
   document.querySelectorAll("[data-lp2-carousel]").forEach(function (root) {
     const track = root.querySelector("[data-lp2-track]"),
       cards = track ? track.children : [],
@@ -166,11 +166,95 @@
       track.scrollTo({ left: (current() + delta) * step() });
     }
 
-    if (prev) prev.addEventListener("click", function () { go(-1); });
-    if (next) next.addEventListener("click", function () { go(1); });
+    /* * Autoplay — every data-lp2-autoplay milliseconds the row moves on one
+       card, and from the last card back to the first. The wait restarts
+       whenever the row moves, so each card gets its full time, and is twice
+       as long after a visitor swipes or uses an arrow. It holds still while
+       - the row is off screen, or the tab is in the background
+       - a finger is on it
+       - the mouse is over one of its buttons, so none moves as it is clicked
+         (not the whole row: it fills the screen, so it would hardly ever move)
+       - keyboard focus is inside it, or the quote pop-up is open
+       and never runs for visitors who ask for reduced motion. */
+    const delay = parseInt(root.getAttribute("data-lp2-autoplay"), 10) || 0,
+      autoplay = delay > 0 && cards.length > 1 && "IntersectionObserver" in window,
+      reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)"),
+      canHover = window.matchMedia("(hover: hover)");
+    let timer = 0, wait = delay, onScreen = false, held = false, keyboard = false;
+
+    function schedule() {
+      if (!autoplay) return;
+      clearTimeout(timer);
+      if (onScreen) timer = setTimeout(tick, wait);
+    }
+    function blocked() {
+      return held || document.hidden || reduceMotion.matches ||
+        document.documentElement.classList.contains("lp2-modal-lock") ||
+        (keyboard && root.contains(document.activeElement)) ||
+        /* touch screens keep :hover on the last thing tapped, so mouse only */
+        (canHover.matches && root.querySelector("button:hover"));
+    }
+    function tick() {
+      if (!blocked()) {
+        wait = delay;
+        if (current() >= cards.length - 1) track.scrollTo({ left: 0 });
+        else go(1);
+      }
+      schedule();
+    }
+    /* the visitor took over: give them longer before it moves again */
+    function handled() {
+      wait = delay * 2;
+      schedule();
+    }
+
+    if (autoplay) {
+      new IntersectionObserver(function (entries) {
+        /* the share showing, not isIntersecting: some browsers set that as
+           soon as any of the row shows, whatever the threshold */
+        onScreen = entries[entries.length - 1].intersectionRatio >= 0.29;
+        schedule();
+      }, { threshold: 0.3 }).observe(track);
+
+      /* the screens load lazily, only once their card is scrolled to, so a
+         card could slide in with its phone missing: load them all when the
+         row is nearly on screen */
+      const preload = new IntersectionObserver(function (entries) {
+        if (!entries[entries.length - 1].isIntersecting) return;
+        root.querySelectorAll('img[loading="lazy"]').forEach(function (img) {
+          img.loading = "eager";
+        });
+        preload.disconnect();
+      }, { rootMargin: "800px 0px" });
+      preload.observe(root);
+
+      /* touch events, not pointer ones: a pointer is cancelled as soon as a
+         swipe starts scrolling, while the finger is still down */
+      track.addEventListener("touchstart", function () {
+        held = true;
+      }, { passive: true });
+      ["touchend", "touchcancel"].forEach(function (type) {
+        track.addEventListener(type, function (e) {
+          held = e.touches.length > 0;
+          handled();
+        }, { passive: true });
+      });
+      track.addEventListener("wheel", function (e) {
+        if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) handled();
+      }, { passive: true });
+
+      /* focus only counts when it came from the keyboard: a clicked button
+         keeps its focus too, and would stop the row for good */
+      document.addEventListener("keydown", function () { keyboard = true; }, true);
+      document.addEventListener("pointerdown", function () { keyboard = false; }, true);
+    }
+
+    if (prev) prev.addEventListener("click", function () { go(-1); handled(); });
+    if (next) next.addEventListener("click", function () { go(1); handled(); });
 
     let ticking = false;
     track.addEventListener("scroll", function () {
+      schedule();
       if (ticking) return;
       ticking = true;
       requestAnimationFrame(function () {

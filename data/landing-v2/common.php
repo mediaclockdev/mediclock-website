@@ -107,15 +107,30 @@ return [
        'mockup' = a finished phone mockup with its own frame (transparent PNG
        from the designer, saved as 600px-wide WebP in assets/images/landing-v2/work/):
        [src, width, height, alt]. It wins over 'screen', which is kept
-       commented out so a card can go back to the CSS-framed screenshot. */
+       commented out so a card can go back to the CSS-framed screenshot.
+       Trim the PNG to the phone's edge first, so every phone is the same size
+       on its card. Give a replacement a new file name (hazcom-2.webp):
+       browsers keep images for a year (.htaccess), so reusing a name leaves
+       returning visitors on the old picture.
+       The cards show in this order; the first is the one people see first. */
     'v2_work' => [
+        [
+            'tag'   => 'Consumer · Subscriptions',
+            'name'  => 'Photo Storage App',
+            'line'  => 'Upload, sort and share photos, with credits and subscriptions built in.',
+            'facts' => [['iOS + Android', 'Platforms'], ['In-app', 'Purchases']],
+            // 'screen' => 'landing-v2/phones/screen-6.webp',
+            // 'mockup' => ['landing-v2/work/audiotag.webp', 600, 1239, 'Audiotag app — credit usage and subscription details'],
+            'mockup' => ['landing-v2/work/audiotag-2.webp', 600, 1217, 'Audiotag app — credit usage and subscription details'],
+        ],
         [
             'tag'   => 'Mining · Safety',
             'name'  => 'Mining Safety App',
             'line'  => 'Field crews report hazards from site. Management sees them the same minute.',
             'facts' => [['Mobile + web', 'Platforms'], ['Real-time', 'Site visibility']],
             // 'screen' => 'landing-v2/phones/screen-2.webp',
-            'mockup' => ['landing-v2/work/hazcom.webp', 600, 1233, 'Hazcom mining safety app — hazard history with report counts'],
+            // 'mockup' => ['landing-v2/work/hazcom.webp', 600, 1233, 'Hazcom mining safety app — hazard history with report counts'],
+            'mockup' => ['landing-v2/work/hazcom-2.webp', 600, 1230, 'Mining safety app — hazard report with total and active hazards'],
         ],
         [
             'tag'   => 'Property · Field teams',
@@ -123,7 +138,8 @@ return [
             'line'  => 'Photos and notes captured on site, finished inspection reports sent from the phone.',
             'facts' => [['iOS + Android', 'Platforms'], ['Instant', 'Report sharing']],
             // 'screen' => 'landing-v2/phones/screen-3.webp',
-            'mockup' => ['landing-v2/work/total-inspections.webp', 600, 1223, 'Total Inspections app — inspector home screen'],
+            // 'mockup' => ['landing-v2/work/total-inspections.webp', 600, 1223, 'Total Inspections app — inspector home screen'],
+            'mockup' => ['landing-v2/work/total-inspections-2.webp', 600, 1232, 'Total Inspections app — inspector home screen with inspections in progress'],
         ],
         [
             'tag'   => 'Marketplace',
@@ -131,7 +147,8 @@ return [
             'line'  => 'Owners list, renters book and pay — the whole rental in one app.',
             'facts' => [['Mobile + web', 'Platforms'], ['In-app', 'Bookings & payments']],
             // 'screen' => 'landing-v2/phones/screen-5.webp',
-            'mockup' => ['landing-v2/work/rent-anything.webp', 600, 1233, 'Rent Anything marketplace app — browse categories and featured rentals'],
+            // 'mockup' => ['landing-v2/work/rent-anything.webp', 600, 1233, 'Rent Anything marketplace app — browse categories and featured rentals'],
+            'mockup' => ['landing-v2/work/rent-anything-2.webp', 600, 1214, 'Rent Anything marketplace app — browse categories and featured rentals'],
         ],
         [
             'tag'   => 'Retail · Orders',
@@ -148,14 +165,6 @@ return [
             'facts' => [['iOS + Android', 'Platforms'], ['Wearables', 'Watch data sync']],
             // 'screen' => 'landing-v2/phones/screen-1.webp',
             'mockup' => ['landing-v2/work/zehra.webp', 600, 1225, 'Health care app — cycle phase and symptoms recorded today'],
-        ],
-        [
-            'tag'   => 'Consumer · Subscriptions',
-            'name'  => 'Photo Storage App',
-            'line'  => 'Upload, sort and share photos, with credits and subscriptions built in.',
-            'facts' => [['iOS + Android', 'Platforms'], ['In-app', 'Purchases']],
-            // 'screen' => 'landing-v2/phones/screen-6.webp',
-            'mockup' => ['landing-v2/work/audiotag.webp', 600, 1239, 'Audiotag app — credit usage and subscription details'],
         ],
     ],
     'v2_work_foot' => 'Mining, property, healthcare, retail and more. What are you building?',
@@ -187,7 +196,7 @@ return [
         ['Launch',   'Submitted to both stores.',        'Live on iOS & Android'],
     ],
 
-    /* ---- Pricing ----------------------------------------------------- */
+    /* ---- Pricing — section hidden for now (commented out in page.php) -- */
     /* The tiers themselves — names, prices, features, timings — are read
        from 'pricing' in data/landing/common.php, so a price change there
        reaches the original ad pages and this one together. */
@@ -241,7 +250,7 @@ return [
     'form_lead' => 'Share your idea and we’ll call you back within 4 business hours.',
 
     /* ---- FAQ --------------------------------------------------------- */
-    /* The cost answer matches the $4,999 / $9,999 pricing cards;
+    /* The cost answer (hidden for now) matches the $4,999 / $9,999 pricing cards;
        the original page's FAQ still quotes $8,000 / $15,000. */
     // 'v2_faq_kicker' => 'Good Questions,',
     // 'v2_faq_title'  => 'Straight Answers.',
@@ -257,11 +266,13 @@ return [
         ['What happens after launch?', '1–3 months of support is included, then an optional monthly plan.'],
     ],
     */
-    /* Seven, as on the original page: full questions, each answered in two
-       or three plain sentences. Prices, timings and support match the
-       pricing cards ('pricing' in data/landing/common.php). */
+    /* Six (seven with the cost question, hidden along with the pricing
+       section): full questions, each answered in two or three plain
+       sentences. Timings and support match the pricing cards ('pricing' in
+       data/landing/common.php). */
     'v2_faq'        => [
-        ['How much does an app cost?', 'Our MVP Launch package starts from $4,999 and our Full Product package from $9,999, both for iOS and Android. The final price depends on the screens and features you need. After a free call, we send you a fixed written quote within 3 business days.'],
+        /* hidden with the pricing section (page.php) — remove the // to bring it back */
+        // ['How much does an app cost?', 'Our MVP Launch package starts from $4,999 and our Full Product package from $9,999, both for iOS and Android. The final price depends on the screens and features you need. After a free call, we send you a fixed written quote within 3 business days.'],
         ['How long does it take to build an app?', 'An MVP usually takes 6–8 weeks and a full product 10–14 weeks. You get the delivery dates in writing before you commit, and a demo build on your phone every week.'],
         ['Is my app idea safe with you?', 'Yes. We sign a Non-Disclosure Agreement before you share any details, and it stays in place for the whole project.'],
         ['Can you add payments and connect our other systems?', 'Yes. We integrate Stripe, PayPal, Apple Pay and Google Pay, as well as maps, messaging, CRMs, accounting software and any system with an API.'],
