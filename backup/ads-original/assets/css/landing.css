@@ -1,0 +1,1872 @@
+/* ============================================================
+   landing.css
+   Advertisement landing pages only
+   (/mobile-app-development-perth/, /mobile-app-development-melbourne/).
+
+   Loaded after main.css, which supplies the shared slider layout the project,
+   review and technology strips are built on. Every selector here is either
+   namespaced .lp- or scoped under .lp-body, so nothing in this file can reach
+   the main site or the custom-software ad pages, and nothing there can reach
+   these pages.
+
+   Band order, top to bottom:
+     .lp-hero        dark    headline + showreel
+     .lp-strip       orange  four proof figures
+     .lp-logos       white   trusted by (marquee)
+     .lp-projects    white   case studies
+     .lp-reviews     grey    client feedback
+     .lp-platforms   dark    what we build
+     .lp-categories  grey    what kind of app + CTA panel
+     .lp-trust       dark    why businesses trust what we build
+     .lp-roadmap     white   how it works
+     .lp-pricing     grey    what an app costs
+     .lp-tech-band   white   technologies
+     .lp-faq         grey    questions
+     .lp-contact     dark    closing CTA + the quote form
+     .lp-footer      near-black legal line
+   ============================================================ */
+
+:root {
+  --lp-dark: #192b34;
+  --lp-dark-2: #1f333c;
+  --lp-orange: #f15a26;
+  --lp-orange-dark: #d64816;
+  --lp-grey: #eef1f2;
+  --lp-line: #dde3e6;
+  --lp-ink: #192b34;
+  --lp-muted: #3a4a52;
+  --lp-muted-light: rgba(255, 255, 255, 0.78);
+  --lp-footer: #0f1c22;
+  --lp-radius: 16px;
+  /* the live page's own rhythm, kept as it was */
+  --lp-section-y: 24px;
+}
+
+/* ------------------------------------------------------------
+   Shell
+   ------------------------------------------------------------ */
+html {
+  overflow-x: clip;
+}
+.lp-body {
+  margin: 0;
+  background: #fff;
+  color: var(--lp-ink);
+  font-family: "Plus Jakarta Sans", var(--font-body);
+  line-height: 1.6;
+  overflow-x: clip;
+  width: 100%;
+}
+.lp-main {
+  width: 100%;
+  overflow-x: clip;
+}
+@supports not (overflow-x: clip) {
+  html,
+  .lp-body,
+  .lp-main {
+    overflow-x: hidden;
+  }
+}
+.lp-container {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+.lp-section {
+  padding: var(--lp-section-y) 0;
+  background: #fff;
+}
+.lp-section--grey {
+  background: var(--lp-grey);
+}
+.lp-section--dark {
+  background: var(--lp-dark);
+  color: #fff;
+}
+.lp-center {
+  display: flex;
+  justify-content: center;
+}
+
+/* Lists: these pages are built from lists, and none of them want bullets.
+   Deliberately NOT written as `.lp-body ul` — that is specificity (0,1,1) and
+   would outrank every single-class .lp-* rule below it, silently killing the
+   margins they set on a <ul> or <ol>. At element specificity (0,0,1) the
+   components win, which is what we want. landing.css only ever loads on these
+   two pages, so a bare element selector here cannot reach the main site. */
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ------------------------------------------------------------
+   Type
+   ------------------------------------------------------------ */
+.lp-body h1,
+.lp-body h2,
+.lp-body h3 {
+  margin: 0;
+  font-family: inherit;
+  letter-spacing: -0.01em;
+}
+/* main.css sets `p { color: var(--muted) }` on the bare element. A paragraph
+   that is meant to take its colour from the band it sits on never would —
+   inheritance always loses to a direct rule — so the default is reset here and
+   the muted paragraphs below each set their own colour explicitly. */
+.lp-body p {
+  margin: 0;
+  color: inherit;
+}
+.lp-section-title {
+  font-size: clamp(2rem, 3.4vw, 2.75rem);
+  line-height: 1.15;
+  font-weight: 800;
+  color: inherit;
+  text-align: left;
+}
+.lp-section-lead {
+  margin-top: 15px;
+  /* max-width: 680px; */
+  font-size: 1.1875rem;
+  line-height: 1.6;
+  color: var(--lp-muted);
+  text-align: left;
+}
+.lp-section--dark .lp-section-lead {
+  color: var(--lp-muted-light);
+}
+.lp-kicker {
+  margin: 0 0 5px;
+  font-size: 1.275rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #4a5a62;
+}
+.lp-kicker--orange {
+  color: var(--lp-orange);
+}
+.lp-section--dark .lp-kicker--orange {
+  color: var(--lp-orange) !important;
+}
+
+/* Section head — title block on the left, an optional action on the right */
+.lp-section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.lp-section-head--stacked {
+  display: block;
+}
+/* .lp-section-head > div {
+  max-width: 880px;
+} */
+.lp-head-link {
+  padding: 10px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-weight: 700;
+  font-size: 1.0625rem;
+  color: var(--lp-ink);
+  cursor: pointer;
+}
+.lp-head-link:hover {
+  color: var(--lp-orange);
+}
+
+/* ------------------------------------------------------------
+   Buttons
+   ------------------------------------------------------------ */
+.lp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  /* 44px minimum tap target on every one of these */
+  min-height: 44px;
+  padding: 16px 26px;
+  border: 0;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+.lp-btn-primary {
+  background: #fff;
+  color: var(--lp-dark);
+}
+.lp-btn-primary:hover,
+.lp-btn-primary:focus-visible {
+  background: #f4f6f8;
+  color: var(--lp-dark);
+  transform: translateY(-2px);
+}
+.lp-btn-ghost {
+  background: transparent;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+.lp-btn-ghost:hover,
+.lp-btn-ghost:focus-visible {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+.lp-btn-dark {
+  background: var(--lp-dark);
+  color: #fff;
+}
+.lp-btn-dark:hover,
+.lp-btn-dark:focus-visible {
+  background: var(--lp-dark-2);
+  color: #fff;
+}
+.lp-btn-block {
+  width: 100%;
+}
+
+/* ------------------------------------------------------------
+   Header — logo, phone and one CTA. No nav: see includes/landing/header.php
+   ------------------------------------------------------------ */
+.lp-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: #ffffff;
+  border-bottom: 1px solid var(--lp-line);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+.lp-header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+.lp-logo img {
+  display: block;
+  width: auto;
+  height: 38px;
+}
+.lp-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: nowrap;
+  justify-content: flex-end;
+}
+.lp-header-phone {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--lp-ink);
+  font-weight: 700;
+  font-size: 1.095rem;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color 0.2s ease;
+}
+.lp-header-phone svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  color: var(--lp-orange);
+  transition: transform 0.2s ease;
+}
+.lp-header-phone:hover,
+.lp-header-phone:focus-visible {
+  color: var(--lp-orange);
+  text-decoration: none;
+}
+.lp-header-phone:hover svg {
+  transform: scale(1.08);
+}
+@media (max-width: 991.98px) {
+  .lp-header-phone--landline {
+    display: none;
+  }
+}
+.lp-header-cta {
+  padding: 12px 20px;
+  font-size: 0.9375rem;
+  border-radius: 8px;
+}
+
+/* ------------------------------------------------------------
+   Hero
+   ------------------------------------------------------------ */
+.lp-hero {
+  background: var(--lp-dark);
+  color: #fff;
+}
+.lp-hero-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 48px;
+  align-items: center;
+  padding-top: 24px;
+  padding-bottom: 24px;
+}
+.lp-hero-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  /* each child already carries its own margin-free spacing via the gap */
+  align-items: flex-start;
+}
+.lp-hero-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.lp-hero-badge span {
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 50%;
+  background: var(--lp-orange);
+}
+.lp-hero h1 {
+  font-size: clamp(2.25rem, 4.6vw, 3.5rem);
+  line-height: 1.08;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.lp-hero-city {
+  color: var(--lp-orange);
+}
+.lp-hero-lead {
+  max-width: 540px;
+  font-size: 1.25rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.82);
+}
+.lp-hero-ctas {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.lp-hero-ctas .lp-btn {
+  padding: 18px 28px;
+  font-size: 1.125rem;
+}
+.lp-hero-ticks {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  font-size: 1.075rem;
+  color: rgba(255, 255, 255, 0.75);
+}
+.lp-hero-ticks li::before {
+  content: "✓ ";
+  color: var(--lp-orange);
+  font-weight: 700;
+}
+.lp-hero-media {
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--lp-dark-2);
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.4);
+}
+.lp-hero-media video,
+.lp-hero-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  /* the showreel is 16:9; the box follows it rather than letterboxing */
+  aspect-ratio: 4/3;
+  object-fit: cover;
+}
+
+/* ------------------------------------------------------------
+   Proof strip
+   ------------------------------------------------------------ */
+.lp-strip {
+  background: var(--lp-orange);
+  color: var(--lp-grey);
+}
+.lp-strip-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 24px;
+  padding-top: 18px;
+  padding-bottom: 18px;
+  text-align: center;
+}
+.lp-strip-item strong {
+  display: block;
+  font-size: 2.05rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+.lp-strip-item span {
+  font-size: 1.075rem;
+  font-weight: 600;
+}
+
+/* ------------------------------------------------------------
+   Trusted by — the endless logo row.
+   .lp-marquee is the window; the track inside holds the client list twice and
+   slides left by exactly half its own width, so the instant the animation
+   loops the second copy is already where the first began and the seam is
+   invisible. The duration is set from the distance, not picked by eye: half
+   the track is 12 logos x 242px = 2904px at roughly 85px per second.
+   ------------------------------------------------------------ */
+.lp-logos {
+  padding: 24px 0 0;
+  background: #fff;
+}
+.lp-logos .lp-section-head {
+  margin-bottom: 24px;
+}
+.lp-logos .lp-kicker {
+  text-align: left;
+  margin-bottom: 20px;
+}
+.lp-marquee {
+  overflow: hidden;
+}
+.lp-marquee-track {
+  display: flex;
+  /* max-content, or the flex line would shrink to the window and the halves
+     would stop being equal — which is what -50% depends on */
+  width: max-content;
+  animation: lp-marquee-scroll 34s linear infinite;
+}
+.lp-marquee-track li {
+  flex: 0 0 auto;
+  width: 210px;
+  height: 150px;
+  padding: 6px;
+  margin-right: 32px;
+}
+.lp-marquee-track img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  /* the tiles are 335x209 artwork; contain letterboxes rather than crops */
+  object-fit: contain;
+  border-radius: 12px;
+}
+/* stop it while someone is looking at a particular client */
+.lp-marquee:hover .lp-marquee-track,
+.lp-marquee:focus-within .lp-marquee-track {
+  animation-play-state: paused;
+}
+@keyframes lp-marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ------------------------------------------------------------
+   Case studies
+   ------------------------------------------------------------ */
+/* These cards are the slides themselves (class="mc-slide lp-project"), so the
+   track's default align-items: stretch already makes every card in the row the
+   same height — as long as none of them sets its own height. A `height: 100%`
+   here would opt the card out of stretching and hand the row back its
+   staircase, so neither this card nor .lp-review sets one. */
+.lp-project {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--lp-line);
+  border-radius: var(--lp-radius);
+  overflow: hidden;
+  background: #fff;
+}
+.lp-project-media {
+  background: var(--lp-grey);
+}
+.lp-project-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 800 / 643;
+}
+.lp-project-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 28px;
+}
+.lp-project-tag {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #8a4a0e;
+}
+.lp-project h3 {
+  font-size: 1.575rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.lp-project-text {
+  font-size: 1.075rem;
+  line-height: 1.5;
+  color: var(--lp-muted);
+}
+.lp-projects-foot {
+  display: flex;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+/* ------------------------------------------------------------
+   Platforms — five across, title / copy / picture
+   ------------------------------------------------------------ */
+.lp-platform-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 20px;
+}
+.lp-platform {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 28px 24px;
+  background: var(--lp-dark);
+  border: 1px solid var(--lp-line);
+  border-radius: var(--lp-radius);
+}
+.lp-platform h3 {
+  font-size: 1.575rem;
+  font-weight: 700;
+  color: var(--lp-orange);
+}
+.lp-platform p {
+  font-size: 1.075rem;
+  line-height: 1.5;
+  /* color: var(--lp-muted); */
+  color: var(--lp-grey);
+}
+/* pushed to the bottom so every picture in the row lines up however long the
+   copy above it runs */
+.lp-platform-media {
+  margin-top: auto;
+  padding-top: 18px;
+}
+.lp-platform-media img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+}
+
+/* ------------------------------------------------------------
+   Categories + closing CTA panel
+   ------------------------------------------------------------ */
+.lp-category-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+.lp-category {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 28px 24px;
+  background: #fff;
+  border-radius: var(--lp-radius);
+}
+.lp-category-icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  background: var(--lp-dark);
+  color: var(--lp-orange);
+}
+.lp-category-icon svg {
+  width: 26px;
+  height: 26px;
+}
+.lp-category h3 {
+  font-size: 1.475rem;
+  font-weight: 700;
+}
+.lp-category p {
+  font-size: 1.075rem;
+  line-height: 1.5;
+  color: var(--lp-muted);
+}
+.lp-cta-panel {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-top: 32px;
+  padding: 32px;
+  border-radius: var(--lp-radius);
+  background: var(--lp-dark);
+  color: #fff;
+}
+.lp-cta-panel-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  border-radius: 14px;
+  background: var(--lp-grey);
+}
+.lp-cta-panel-icon svg {
+  width: 40px;
+  height: 40px;
+}
+.lp-cta-panel-icon svg path {
+  fill: var(--lp-dark);
+}
+.lp-cta-panel-content {
+  flex: 1 1 320px;
+}
+.lp-cta-panel-content h2 {
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+.lp-cta-panel-content p {
+  margin-top: 6px;
+  color: var(--lp-muted-light);
+}
+.lp-cta-panel-action {
+  flex: none;
+}
+
+/* ------------------------------------------------------------
+   Why businesses trust what we build
+   ------------------------------------------------------------ */
+.lp-trust-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 350px), 1fr));
+  gap: 20px;
+}
+.lp-trust-card {
+  display: flex;
+  gap: 16px;
+  padding: 28px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.06);
+}
+.lp-trust-card > div {
+  min-width: 0;
+  flex: 1;
+}
+.lp-trust-card svg {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  color: var(--lp-orange);
+}
+.lp-trust-card h3 {
+  font-size: 1.575rem;
+  font-weight: 700;
+}
+.lp-trust-card p {
+  margin-top: 6px;
+  font-size: 1.075rem;
+  line-height: 1.5;
+  color: var(--lp-muted-light);
+}
+.lp-trust-call {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-top: 20px;
+  padding: 28px 32px;
+  border-radius: 14px;
+  background: var(--lp-orange);
+  color: var(--lp-grey);
+}
+.lp-trust-call p {
+  font-size: 1.3125rem;
+  font-weight: 800;
+}
+
+/* ------------------------------------------------------------
+   How it works
+   ------------------------------------------------------------ */
+.lp-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+.lp-step {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 20px;
+  border-top: 4px solid var(--lp-orange);
+}
+.lp-step-num {
+  font-size: 2.5rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--lp-dark);
+}
+.lp-step h3 {
+  font-size: 1.575rem;
+  font-weight: 700;
+}
+.lp-step p {
+  font-size: 1.075rem;
+  line-height: 1.5;
+  color: var(--lp-muted);
+}
+
+/* ------------------------------------------------------------
+   Pricing
+   ------------------------------------------------------------ */
+.lp-price-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 24px;
+  align-items: stretch;
+}
+.lp-price {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 36px;
+  border-radius: 18px;
+  background: #fff;
+}
+.lp-price.lp-is-popular {
+  background: var(--lp-dark);
+  color: #fff;
+}
+.lp-price-flag {
+  position: absolute;
+  top: -14px;
+  left: 36px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--lp-orange);
+  color: var(--lp-dark);
+  font-size: 0.8125rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.lp-price h3 {
+  font-size: 1.575rem;
+  font-weight: 700;
+}
+.lp-price-blurb {
+  font-size: 1.075rem;
+  color: var(--lp-muted);
+}
+.lp-is-popular .lp-price-blurb {
+  color: var(--lp-muted-light);
+}
+.lp-price-figure span {
+  display: block;
+  font-size: 0.9375rem;
+  color: var(--lp-muted);
+}
+.lp-is-popular .lp-price-figure span {
+  color: var(--lp-muted-light);
+}
+.lp-price-figure strong {
+  display: block;
+  font-size: 2.75rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+.lp-is-popular .lp-price-figure strong {
+  color: var(--lp-orange);
+}
+.lp-price-features {
+  display: grid;
+  gap: 10px;
+  font-size: 1.075rem;
+  line-height: 1.5;
+  color: #2a3a42;
+}
+.lp-is-popular .lp-price-features {
+  color: rgba(255, 255, 255, 0.88);
+}
+.lp-price-features li {
+  position: relative;
+  padding-left: 26px;
+}
+.lp-price-features li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--lp-orange);
+  font-weight: 800;
+}
+/* margin-top:auto pins the timing to the bottom, so it lines up across the
+   three cards however many features each one lists */
+.lp-price-timing {
+  margin-top: auto;
+  font-size: 1.075rem;
+  font-weight: 700;
+  color: var(--lp-ink);
+}
+.lp-is-popular .lp-price-timing {
+  color: #fff;
+}
+.lp-price-foot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 20px;
+  margin-top: 48px;
+}
+.lp-price-foot p {
+  font-size: 1rem;
+  color: var(--lp-muted);
+}
+
+/* ------------------------------------------------------------
+   Technologies — the shared paged slider (.mc-slider comes from main.css and
+   is driven by main.js); only the band around it is styled here
+   ------------------------------------------------------------ */
+.lp-tech-band .mc-slider {
+  margin-top: 8px;
+}
+.lp-tech-slide {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.lp-tech-slide img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+.lp-tech-band .mc-slider-dots {
+  color: var(--lp-dark);
+}
+
+/* ------------------------------------------------------------
+   Reviews
+   ------------------------------------------------------------ */
+.lp-reviews-note {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--lp-muted);
+}
+.lp-section--dark .lp-reviews-note {
+  color: rgba(255, 255, 255, 0.9);
+}
+.lp-review {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  /* no height here on purpose — see .lp-project above */
+  /* tighter top and bottom than sides: 16px / 22px on desktop,
+     easing down to 12px / 18px on phones */
+  padding: clamp(12px, 1.1vw, 16px) clamp(18px, 1.6vw, 22px);
+  border-radius: var(--lp-radius);
+  background: #fff;
+}
+.lp-review-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  /* fits a two-line name plus the date, so a reviewer whose name wraps does
+     not push their stars and review text out of line with the cards beside it */
+  min-height: 62px;
+}
+.lp-review-head img {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.lp-review-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+/* 1.6 from the body is too airy for a name that wraps onto two lines, and the
+   two lines read as separate items rather than one name */
+.lp-review-info strong {
+  font-size: 1.075rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.lp-review-when {
+  margin-top: 2px;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: var(--lp-muted);
+}
+.lp-review-g-icon {
+  margin-left: auto;
+  flex: none;
+  line-height: 0;
+}
+.lp-review-stars {
+  color: #b85f0a;
+  font-size: 1.125rem;
+  letter-spacing: 2px;
+}
+/* The body is exactly seven lines tall, open or closed. Closed, the paragraph
+   is clamped to those seven lines; open, the clamp comes off and the box
+   scrolls instead — so "Read more" reveals the rest of a long review without
+   the card growing past the row and overflowing the slider. */
+.lp-review-body {
+  max-height: calc(7 * 1.65rem);
+  overflow: hidden;
+}
+.lp-review.is-open .lp-review-body {
+  overflow-y: auto;
+  /* don't hand the scroll on to the page once the review hits its end */
+  overscroll-behavior: contain;
+}
+.lp-review-body p {
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--lp-muted);
+  /* clamped rather than truncated: the whole review stays in the DOM, so
+     find-in-page and screen readers still reach it. Without this one
+     thirteen-line Google review sets the height of the entire row. */
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 7;
+  line-clamp: 7;
+  overflow: hidden;
+}
+.lp-review.is-open .lp-review-body p {
+  -webkit-line-clamp: unset;
+  line-clamp: unset;
+  overflow: visible;
+}
+.lp-review-body:focus-visible {
+  outline: 2px solid var(--lp-orange);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+/* landing.js swaps the label and toggles .is-open on the card */
+.lp-review-more {
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 6px 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--lp-orange);
+  cursor: pointer;
+}
+.lp-review-more:hover,
+.lp-review-more:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+/* Dark theme review cards */
+.lp-section--dark .lp-review {
+  background: var(--lp-dark-2);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #fff;
+}
+.lp-section--dark .lp-review-info strong {
+  color: #fff;
+}
+.lp-section--dark .lp-review-when {
+  color: rgba(255, 255, 255, 0.6);
+}
+.lp-section--dark .lp-review-stars {
+  color: var(--lp-orange);
+}
+.lp-section--dark .lp-review-body p {
+  color: rgba(255, 255, 255, 0.88);
+}
+.lp-section--dark .lp-review-more {
+  color: var(--lp-orange);
+}
+
+/* ------------------------------------------------------------
+   FAQ — deliberately unchanged. These rules are carried over from the
+   previous stylesheet exactly as they were, so the section the client signed
+   off on still renders identically.
+   ------------------------------------------------------------ */
+/* The FAQ section now uses the same .lp-section wrapper as everything else.
+   .lp-band-light / .lp-band-dark are kept because nothing else should silently
+   break if a template still carries them. */
+.lp-band-light,
+.lp-band-dark {
+  padding: var(--lp-section-y) 0;
+}
+.lp-band-light {
+  background: var(--lp-grey);
+}
+.lp-band-dark {
+  background: var(--lp-dark);
+  color: #fff;
+}
+
+.lp-faq {
+  background: inherit;
+}
+.lp-section--grey.lp-faq {
+  background: var(--lp-grey);
+}
+/* a narrower measure than the rest of the page: a question and its answer are
+   one column of prose, and full width would run them to 1160px */
+.lp-faq .lp-container {
+  max-width: 920px;
+}
+.lp-faq .lp-section-head {
+  margin-bottom: 32px;
+}
+/* the rule above the first question closes the list off at the top, so it
+   reads as a set rather than a stack of loose rows */
+.lp-faq-list {
+  display: grid;
+  border-top: 1px solid var(--lp-line);
+}
+.lp-faq-item {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--lp-line);
+}
+.lp-faq-item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  /* 44px minimum tap target on the whole row */
+  min-height: 44px;
+  padding: 16px 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--lp-ink);
+  cursor: pointer;
+  list-style: none;
+}
+/* Safari draws its own triangle unless this is removed */
+.lp-faq-item summary::-webkit-details-marker {
+  display: none;
+}
+.lp-faq-item summary:focus-visible {
+  outline: 2px solid var(--lp-orange);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+.lp-faq-item p {
+  margin: 0 0 18px;
+  /* clear of the toggle so the answer lines up under the question text */
+  padding-right: 34px;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--lp-muted);
+}
+/* a plus drawn from two bars, turned 45deg into a cross when the answer opens */
+.lp-faq-toggle {
+  position: relative;
+  flex: 0 0 18px;
+  width: 18px;
+  height: 18px;
+  transition: transform 0.2s ease;
+}
+.lp-faq-toggle::before,
+.lp-faq-toggle::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 3px;
+  margin-top: -1.5px;
+  border-radius: 2px;
+  background: var(--lp-orange);
+}
+.lp-faq-toggle::after {
+  transform: rotate(90deg);
+}
+.lp-faq-item[open] .lp-faq-toggle {
+  transform: rotate(45deg);
+}
+
+/* ------------------------------------------------------------
+   Closing CTA + quote form
+   ------------------------------------------------------------ */
+.lp-contact {
+  background: var(--lp-dark);
+  color: #fff;
+}
+.lp-contact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr));
+  gap: 48px;
+  align-items: center;
+  padding-top: 24px;
+  padding-bottom: 24px;
+}
+.lp-contact-copy h2 {
+  font-size: clamp(2.25rem, 4vw, 3.25rem);
+  line-height: 1.1;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.lp-contact-copy h2 span {
+  display: block;
+  color: var(--lp-orange);
+}
+.lp-contact-lead {
+  margin-top: 20px;
+  font-size: 1.1875rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.8);
+}
+.lp-contact-phone {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 20px;
+  min-height: 44px;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #fff;
+  text-decoration: none;
+}
+.lp-contact-phone svg {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  color: var(--lp-orange);
+}
+.lp-contact-address {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  text-decoration: none;
+}
+.lp-contact-address svg {
+  width: 24px;
+  height: 24px;
+  flex: none;
+  color: var(--lp-orange);
+}
+.lp-contact-address span {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+.lp-form-card {
+  padding: 32px;
+  border-radius: 18px;
+  background: #fff;
+  color: var(--lp-ink);
+}
+.lp-form-card h2 {
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+.lp-form-lead {
+  margin-top: 6px;
+  font-size: 0.9375rem;
+  color: var(--lp-muted);
+}
+.lp-form-card form {
+  display: grid;
+  gap: 16px;
+  margin-top: 20px;
+}
+.lp-form-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+}
+.lp-form-card input,
+.lp-form-card textarea {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #b8c2c7;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 1rem;
+  color: var(--lp-ink);
+  background: #fff;
+}
+.lp-form-card input {
+  min-height: 48px;
+}
+.lp-form-card textarea {
+  resize: vertical;
+}
+.lp-form-card input:focus,
+.lp-form-card textarea:focus {
+  outline: none;
+  border-color: var(--lp-orange);
+  box-shadow: 0 0 0 3px rgba(241, 90, 38, 0.2);
+}
+/* main.js's validator paints .is-invalid and drops a .field-error after the
+   field; both are shared styles, so only the fit is set here */
+.lp-form-card .is-invalid {
+  border-color: #d93025;
+}
+.lp-form-card .field-error {
+  display: block;
+  margin-top: 6px;
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  color: #d93025;
+}
+.lp-form-note {
+  font-size: 0.875rem;
+  color: var(--lp-muted);
+}
+.lp-form-success {
+  margin-top: 14px;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--lp-orange);
+}
+
+/* ------------------------------------------------------------
+   Footer
+   ------------------------------------------------------------ */
+.lp-footer {
+  background: var(--lp-footer);
+  color: rgba(255, 255, 255, 0.7);
+}
+.lp-footer-inner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0;
+  flex-wrap: wrap;
+  padding-top: 32px;
+  padding-bottom: 32px;
+  font-size: 0.875rem;
+}
+.lp-footer-inner p {
+  margin: 0;
+  line-height: 1.6;
+}
+.lp-footer-dot {
+  color: var(--lp-orange);
+  margin: 0 12px;
+  font-weight: 700;
+  display: inline-block;
+  user-select: none;
+}
+@media (max-width: 767.98px) {
+  .lp-footer-dot--break {
+    display: none;
+  }
+}
+@media (max-width: 575.98px) {
+  .lp-footer-dot {
+    margin: 0 8px;
+  }
+}
+.lp-footer a {
+  color: inherit;
+  text-decoration: none;
+}
+.lp-footer a:hover {
+  color: var(--lp-orange);
+}
+
+/* ------------------------------------------------------------
+   Sticky quote button — styled similar to the primary CTA
+   ("Book a Free Discovery Call") button; brand orange on phones
+   (see the 575.98px block below)
+   ------------------------------------------------------------ */
+.lp-sticky-quote {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 16px 26px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 10px;
+  background: #ffffff;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.16), 0 2px 6px rgba(0, 0, 0, 0.06);
+  font-family: inherit;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--lp-dark);
+  cursor: pointer;
+  /* starts hidden and out of the tab order; landing.js reveals it once the
+     hero has scrolled away */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition:
+    opacity 0.25s ease,
+    transform 0.2s ease,
+    visibility 0.25s,
+    background-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+.lp-sticky-quote.is-shown {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+.lp-sticky-quote:hover,
+.lp-sticky-quote:focus-visible {
+  background: #f4f6f8;
+  color: var(--lp-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.22);
+}
+
+/* ------------------------------------------------------------
+   Tablet
+   ------------------------------------------------------------ */
+@media (max-width: 991.98px) {
+  :root {
+    --lp-section-y: 24px;
+  }
+  .lp-hero-grid {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 24px;
+    padding-top: 24px;
+    padding-bottom: 24px;
+  }
+  .lp-hero-copy {
+    display: contents;
+  }
+  .lp-hero-badge {
+    order: 1;
+  }
+  .lp-hero h1 {
+    order: 2;
+  }
+  .lp-hero-media {
+    order: 3;
+    margin: 8px 0;
+    width: 100%;
+  }
+  .lp-hero-lead {
+    order: 4;
+  }
+  .lp-hero-ctas {
+    order: 5;
+  }
+  .lp-hero-ticks {
+    order: 6;
+  }
+  .lp-contact-grid {
+    padding-top: 24px;
+    padding-bottom: 24px;
+    gap: 36px;
+  }
+  .lp-section-head {
+    margin-bottom: 32px;
+  }
+
+  .lp-cta-panel {
+    padding: 28px 24px;
+  }
+  .lp-marquee-track li {
+    width: 170px;
+    height: 120px;
+    margin-right: 28px;
+  }
+  .lp-strip-grid {
+   padding-top:16px;
+   padding-bottom:16px;
+    gap: 20px;
+  }
+}
+
+/* ------------------------------------------------------------
+   Small tablet & mobile landscape
+   ------------------------------------------------------------ */
+@media (max-width: 767.98px) {
+  .lp-trust-grid,
+  .lp-price-grid,
+  .lp-contact-grid {
+    grid-template-columns: 1fr;
+  }
+  .lp-trust-grid {
+    gap: 16px;
+  }
+}
+
+/* ------------------------------------------------------------
+   Phone
+   ------------------------------------------------------------ */
+@media (max-width: 575.98px) {
+  .lp-header-inner {
+    padding-top: 14px !important;
+    padding-bottom: 14px !important;
+  }
+  .lp-footer-inner {
+    justify-content: center;
+    text-align: center;
+    padding-top: 20px !important;
+    padding-bottom: 20px !important;
+  }
+  .lp-faq-item summary {
+    font-size: 1.0625rem;
+    padding: 12px 0;
+  }
+  :root {
+    --lp-section-y: 24px;
+  }
+  /* 16px gutter on a phone, so nothing touches the bezel */
+  .lp-container {
+    padding: 0 16px;
+  }
+  .lp-strip-grid {
+    padding-top: 16px;
+    padding-bottom: 16px;
+    gap: 16px;
+  }
+  .lp-strip-item strong {
+    font-size: 1.75rem;
+  }
+  .lp-strip-item span {
+    font-size: 0.95rem;
+  }
+  .lp-hero-grid {
+    padding-top: 24px;
+    padding-bottom: 24px;
+  }
+  .lp-contact-grid {
+    padding-top: 24px;
+    padding-bottom: 24px;
+  }
+  /* The phone used to be hidden here, because the logo, the number and a
+     "Book Free Discovery Call" button together wrapped the bar onto two lines.
+     The button has since been taken out of header.php, so the number is the
+     only action left and it stays — hiding it would leave a header with
+     nothing in it but the logo. */
+  .lp-logo img {
+    height: 26px !important;
+    max-width: 175px !important;
+    width: auto !important;
+  }
+  .lp-header-phone {
+    font-size: 0.875rem;
+    gap: 6px;
+    min-height: 38px;
+  }
+  .lp-header-phone svg {
+    width: 16px;
+    height: 16px;
+  }
+  /* inert while the header carries no CTA; kept so the button can go back
+     without the phone bar wrapping again */
+  .lp-header-cta {
+    padding: 10px 14px;
+    font-size: 0.8125rem;
+    white-space: nowrap;
+  }
+  .lp-hero-ctas .lp-btn,
+  .lp-hero-ctas {
+    width: 100%;
+  }
+  .lp-hero-ticks {
+    gap: 8px 18px;
+  }
+  .lp-form-card {
+    padding: 24px 20px;
+  }
+  .lp-price {
+    padding: 28px 24px;
+  }
+  .lp-price-flag {
+    left: 24px;
+  }
+  .lp-contact-phone,
+  .lp-contact-address span {
+    font-size: 1.25rem;
+  }
+  .lp-trust-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .lp-trust-card {
+    padding: 20px 16px;
+    gap: 14px;
+  }
+  .lp-trust-card h3 {
+    font-size: 1.25rem;
+  }
+  .lp-trust-card p {
+    font-size: 0.95rem;
+  }
+  .lp-trust-call,
+  .lp-price-foot {
+    padding: 24px 18px;
+    flex-direction: column;
+    text-align: center;
+  }
+  .lp-trust-call .lp-btn,
+  .lp-price-foot .lp-btn,
+  .lp-cta-panel-action .lp-btn {
+    width: 100%;
+  }
+  .lp-cta-panel {
+    flex-direction: column;
+    text-align: center;
+  }
+  .lp-cta-panel-content {
+    flex: auto;
+  }
+  .lp-cta-panel-action {
+    width: 100%;
+  }
+
+  .lp-project-media img {
+    height: auto;
+  }
+  .lp-marquee-track li {
+    width: 140px;
+    height: 100px;
+    margin-right: 24px;
+  }
+  /* full width at the bottom of the screen, clear of the home indicator;
+     brand orange on phones (white on larger screens) */
+  .lp-sticky-quote {
+    right: 12px;
+    left: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    padding: 15px 20px;
+    border-color: var(--lp-orange);
+    background: var(--lp-orange);
+    color: #fff;
+    box-shadow: 0 10px 28px rgba(241, 90, 38, 0.32), 0 2px 6px rgba(0, 0, 0, 0.08);
+  }
+  .lp-sticky-quote:hover,
+  .lp-sticky-quote:focus-visible {
+    border-color: var(--lp-orange-dark);
+    background: var(--lp-orange-dark);
+    color: #fff;
+    box-shadow: 0 14px 34px rgba(241, 90, 38, 0.4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-btn,
+  .lp-sticky-quote,
+  .lp-faq-toggle {
+    transition: none;
+  }
+  .lp-btn-primary:hover,
+  .lp-sticky-quote:hover {
+    transform: none;
+  }
+  /* the marquee stops moving and becomes a swipeable row instead, so the
+     logos past the edge are still reachable; the duplicate copy only exists
+     to hide the loop, so it goes */
+  .lp-marquee {
+    overflow-x: auto;
+  }
+  .lp-marquee-track {
+    animation: none;
+  }
+  .lp-marquee-track li[aria-hidden="true"] {
+    display: none;
+  }
+}
+
+/* ------------------------------------------------------------
+   Discovery Call Quote Modal Popup
+   ------------------------------------------------------------ */
+.lp-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: visibility 0.25s ease, opacity 0.25s ease;
+}
+.lp-modal.is-open {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+}
+.lp-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(15, 28, 34, 0.48);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  cursor: pointer;
+  transition: background-color 0.25s ease;
+}
+.lp-modal-dialog {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 500px;
+  max-height: min(92vh, 640px);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  background: #ffffff;
+  border: 1px solid rgba(15, 28, 34, 0.08);
+  border-radius: 20px;
+  padding: 32px 28px 24px;
+  box-shadow: 0 24px 60px -12px rgba(15, 28, 34, 0.35), 0 8px 24px -4px rgba(15, 28, 34, 0.12);
+  transform: scale(0.95) translateY(12px);
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.lp-modal.is-open .lp-modal-dialog {
+  transform: scale(1) translateY(0);
+}
+
+/* Modal Header: Title + Close Button */
+.lp-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+.lp-modal-header-copy {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.lp-modal-title {
+  margin: 0;
+  font-family: inherit;
+  font-size: clamp(1.375rem, 2.5vw, 1.625rem);
+  font-weight: 800;
+  color: var(--lp-ink);
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+.lp-modal-lead {
+  margin: 6px 0 0;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: #64748b;
+}
+.lp-modal-close {
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  margin-top: 2px;
+  border: 0;
+  border-radius: 50%;
+  background: #f1f5f9;
+  color: #475569;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+.lp-modal-close:hover,
+.lp-modal-close:focus-visible {
+  background: #e2e8f0;
+  color: var(--lp-ink);
+  transform: scale(1.05);
+  outline: none;
+}
+.lp-modal-close svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Modal Form Fields */
+.lp-modal-body form {
+  display: grid;
+  gap: 14px;
+}
+.lp-modal-body .lp-form-group {
+  position: relative;
+  width: 100%;
+}
+.lp-modal-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+.lp-modal-body input,
+.lp-modal-body textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px 15px;
+  border: 1.5px solid #d2d8de;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  line-height: 1.4;
+  color: var(--lp-ink);
+  background: #ffffff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+.lp-modal-body input {
+  min-height: 48px;
+}
+.lp-modal-body textarea {
+  min-height: 90px;
+  height: 90px;
+  resize: none;
+}
+.lp-modal-body input::placeholder,
+.lp-modal-body textarea::placeholder {
+  color: #94a3b8;
+  opacity: 1;
+}
+.lp-modal-body input:focus,
+.lp-modal-body textarea:focus {
+  outline: none;
+  border-color: var(--lp-orange);
+  box-shadow: 0 0 0 3.5px rgba(241, 90, 38, 0.18);
+  background-color: #ffffff;
+}
+
+/* Validation states inside modal */
+.lp-modal-body .is-invalid {
+  border-color: #ef4444 !important;
+  box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.15) !important;
+}
+.lp-modal-body .field-error {
+  display: block;
+  margin-top: 5px;
+  font-size: 0.8125rem;
+  line-height: 1.35;
+  color: #ef4444;
+  text-align: left;
+}
+
+/* Modal Submit Button */
+.lp-modal-submit {
+  min-height: 50px;
+  padding: 14px 24px;
+  border-radius: 10px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-top: 2px;
+  box-shadow: 0 4px 12px rgba(15, 28, 34, 0.15);
+  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+.lp-modal-submit:hover,
+.lp-modal-submit:focus-visible {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 20px rgba(15, 28, 34, 0.25);
+}
+
+/* NDA Trust note */
+.lp-modal-note {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin: 2px 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: #64748b;
+  text-align: center;
+}
+.lp-modal-note svg {
+  flex: none;
+  color: #94a3b8;
+}
+
+/* Responsive adjustments */
+@media (max-width: 575.98px) {
+  .lp-modal {
+    padding: 12px;
+  }
+  .lp-modal-dialog {
+    padding: 24px 18px 20px;
+    border-radius: 16px;
+    max-height: calc(100dvh - 24px);
+  }
+  .lp-modal-header {
+    margin-bottom: 18px;
+    gap: 12px;
+  }
+  .lp-modal-title {
+    font-size: 1.3125rem;
+  }
+  .lp-modal-lead {
+    font-size: 0.875rem;
+  }
+  .lp-modal-close {
+    flex: 0 0 32px;
+    width: 32px;
+    height: 32px;
+  }
+  .lp-modal-close svg {
+    width: 16px;
+    height: 16px;
+  }
+  .lp-modal-row {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .lp-modal-body form {
+    gap: 12px;
+  }
+  .lp-modal-body input,
+  .lp-modal-body textarea {
+    padding: 12px 14px;
+    font-size: 0.9375rem;
+  }
+  .lp-modal-body input {
+    min-height: 46px;
+  }
+  .lp-modal-body textarea {
+    min-height: 80px;
+    height: 80px;
+  }
+  .lp-modal-submit {
+    min-height: 48px;
+    font-size: 0.98rem;
+  }
+}
+

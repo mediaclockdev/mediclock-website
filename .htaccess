@@ -37,8 +37,9 @@ DirectoryIndex index.php
     RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
     RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
 
-    # Shared code is included by the pages, never opened directly
-    RewriteRule ^(includes|data)/ - [F,L]
+    # Shared code is included by the pages, never opened directly;
+    # backup/ holds old copies of pages and is never served at all
+    RewriteRule ^(includes|data|backup)/ - [F,L,NC]
 
     # /index.php -> ./              (canonical home URL)
     RewriteCond %{THE_REQUEST} \s[^\s?]*/index\.php[\s?] [NC]

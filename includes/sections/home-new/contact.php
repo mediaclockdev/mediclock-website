@@ -21,8 +21,9 @@
             <input type="hidden" name="form_type" value="contact" />
             <input type="hidden" name="interest" value="Free consultation" />
             <div class="hn-field">
-                <label for="hnName">First name</label>
-                <input id="hnName" name="name" placeholder="Your name" autocomplete="given-name" required />
+                <!-- <label for="hnName">First name</label> -->
+                <label for="hnName">Name</label>
+                <input id="hnName" name="name" placeholder="Your name" autocomplete="name" required />
             </div>
             <div class="hn-field">
                 <label for="hnEmail">Email address</label>

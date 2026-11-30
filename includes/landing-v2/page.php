@@ -56,6 +56,7 @@ echo '<main class="lp-main lp2-main">';
 foreach ([
     'hero',             /* headline, one line, one button, the phones with the numbers scrolling over them */
     'logos',            /* "Our Happy Clients" — client logos sliding past, on the hero's dark */
+    'reviews',          /* "EXCELLENT" + Google reviews, three to a row with arrows — straight after the clients, as social proof up front */
     // 'stats',         /* four numbers that count up — now scroll over the hero phones (the reel in hero.php) */
     'work',             /* case studies, one wide card at a time */
     'pillars',          /* design, build, launch */
@@ -63,8 +64,7 @@ foreach ([
     // 'features',      /* three big promises, a phone each — hidden for now; remove the // to bring it back */
     'steps',            /* how it works, four steps */
     'pricing',          /* three tiers */
-    // 'landing/reviews', /* the original page's review slider — replaced by v2's own below */
-    'reviews',          /* "EXCELLENT" + Google reviews, three to a row with arrows */
+    // 'landing/reviews', /* the original page's review slider — replaced by v2's own (now under the client logos) */
     'faq',              /* five questions */
     'landing/contact',  /* "Let's talk" + the quote form (#lp-quote) */
 ] as $lpSection) {

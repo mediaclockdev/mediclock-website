@@ -1,6 +1,8 @@
 /* ============================================================
    landing-v2.css
-   Advertisement landing pages, version 2 (/mobile-adv-test/).
+   Advertisement landing pages, version 2 — live on /mobile-app-development-perth/
+   and /mobile-app-development-melbourne/. Try changes in landing-v2-test.css
+   (/mobile-adv-test/) first.
 
    Loaded after landing.css, whose tokens (--lp-dark, --lp-orange …),
    header, buttons, modal and footer it reuses. Everything new here is
@@ -1219,6 +1221,15 @@ p.lp2-case-line {
   width: var(--w);
   margin: 0;
   animation: none;
+}
+/* a designer's finished mockup (its own frame and transparent corners):
+   no CSS frame, just the image at the same width with a soft shadow that
+   follows the phone's outline */
+.lp2-case-mockup img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 24px 28px rgba(15, 28, 34, 0.28));
 }
 
 /* arrows either side of the dots, under the row */
@@ -2559,17 +2570,48 @@ p.lp2-faq-call {
    one reads as its own block, and every grey is the same --lp-grey:
      hero        dark
      logos       grey
-     work        white
-     pillars     grey   (cards white)
-     steps       white
-     pricing     grey   (cards white, the popular one dark)
-     reviews     white  (cards white, with a hairline and soft shadow)
+     reviews     white  (moved up from after pricing, as social proof up front)
+     work        grey   (cards dark)
+     pillars     white  (cards grey, their tiles white)
+     steps       grey
+     pricing     white  (cards white with a hairline and soft shadow, the popular one dark)
      faq         grey
      contact     dark
+   Reviews moving up flipped work → pricing; the rules below set those
+   four (the per-section values earlier in the file are the old order).
    With "features" back in (after pillars), flip everything below it.
    ------------------------------------------------------------ */
-.lp2-main .lp-reviews {
+.lp2-main .lp-reviews,
+.lp2-main .lp2-reviews {
   background: #fff;
+}
+.lp2-main .lp2-work {
+  background: var(--lp-grey);
+}
+.lp2-main .lp2-pillars {
+  background: #fff;
+}
+.lp2-main .lp2-pillar {
+  background: var(--lp-grey);
+}
+.lp2-main .lp2-pillar-tech li,
+.lp2-main .lp2-pillar-stores li {
+  background: #fff;
+}
+@media (hover: hover) {
+  .lp2-main .lp2-pillar-tech li:hover {
+    background: #fff;
+    box-shadow: 0 6px 16px rgba(15, 28, 34, 0.08);
+  }
+}
+.lp2-main .lp2-steps {
+  background: var(--lp-grey);
+}
+.lp2-main .lp2-pricing {
+  background: #fff;
+}
+.lp2-main .lp2-price:not(.is-popular) {
+  box-shadow: 0 10px 30px -12px rgba(15, 28, 34, 0.14);
 }
 
 /* ------------------------------------------------------------

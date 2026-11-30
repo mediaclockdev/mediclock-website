@@ -1,9 +1,11 @@
 <?php
 /* ============================================================
-   * Mobile App Dev Perth — advertisement landing page, version 2
-   The minimal redesign: less copy, bigger type, mockups doing the 
-   talking. Paid traffic only, and noindex. The page itself lives in
-   includes/landing-v2/page.php; this file just says which city it is.
+   * Mobile App Dev — advertisement landing page, TEST version
+   The preproduction copy of the v2 design, for trying changes before they
+   go live. It runs on its own copy (includes/landing-v2-test/,
+   data/landing-v2-test/, landing-v2-test.css/.js), so nothing done here
+   touches the live ad pages, which use includes/landing-v2/.
+   Paid traffic only, and noindex. Shows Perth's details.
    ============================================================ */
 $lp_city = 'perth';
-require __DIR__ . '/includes/landing-v2/page.php';
+require __DIR__ . '/includes/landing-v2-test/page.php';

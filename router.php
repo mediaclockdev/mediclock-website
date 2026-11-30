@@ -20,9 +20,10 @@ if (PHP_SAPI !== 'cli-server') {
 $path = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
 $file = __DIR__ . $path;
 
-// Shared code is included by pages, never opened directly (matches .htaccess).
+// Shared code is included by pages, never opened directly, and backup/ is
+// never served at all (matches .htaccess).
 // Checked before the is_file() pass below, or the real files would be served.
-if (preg_match('#^/(includes|data)/#', $path) || str_contains($path, '/.')) {
+if (preg_match('#^/(includes|data|backup)(/|$)#i', $path) || str_contains($path, '/.')) {
     http_response_code(403);
     exit('403 Forbidden');
 }

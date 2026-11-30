@@ -72,7 +72,8 @@ $pfWork = require dirname(__DIR__, 3) . '/data/portfolio/work.php';
 
     <div class="pf-more pf-reveal">
         <!-- <button type="button" class="pf-btn pf-btn-dark contactBtn" data-interest="Free consultation">Talk to us about your project <span class="pf-arr" aria-hidden="true">↗</span></button> -->
-        <button type="button" class="pf-btn pf-btn-dark contactBtn" data-interest="Free consultation">Talk to Us About Your Project <span class="pf-arr" aria-hidden="true">↗</span></button>
+        <!-- <button type="button" class="pf-btn pf-btn-dark contactBtn" data-interest="Free consultation">Talk to Us About Your Project <span class="pf-arr" aria-hidden="true">↗</span></button> -->
+        <button type="button" class="pf-btn pf-btn-dark contactBtn" data-interest="Free consultation">Talk to Us About Your Project</button>
     </div>
   </div>
 </section>

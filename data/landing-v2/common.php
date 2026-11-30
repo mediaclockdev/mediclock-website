@@ -103,49 +103,59 @@ return [
     /* Each card: industry tag, app name, one line on what it does, two facts
        and one screen of the app (assets/images/landing-v2/phones/, 404×900,
        framed as a phone in CSS like the hero's). The facts are [value, label]; swap in real numbers — downloads,
-       users, rating — as clients agree to share them. */
+       users, rating — as clients agree to share them.
+       'mockup' = a finished phone mockup with its own frame (transparent PNG
+       from the designer, saved as 600px-wide WebP in assets/images/landing-v2/work/):
+       [src, width, height, alt]. It wins over 'screen', which is kept
+       commented out so a card can go back to the CSS-framed screenshot. */
     'v2_work' => [
         [
             'tag'   => 'Mining · Safety',
             'name'  => 'Mining Safety App',
             'line'  => 'Field crews report hazards from site. Management sees them the same minute.',
             'facts' => [['Mobile + web', 'Platforms'], ['Real-time', 'Site visibility']],
-            'screen' => 'landing-v2/phones/screen-2.webp',
+            // 'screen' => 'landing-v2/phones/screen-2.webp',
+            'mockup' => ['landing-v2/work/hazcom.webp', 600, 1233, 'Hazcom mining safety app — hazard history with report counts'],
         ],
         [
             'tag'   => 'Property · Field teams',
             'name'  => 'Total Inspections',
             'line'  => 'Photos and notes captured on site, finished inspection reports sent from the phone.',
             'facts' => [['iOS + Android', 'Platforms'], ['Instant', 'Report sharing']],
-            'screen' => 'landing-v2/phones/screen-3.webp',
+            // 'screen' => 'landing-v2/phones/screen-3.webp',
+            'mockup' => ['landing-v2/work/total-inspections.webp', 600, 1223, 'Total Inspections app — inspector home screen'],
         ],
         [
             'tag'   => 'Marketplace',
             'name'  => 'Rental Marketplace',
             'line'  => 'Owners list, renters book and pay — the whole rental in one app.',
             'facts' => [['Mobile + web', 'Platforms'], ['In-app', 'Bookings & payments']],
-            'screen' => 'landing-v2/phones/screen-5.webp',
+            // 'screen' => 'landing-v2/phones/screen-5.webp',
+            'mockup' => ['landing-v2/work/rent-anything.webp', 600, 1233, 'Rent Anything marketplace app — browse categories and featured rentals'],
         ],
         [
             'tag'   => 'Retail · Orders',
             'name'  => 'Shelynx',
             'line'  => 'Shop, pay and track every order, with an admin panel running the day behind it.',
             'facts' => [['Mobile + admin', 'Platforms'], ['Live', 'Order tracking']],
-            'screen' => 'landing-v2/phones/screen-4.webp',
+            // 'screen' => 'landing-v2/phones/screen-4.webp',
+            'mockup' => ['landing-v2/work/shelynx.webp', 600, 1239, 'Shelynx shopping app — product details with add to cart'],
         ],
         [
             'tag'   => 'Health care',
             'name'  => 'Health Care App',
             'line'  => 'Symptom and wellbeing tracking that pulls data from Apple Watch and Wear OS.',
             'facts' => [['iOS + Android', 'Platforms'], ['Wearables', 'Watch data sync']],
-            'screen' => 'landing-v2/phones/screen-1.webp',
+            // 'screen' => 'landing-v2/phones/screen-1.webp',
+            'mockup' => ['landing-v2/work/zehra.webp', 600, 1225, 'Health care app — cycle phase and symptoms recorded today'],
         ],
         [
             'tag'   => 'Consumer · Subscriptions',
             'name'  => 'Photo Storage App',
             'line'  => 'Upload, sort and share photos, with credits and subscriptions built in.',
             'facts' => [['iOS + Android', 'Platforms'], ['In-app', 'Purchases']],
-            'screen' => 'landing-v2/phones/screen-6.webp',
+            // 'screen' => 'landing-v2/phones/screen-6.webp',
+            'mockup' => ['landing-v2/work/audiotag.webp', 600, 1239, 'Audiotag app — credit usage and subscription details'],
         ],
     ],
     'v2_work_foot' => 'Mining, property, healthcare, retail and more. What are you building?',

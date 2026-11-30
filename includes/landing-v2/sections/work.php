@@ -41,12 +41,21 @@ $lpWork = $lp['v2_work'];
                         Build something like this <span aria-hidden="true">&rarr;</span>
                     </button>
                 </div>
-                <!-- one screen in the hero's phone frame, centred -->
                 <div class="lp2-case-media">
+                    <?php if (!empty($lpCase['mockup'])): ?>
+                    <?php [$lpMkSrc, $lpMkW, $lpMkH, $lpMkAlt] = $lpCase['mockup']; ?>
+                    <!-- a finished phone mockup with its own frame, shown as it is, centred -->
+                    <div class="lp2-case-phone lp2-case-mockup">
+                        <img src="<?= $e(img_src($lpMkSrc)) ?>" alt="<?= $e($lpMkAlt) ?>"
+                            width="<?= (int) $lpMkW ?>" height="<?= (int) $lpMkH ?>" loading="lazy" decoding="async" />
+                    </div>
+                    <?php else: ?>
+                    <!-- one screen in the hero's phone frame, centred -->
                     <div class="lp2-phone lp2-case-phone">
                         <img src="<?= $e(img_src($lpCase['screen'])) ?>" alt="<?= $e($lpCase['name']) ?> app screen"
                             width="404" height="900" loading="lazy" decoding="async" />
                     </div>
+                    <?php endif; ?>
                 </div>
             </li>
             <?php endforeach; ?>
@@ -92,4 +101,4 @@ $lpWork = $lp['v2_work'];
         <button type="button" class="lp-btn lp2-pill" data-lp-open-modal aria-haspopup="dialog"><?= $e($lp['v2_work_cta']) ?></button>
     </div>
 </section>
-<?php unset($lpWork, $lpI, $lpCase, $lpValue, $lpLabel); ?>
+<?php unset($lpWork, $lpI, $lpCase, $lpValue, $lpLabel, $lpMkSrc, $lpMkW, $lpMkH, $lpMkAlt); ?>
