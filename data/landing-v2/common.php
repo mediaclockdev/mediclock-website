@@ -130,7 +130,8 @@ return [
             'facts' => [['Mobile + web', 'Platforms'], ['Real-time', 'Site visibility']],
             // 'screen' => 'landing-v2/phones/screen-2.webp',
             // 'mockup' => ['landing-v2/work/hazcom.webp', 600, 1233, 'Hazcom mining safety app — hazard history with report counts'],
-            'mockup' => ['landing-v2/work/hazcom-2.webp', 600, 1230, 'Mining safety app — hazard report with total and active hazards'],
+            // 'mockup' => ['landing-v2/work/hazcom-2.webp', 600, 1230, 'Mining safety app — hazard report with total and active hazards'],
+            'mockup' => ['landing-v2/work/hazcom-3.webp', 600, 1230, 'Mining safety app — hazard report with total and active hazards'],
         ],
         [
             'tag'   => 'Property · Field teams',

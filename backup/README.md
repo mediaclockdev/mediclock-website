@@ -44,3 +44,9 @@ It also borrows the original ad page's header, footer, contact form and
 `landing.css`/`landing.js` — the same files as in `ads-original/`.
 
 **To restore it:** copy the files back to the same paths.
+
+## `us-landing/` — the original US ad page design
+`us-app-development.html` as it was first designed: one self-contained file,
+before it was rebuilt from the PHP page (`/mobile-app-development-usa/`) on
+2 Dec 2026. It still has the five FAQ answers taken off the page (see the
+`faq` comment in `data/landing-us/common.php`).

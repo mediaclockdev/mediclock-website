@@ -47,10 +47,12 @@ $lpWork = $lp['v2_work'];
                 <div class="lp2-case-media">
                     <?php if (!empty($lpCase['mockup'])): ?>
                     <?php [$lpMkSrc, $lpMkW, $lpMkH, $lpMkAlt] = $lpCase['mockup']; ?>
-                    <!-- a finished phone mockup with its own frame, shown as it is, centred -->
+                    <?php /* a finished phone mockup with its own frame, shown as it is, centred.
+                             decoding was "async", which can draw the card first and
+                             the phone a moment later, so it flickered as it slid in */ ?>
                     <div class="lp2-case-phone lp2-case-mockup">
                         <img src="<?= $e(img_src($lpMkSrc)) ?>" alt="<?= $e($lpMkAlt) ?>"
-                            width="<?= (int) $lpMkW ?>" height="<?= (int) $lpMkH ?>" loading="lazy" decoding="async" />
+                            width="<?= (int) $lpMkW ?>" height="<?= (int) $lpMkH ?>" loading="lazy" decoding="sync" />
                     </div>
                     <?php else: ?>
                     <!-- one screen in the hero's phone frame, centred -->

@@ -138,6 +138,7 @@
       prev = root.querySelector("[data-lp2-prev]"),
       next = root.querySelector("[data-lp2-next]"),
       stage = root.querySelector(".lp2-work-stage");
+    let arrowY = "";
     if (!track || !cards.length) return;
 
     /* distance from one card to the next, read live so it follows resizes */
@@ -159,7 +160,12 @@
       if (phone) {
         const s = stage.getBoundingClientRect(),
           p = phone.getBoundingClientRect();
-        stage.style.setProperty("--lp2-arrow-y", Math.round(p.top - s.top + p.height / 2) + "px");
+        const y = Math.round(p.top - s.top + p.height / 2) + "px";
+        /* only when it changes: this runs on every frame of a slide */
+        if (y !== arrowY) {
+          arrowY = y;
+          stage.style.setProperty("--lp2-arrow-y", y);
+        }
       }
     }
     function go(delta) {
@@ -167,25 +173,31 @@
     }
 
     /* * Autoplay — every data-lp2-autoplay milliseconds the row moves on one
-       card, and from the last card back to the first. The wait restarts
-       whenever the row moves, so each card gets its full time, and is twice
-       as long after a visitor swipes or uses an arrow. It holds still while
+       card, and from the last card back to the first. The very first move
+       comes sooner (firstDelay), so it is clear the row moves. The wait
+       restarts whenever the row moves, so each card gets its full time, and
+       is twice as long after a visitor swipes or uses an arrow. Scrolling
+       down the page with a finger on the row is not a swipe and does not
+       restart it. It holds still, checking again every half second, while
        - the row is off screen, or the tab is in the background
        - a finger is on it
        - the mouse is over one of its buttons, so none moves as it is clicked
          (not the whole row: it fills the screen, so it would hardly ever move)
        - keyboard focus is inside it, or the quote pop-up is open
+       - the next card's phone has not loaded, so no card slides in empty
        and never runs for visitors who ask for reduced motion. */
     const delay = parseInt(root.getAttribute("data-lp2-autoplay"), 10) || 0,
+      firstDelay = Math.min(delay, 1200),
+      recheck = 500,
       autoplay = delay > 0 && cards.length > 1 && "IntersectionObserver" in window,
       reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)"),
       canHover = window.matchMedia("(hover: hover)");
-    let timer = 0, wait = delay, onScreen = false, held = false, keyboard = false;
+    let timer = 0, wait = firstDelay, onScreen = false, held = false, keyboard = false, touchX = 0, touchY = 0;
 
-    function schedule() {
+    function schedule(ms) {
       if (!autoplay) return;
       clearTimeout(timer);
-      if (onScreen) timer = setTimeout(tick, wait);
+      if (onScreen) timer = setTimeout(tick, ms || wait);
     }
     function blocked() {
       return held || document.hidden || reduceMotion.matches ||
@@ -195,11 +207,15 @@
         (canHover.matches && root.querySelector("button:hover"));
     }
     function tick() {
-      if (!blocked()) {
-        wait = delay;
-        if (current() >= cards.length - 1) track.scrollTo({ left: 0 });
-        else go(1);
+      const i = current(),
+        to = i >= cards.length - 1 ? 0 : i + 1,
+        img = cards[to].querySelector(".lp2-case-phone img");
+      if (blocked() || (img && !img.complete)) {
+        schedule(recheck);
+        return;
       }
+      wait = delay;
+      track.scrollTo({ left: to * step() });
       schedule();
     }
     /* the visitor took over: give them longer before it moves again */
@@ -212,35 +228,51 @@
       new IntersectionObserver(function (entries) {
         /* the share showing, not isIntersecting: some browsers set that as
            soon as any of the row shows, whatever the threshold */
-        onScreen = entries[entries.length - 1].intersectionRatio >= 0.29;
+        const now = entries[entries.length - 1].intersectionRatio >= 0.29;
+        if (now === onScreen) return;
+        onScreen = now;
         schedule();
       }, { threshold: 0.3 }).observe(track);
 
       /* the screens load lazily, only once their card is scrolled to, so a
-         card could slide in with its phone missing: load them all when the
-         row is nearly on screen */
+         card could slide in with its phone missing: load them all as soon as
+         the rest of the page has (or the row is nearly on screen, if that is
+         sooner), and decode them, so each is ready to draw when it slides in */
       const preload = new IntersectionObserver(function (entries) {
-        if (!entries[entries.length - 1].isIntersecting) return;
+        if (entries[entries.length - 1].isIntersecting) loadAll();
+      }, { rootMargin: "800px 0px" });
+      function loadAll() {
+        preload.disconnect();
         root.querySelectorAll('img[loading="lazy"]').forEach(function (img) {
           img.loading = "eager";
+          if (img.decode) img.decode().catch(function () {});
         });
-        preload.disconnect();
-      }, { rootMargin: "800px 0px" });
+      }
       preload.observe(root);
+      if (document.readyState === "complete") loadAll();
+      else window.addEventListener("load", loadAll);
 
       /* touch events, not pointer ones: a pointer is cancelled as soon as a
          swipe starts scrolling, while the finger is still down */
-      track.addEventListener("touchstart", function () {
+      track.addEventListener("touchstart", function (e) {
+        touchX = e.touches[0].clientX;
+        touchY = e.touches[0].clientY;
         held = true;
       }, { passive: true });
       ["touchend", "touchcancel"].forEach(function (type) {
         track.addEventListener(type, function (e) {
           held = e.touches.length > 0;
-          handled();
+          /* only a sideways swipe counts: scrolling down the page starts
+             with a finger on the row too, as a card nearly fills a phone.
+             Judged by the finger, as the row may be moving by itself */
+          const dx = Math.abs(e.changedTouches[0].clientX - touchX),
+            dy = Math.abs(e.changedTouches[0].clientY - touchY);
+          if (dx > 10 && dx > dy) handled();
         }, { passive: true });
       });
       track.addEventListener("wheel", function (e) {
-        if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) handled();
+        /* a real sideways swipe, not the sideways drift in a scroll down */
+        if (Math.abs(e.deltaX) > 10 && Math.abs(e.deltaX) > Math.abs(e.deltaY)) handled();
       }, { passive: true });
 
       /* focus only counts when it came from the keyboard: a clicked button

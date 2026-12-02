@@ -1223,13 +1223,20 @@ p.lp2-case-line {
   animation: none;
 }
 /* a designer's finished mockup (its own frame and transparent corners):
-   no CSS frame, just the image at the same width with a soft shadow that
-   follows the phone's outline */
+   no CSS frame, just the image at the same width with a soft shadow.
+   Every image is drawn at one shape: the files differ by up to 1.3% in
+   height, too little to see stretched, but enough for the phone to jump
+   from card to card. The shadow was a drop-shadow filter, which is worked
+   out from the image itself and can flicker in Safari as the row slides; a
+   box-shadow rounded like the phone looks the same and costs much less. */
 .lp2-case-mockup img {
   display: block;
   width: 100%;
   height: auto;
-  filter: drop-shadow(0 24px 28px rgba(15, 28, 34, 0.28));
+  aspect-ratio: 600 / 1230;
+  border-radius: 16% / 8%;
+  /* filter: drop-shadow(0 24px 28px rgba(15, 28, 34, 0.28)); */
+  box-shadow: 0 24px 56px rgba(15, 28, 34, 0.28);
 }
 
 /* arrows either side of the dots, under the row */
@@ -1310,8 +1317,8 @@ p.lp2-case-line {
     background-color 0.2s ease,
     color 0.2s ease,
     opacity 0.2s ease,
-    visibility 0.2s ease,
-    top 0.3s ease;
+    /* top 0.3s ease;  — the phones line up now, so the arrows stay put */
+    visibility 0.2s ease;
 }
 .lp2-work-stage .lp2-arrow--prev {
   left: calc((100vw - var(--card)) / 2 - 24px);
@@ -1432,6 +1439,9 @@ p.lp2-case-line {
   }
   .lp2-case {
     grid-template-columns: 1fr;
+    /* a card shorter than the tallest keeps its spare room at the bottom;
+       shared out between the rows, it moved each phone by a different amount */
+    align-content: start;
     gap: 0;
     padding: 28px 22px 12px;
     border-radius: 24px;
@@ -1449,6 +1459,10 @@ p.lp2-case-line {
   }
   .lp2-case h3 {
     order: 1;
+    /* a little smaller on narrow phones (under 378px), so every name stays on one
+       line: on two, it pushed its phone down out of line with the others.
+       92px is the card's margins and padding */
+    font-size: min(1.9375rem, calc((100vw - 92px) * 0.1085));
   }
   .lp2-case-media {
     order: 2;

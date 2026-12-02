@@ -1,0 +1,515 @@
+/* ============================================================
+   * US mobile app development ad page — styles
+   Used only by includes/landing-us/page.php (/mobile-app-development-usa/).
+   Stands on its own: no main.css, no landing.css, no v2 styles, so this
+   page and the AU ad pages can change without breaking each other.
+   ============================================================ */
+:root {
+  --ink: #192b34; --muted: #4b5a62; --line: #e3dbd6; --tint: #fff5f0; --white: #fff;
+  /* --orange: large areas. --accent: a deeper orange for orange text and
+     ticks, dark enough to read on white (buttons use --btn, below).
+     --soft: light orange behind dark text. */
+  --orange: #f15a26; --accent: #c7410f; --accent-dark: #a3330a; --soft: #ffc4a6;
+  --peach: #ffe0cf; --sky: #d5e3ea; --sand: #f7e3b8;
+  /* One type scale for the whole page; every text style uses one of these.
+     Headings (Bricolage Grotesque):
+       --fs-h1    the hero heading
+       --fs-h2    every section heading, the contact panel's included
+       --fs-h3    every card title: projects, services, problems, stages,
+                  process steps, "What if" cards
+       --fs-h4    small titles: the facts row, the services bar, the
+                  contact steps, the FAQ questions
+     Text (Instrument Sans):
+       --fs-lead  the intro line under the hero and contact headings
+       body       1.0625rem (17px) for every paragraph and card text
+       --fs-btn   every button
+       --fs-small names, dates, checklists, chips, labels, footer
+       --fs-fine  the line under the form button */
+  --fs-h1: clamp(2.5rem, 5vw, 4.25rem); --fs-h2: clamp(2rem, 3.8vw, 3.25rem);
+  --fs-h3: clamp(1.25rem, 1.6vw, 1.375rem); --fs-h4: 1.125rem;
+  --fs-lead: clamp(1.125rem, 1.5vw, 1.25rem); --fs-btn: 1rem;
+  --fs-small: .9375rem; --fs-fine: .875rem;
+  /* buttons: the brand orange and hover of the v2 ad pages (landing.css
+     --lp-orange / --lp-orange-dark), brighter than the text orange --accent
+     (was #c7410f / #d0450f, which read as too dark) */
+  --btn: #f15a26; --btn-hover: #d64816;
+  --head: "Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --body: "Instrument Sans", "Helvetica Neue", Arial, sans-serif;
+  --gutter: 20px; /* as the v2 pages (.lp-container: 20px, 16px on phones); was clamp(20px, 4vw, 48px) */ --section: clamp(32px, 3.5vw, 44px); /* one gap for the hero top and every section, top and bottom (was clamp(64px, 8vw, 112px), then clamp(48px, 6vw, 80px)) */
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 96px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--white); color: var(--ink); font: 400 1.0625rem/1.6 var(--body); -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, ul, ol, figure, fieldset { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+fieldset { min-width: 0; border: 0; }
+h1, h2, h3 { font-family: var(--head); font-weight: 600; line-height: 1.1; letter-spacing: -0.025em; text-wrap: balance; }
+h1 { font-size: var(--fs-h1); line-height: 1.04; letter-spacing: -0.035em; }
+h2 { font-size: var(--fs-h2); }
+h3 { font-size: var(--fs-h3); line-height: 1.25; }
+a { color: inherit; }
+button, input, textarea { font: inherit; color: inherit; }
+svg { display: block; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid #2f8cff; outline-offset: 3px; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: fixed; z-index: 30; top: -80px; left: 16px; padding: 12px 18px; background: var(--ink); color: #fff; }
+.skip:focus { top: 12px; }
+.wrap { width: 100%; max-width: 1320px; /* v2's width: 1280px of content (was 1280px with up to 48px sides, so 1184) */ margin: 0 auto; padding: 0 var(--gutter); }
+.icon { width: 20px; height: 20px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 52px; padding: 13px 22px; border: 1px solid var(--btn); border-radius: 8px; background: var(--btn); color: #fff; font-size: var(--fs-btn); font-weight: 600; line-height: 1.2; text-decoration: none; cursor: pointer; transition: background .2s, color .2s, border-color .2s; }
+.btn:hover { border-color: var(--btn-hover); background: var(--btn-hover); }
+.btn .icon { transition: transform .2s; }
+.btn:hover .icon { transform: translateX(3px); }
+.btn--line { border-color: var(--ink); background: transparent; color: var(--ink); }
+.btn--line:hover { border-color: var(--ink); background: var(--ink); color: #fff; }
+.btn--small { min-height: 46px; padding: 10px 18px; }
+.btn[disabled] { opacity: .65; cursor: wait; }
+
+/* Header */
+.top { position: sticky; z-index: 20; top: 0; border-bottom: 1px solid var(--line); background: #fff; }
+/* header: 84px bar on desktop, 70px on phones (was 76, then 64); logo up to 224px wide (was 196) */
+.top .wrap { display: flex; align-items: center; gap: 28px; min-height: 70px; }
+.brand { flex: none; display: block; padding: 8px 0; } /* tap area at least 36px tall */
+.brand img { display: block; width: clamp(188px, 17vw, 224px); height: auto; }
+/* logo left, button right (the section links in the middle were removed) */
+.top .btn { margin-left: auto; }
+/* header button: the same orange pill as the v2 ad pages' "Free Consultation" */
+.btn--pill { min-height: 44px; padding: 11px 24px; border: 0; border-radius: 999px; background: var(--btn); white-space: nowrap; box-shadow: 0 8px 20px -8px rgba(241, 90, 38, .6); }
+.btn--pill:hover { background: var(--btn-hover); }
+
+/* Hero */
+/* soft warm wash from white at the header down to the page tint */
+.hero { padding: var(--section) 0 0; background: linear-gradient(180deg, #fff 0%, #fff8f4 55%, var(--tint) 100%); }
+.hero-grid { display: grid; gap: 32px; }
+/* one rhythm: heading → text 16, text → ticks 20, ticks → buttons 26
+   (was 20 / 28 / 32; phones and tablets are tighter still, below) */
+.hero-copy { display: grid; align-content: center; justify-items: start; }
+.hero-copy .lead { margin-top: 16px; }
+.hero-copy .checks { margin-top: 20px; gap: 8px; }
+.hero-copy .actions { margin-top: 26px; }
+.lead { max-width: 33em; color: var(--muted); font-size: var(--fs-lead); line-height: 1.55; }
+.checks { display: grid; gap: 12px; }
+.checks li { display: flex; gap: 12px; }
+.checks .icon { margin-top: 4px; color: var(--accent); }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+/* The phones stand on a soft orange circle with a faint ring around it,
+   instead of a flat orange box. */
+.stage { position: relative; width: 100%; aspect-ratio: 1.1; max-height: 500px; align-self: center; }
+.stage::before, .stage::after { content: ""; position: absolute; top: 50%; left: 50%; aspect-ratio: 1; border-radius: 50%; translate: -50% -50%; } /* translate, not transform: the hero motion's scale and rotate then turn them in place */
+.stage::before { width: min(88%, 450px); background: radial-gradient(circle at 30% 25%, #ff9a6e 0%, var(--orange) 55%, #e04a17 100%); box-shadow: 0 30px 60px -24px rgba(241, 90, 38, .55); }
+.stage::after { width: min(100%, 512px); border: 1px dashed rgba(241, 90, 38, .35); }
+.stage .phone { position: absolute; z-index: 1; top: 8%; width: min(36%, 205px); height: auto; }
+/* Phones and tablets: heading, then the app screens, then the text, ticks
+   and buttons. The text box steps aside (display: contents) so its pieces
+   and the screens share one column; desktop keeps text left, screens right.
+   Tighter rhythm here: heading → screens 16, screens → text 16,
+   text → ticks 18, ticks → buttons 24. */
+@media (max-width: 899.98px) {
+  .hero-grid { gap: 0; }
+  .hero-copy { display: contents; }
+  .hero-copy h1 { order: 1; }
+  .hero .stage { order: 2; margin-top: 16px; }
+  .hero-copy .lead { order: 3; margin-top: 16px; }
+  .hero-copy .checks { order: 4; margin-top: 18px; gap: 8px; }
+  .hero-copy .actions { order: 5; margin-top: 24px; }
+}
+.stage .phone--back { top: 16%; left: calc(50% + 2px); }
+.stage .phone--front { right: calc(50% - 10px); }
+.phone { filter: drop-shadow(0 22px 30px rgba(25, 43, 52, .28)); }
+.facts { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: clamp(32px, 4vw, 56px); padding: 28px 0; border-top: 1px solid var(--line); }
+.facts strong { display: block; font: 600 var(--fs-h4)/1.3 var(--head); letter-spacing: -0.01em; }
+.facts span { color: var(--muted); font-size: var(--fs-small); }
+
+/* Client logos: one dark band, the label on the left, logos sliding past */
+.clients { background: #1a2b33; color: #fff; }
+.clients .wrap { display: grid; gap: 22px; padding-top: 32px; padding-bottom: 32px; }
+.clients-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.clients h2 { max-width: 15em; color: #c5d0d5; font: 500 1.125rem/1.4 var(--body); letter-spacing: 0; }
+.clients-view { min-width: 0; overflow: hidden; -webkit-mask: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); mask: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
+.clients-track { display: flex; width: max-content; animation: clients 48s linear infinite; }
+.clients-track ul { display: flex; flex: none; align-items: center; gap: clamp(48px, 5.5vw, 84px); padding-right: clamp(48px, 5.5vw, 84px); }
+.clients-track li { flex: none; }
+.clients-track img { display: block; max-width: none; opacity: .85; }
+.clients.is-paused .clients-track { animation-play-state: paused; }
+@media (hover: hover) { .clients-view:hover .clients-track { animation-play-state: paused; } }
+@keyframes clients { to { transform: translateX(-50%); } }
+.pause { display: grid; place-items: center; width: 44px; height: 44px; flex: none; border: 1px solid rgba(255, 255, 255, .4); border-radius: 50%; background: none; color: #fff; cursor: pointer; }
+.pause:hover { background: #fff; color: var(--ink); }
+.pause svg { width: 16px; height: 16px; fill: currentColor; }
+.pause .play, .is-paused .pause .stop { display: none; }
+.is-paused .pause .play { display: block; }
+
+/* Sections: a short label on the left, the content on the right */
+.section { padding: var(--section) 0; }
+.section--tint { background: var(--tint); }
+.section--dark { background: var(--ink); color: #fff; }
+/* Every section opens with a centred heading — no label, no rule above */
+.intro { max-width: 46rem; margin: 0 auto; text-align: center; }
+.intro h2 { max-width: 17em; margin: 0 auto; }
+.intro .lead { max-width: 36em; margin: 14px auto 0; }
+.section--dark .lead { color: #c5d0d5; }
+.body { margin-top: clamp(24px, 3vw, 36px); }
+/* the narrower sections (accordions, tabs, FAQ) sit centred under the heading */
+.indent { max-width: 880px; margin-right: auto; margin-left: auto; }
+
+/* Problems */
+/* Problems: centred heading, no label or rule, three white cards */
+.problems { display: grid; gap: 20px; margin-top: clamp(24px, 3vw, 36px); list-style: none; }
+.problems li { display: flex; flex-direction: column; padding: clamp(24px, 2.4vw, 32px); border: 1px solid #f1e1d8; border-radius: 16px; background: #fff; box-shadow: 0 1px 2px rgba(25, 43, 52, .04), 0 12px 32px -18px rgba(25, 43, 52, .18); transition: transform .2s, box-shadow .2s; }
+.problems li:hover { transform: translateY(-3px); box-shadow: 0 1px 2px rgba(25, 43, 52, .04), 0 18px 40px -18px rgba(25, 43, 52, .26); }
+.problem-icon { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 20px; border-radius: 12px; background: #ffe9df; color: var(--accent); }
+.problem-icon .icon { width: 24px; height: 24px; }
+.problems h3 + p { margin-top: 10px; color: var(--muted); }
+/* pushed to the card's foot so the three fixes line up */
+.problems .fix { margin-top: auto; padding-top: 24px; }
+.problems .fix::before { content: ""; display: block; margin-bottom: 18px; border-top: 1px dashed #ead3c7; }
+.fix-label { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; color: var(--accent); font-size: .8125rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.fix-label .icon { width: 16px; height: 16px; stroke-width: 3; }
+.problems .fix p:last-child { color: var(--ink); font-weight: 500; }
+
+/* Sliding rows: projects and reviews */
+.rail-nav { display: flex; gap: 8px; }
+.round { display: grid; place-items: center; width: 48px; height: 48px; flex: none; border: 1px solid var(--ink); border-radius: 50%; background: #fff; cursor: pointer; }
+.round:hover:not(:disabled) { background: var(--ink); color: #fff; }
+.round:disabled { border-color: var(--line); color: #7f8b91; cursor: default; }
+.rail { display: flex; gap: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.rail::-webkit-scrollbar { display: none; }
+.rail > li { flex: 0 0 88%; scroll-snap-align: start; }
+.google { width: 22px; height: 22px; flex: none; }
+
+/* Projects: arrows sit on the slider, at the middle of the images.
+   The box is a size container, so cqw = the slider's width and the arrows
+   can find the image middle at every width: card width × (805 / 1000) / 2. */
+.rail-box { position: relative; container-type: inline-size; --card: 88cqw; }
+.rail-nav--over { position: absolute; inset: 0; pointer-events: none; }
+.rail-nav--over .round { position: absolute; top: calc(var(--card) * .4025); z-index: 2; width: 46px; height: 46px; border: 0; background: rgba(255, 255, 255, .94); color: var(--ink); box-shadow: 0 8px 22px -8px rgba(25, 43, 52, .45); transform: translateY(-50%); pointer-events: auto; transition: background .2s, color .2s; }
+.rail-nav--over .round:hover { background: var(--btn); color: #fff; }
+.rail-nav--over [data-prev] { left: 14px; }
+.rail-nav--over [data-next] { right: 14px; }
+/* phones and tablets, as on the v2 page: whole cards only — one project on
+   a phone, two on a tablet, nothing peeking in (was: the row ran to the
+   screen edges with the next card peeking in). The arrows sit on the
+   image's outer edges, half on and half off it, like the v2 portfolio. */
+@media (max-width: 899.98px) {
+  .rail-box .rail { gap: 16px; }
+  .work > li { flex-basis: 100%; }
+  .rail-box { --card: 100cqw; }
+  .rail-nav--over .round { width: 40px; height: 40px; }
+  .rail-nav--over [data-prev] { left: -12px; }
+  .rail-nav--over [data-next] { right: -12px; }
+}
+/* dots under each sliding row (added by landing-us.js): one per stop,
+   the current one long and orange, like the v2 page */
+.rail-dots { display: flex; justify-content: center; gap: 8px; margin-top: 20px; }
+.rail-dots[hidden] { display: none; }
+.rail-dots span { width: 8px; height: 8px; border-radius: 999px; background: #e6cfc3; transition: width .3s, background-color .3s; }
+.rail-dots span.is-on { width: 24px; background: var(--orange); }
+.shot { margin-bottom: 20px; border-radius: 20px; overflow: hidden; }
+.shot img { display: block; width: 100%; height: auto; aspect-ratio: 1000 / 805; object-fit: contain; }
+.work p { color: var(--muted); }
+.work .kind { margin-bottom: 4px; font-weight: 500; }
+.work h3 { margin-bottom: 8px; }
+
+/* Reviews: a small rating badge under the heading, then white cards in the
+   same style as the problem cards (soft border and shadow, rounded), each
+   with the reviewer's Google picture, name and date, the stars, their words
+   and a large soft quote mark in the corner. */
+.rating { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 10px; width: fit-content; margin: 12px auto 0; padding: 9px 18px; border: 1px solid #f1e1d8; border-radius: 999px; background: #fff; box-shadow: 0 6px 18px -12px rgba(25, 43, 52, .25); }
+.rating strong { font: 600 1.0625rem/1 var(--head); }
+.rating-stars { color: #b85c00; letter-spacing: .08em; line-height: 1; }
+.rating > span:last-child { color: var(--muted); }
+/* heading → badge 12, badge → cards 20 (the cards' own 6px shadow room on top) */
+.rating + .body { margin-top: 14px; }
+.rail-box--mid .rail-nav--over .round { top: 50%; }
+/* review cards are full of text, so their arrows sit on the cards' outer
+   edges: half over the card, half in the margin beside it */
+/* -18px, not -22px: the page edge is only 20px away on 900-1100px screens,
+   and -22px pushed the arrows 2px off screen (a sideways scroll) */
+.rail-box--mid .rail-nav--over [data-prev] { left: -18px; }
+.rail-box--mid .rail-nav--over [data-next] { right: -18px; }
+/* phones and tablets, as on the v2 page: whole cards only — one on a phone,
+   two on a tablet, no part-card peeking in. The box keeps a strip either
+   side and the arrows sit in it, beside the cards, so they never cover the
+   words. (Was: a centred pair of arrows under the cards.) */
+@media (max-width: 899.98px) {
+  .rail-box--mid { margin-right: -8px; margin-left: -8px; padding-right: 30px; padding-left: 30px; }
+  .rail-box--mid .rail { margin-right: 0; margin-left: 0; padding-right: 0; padding-left: 0; scroll-padding: 0; gap: 16px; }
+  .rail-box--mid .reviews > li { flex-basis: 100%; }
+  .rail-box--mid .rail-nav--over [data-prev] { left: 0; }
+  .rail-box--mid .rail-nav--over [data-next] { right: 0; }
+}
+@media (min-width: 640px) and (max-width: 899.98px) {
+  .rail-box--mid .reviews > li { flex-basis: calc((100% - 16px) / 2); }
+}
+@media (max-width: 639.98px) {
+  .reviews > li { padding: 22px 22px 26px; }
+}
+@media (max-width: 639.98px) {
+  .rating { flex-wrap: nowrap; gap: 8px; padding: 8px 14px; font-size: .9375rem; white-space: nowrap; }
+  .rating strong { font-size: 1rem; }
+  .rating .google { width: 18px; height: 18px; }
+}
+/* room above and below the cards so their shadow and hover lift are not cut off */
+.rail.reviews { padding-top: 6px; padding-bottom: 22px; margin-bottom: -16px; }
+.reviews > li { position: relative; display: flex; flex-direction: column; gap: 16px; padding: 26px 26px 30px; overflow: hidden; border: 1px solid #f1e1d8; border-radius: 16px; background: #fff; box-shadow: 0 1px 2px rgba(25, 43, 52, .04), 0 12px 32px -18px rgba(25, 43, 52, .18); transition: transform .2s, box-shadow .2s; }
+.reviews > li:hover { transform: translateY(-3px); box-shadow: 0 1px 2px rgba(25, 43, 52, .04), 0 18px 40px -18px rgba(25, 43, 52, .26); }
+.reviews > li::after { content: "\201C"; position: absolute; top: 14px; right: 22px; color: #ffd9c6; font: 700 5.5rem/1 var(--head); pointer-events: none; }
+.review-head { display: flex; align-items: center; gap: 12px; }
+.review-avatar { width: 44px; height: 44px; flex: none; border-radius: 50%; object-fit: cover; }
+.review-who { min-width: 0; padding-right: 52px; }
+.review-who strong, .review-who span { display: block; line-height: 1.35; }
+.review-who > span { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: var(--fs-small); }
+.review-who .google { width: 15px; height: 15px; }
+.stars { color: #b85c00; font-size: 1.125rem; line-height: 1; letter-spacing: .1em; }
+.reviews blockquote { margin: 0; color: var(--ink); font-size: 1.0625rem; line-height: 1.6; }
+
+/* Services: each card is a checkbox that adds to the brief */
+.services { display: grid; gap: 16px; }
+/* same card family as the problem and review cards: soft border, soft shadow.
+   Ticked: orange border, a faint orange wash, the tick filled in. */
+.service { position: relative; display: grid; grid-template-rows: auto auto 1fr; gap: 12px; height: 100%; padding: 26px; border: 1px solid #f1e1d8; border-radius: 16px; background: #fff; box-shadow: 0 1px 2px rgba(25, 43, 52, .04), 0 10px 28px -20px rgba(25, 43, 52, .2); cursor: pointer; transition: border-color .2s, box-shadow .2s, background-color .2s, transform .2s; }
+.service:hover { border-color: #e9b69d; transform: translateY(-2px); box-shadow: 0 1px 2px rgba(25, 43, 52, .04), 0 16px 34px -20px rgba(25, 43, 52, .3); }
+.service input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.service:has(input:checked) { border-color: var(--accent); background: #fff8f4; box-shadow: inset 0 0 0 1px var(--accent), 0 14px 30px -20px rgba(199, 65, 15, .45); }
+.service:has(input:focus-visible) { outline: 3px solid #2f8cff; outline-offset: 3px; }
+.service-top { display: flex; align-items: center; justify-content: space-between; color: var(--accent); font-weight: 600; }
+.tick { display: grid; place-items: center; width: 28px; height: 28px; border: 1.5px solid #9aa6ab; border-radius: 8px; background: #fff; color: transparent; transition: background-color .2s, border-color .2s; }
+.tick .icon { width: 17px; height: 17px; stroke-width: 3; }
+input:checked ~ .service-top .tick { border-color: var(--accent); background: var(--accent); color: #fff; }
+.service-name { font: 600 var(--fs-h3)/1.25 var(--head); letter-spacing: -0.025em; }
+.service-text { color: var(--muted); }
+/* the bar under the cards: dark, so the orange button stands out (the same
+   pill as the header's "Book a call") */
+.brief { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; margin-top: 20px; padding: 22px 22px 22px 28px; border-radius: 16px; background: var(--ink); color: #fff; }
+.brief p { display: grid; gap: 2px; }
+.brief strong { display: block; font: 600 var(--fs-h4)/1.3 var(--head); letter-spacing: -0.01em; }
+.brief span { color: #c5d0d5; }
+.brief.is-picked strong { color: #ffb08a; }
+.brief .btn--pill { min-height: 50px; padding: 13px 26px; box-shadow: 0 10px 24px -10px rgba(241, 90, 38, .7); }
+.brief .btn--pill:hover { background: var(--btn-hover); }
+
+/* Accordions */
+/* FAQ: one centred column of rounded boxes. The open one gets an orange
+   edge and its + turns into an orange ×. */
+.faq { display: grid; gap: 12px; max-width: 860px; margin-right: auto; margin-left: auto; }
+.fold { border: 1px solid #f1e1d8; border-radius: 14px; background: #fff; box-shadow: 0 1px 2px rgba(25, 43, 52, .04); transition: border-color .2s, box-shadow .2s; }
+.fold:hover { border-color: #e9b69d; }
+.fold[open] { border-color: #e9b69d; box-shadow: 0 14px 30px -22px rgba(199, 65, 15, .45); }
+.fold summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 18px 18px 18px 24px; font: 600 var(--fs-h4)/1.3 var(--head); letter-spacing: -0.01em; cursor: pointer; list-style: none; }
+.fold summary::-webkit-details-marker { display: none; }
+.fold summary .icon { width: 34px; height: 34px; padding: 8px; border-radius: 50%; background: #fff1ea; color: var(--accent); transition: transform .2s, background-color .2s, color .2s; }
+.fold[open] summary .icon { background: var(--accent); color: #fff; transform: rotate(45deg); }
+.fold-body { padding: 0 24px 22px; color: var(--muted); }
+.fold-body p { max-width: 62ch; }
+/* smooth open and close where the browser can animate to height: auto */
+@supports (interpolate-size: allow-keywords) {
+  .faq { interpolate-size: allow-keywords; }
+  .fold::details-content { height: 0; overflow: clip; transition: height .25s ease, content-visibility .25s allow-discrete; }
+  .fold[open]::details-content { height: auto; }
+}
+.faq-more { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 10px; margin-top: 28px; color: var(--muted); }
+.faq-more a { display: inline-flex; align-items: center; gap: 6px; color: var(--accent); font-weight: 600; text-decoration: none; }
+.faq-more a:hover { text-decoration: underline; }
+.faq-more .icon { width: 18px; height: 18px; }
+
+/* How we help: the four stages in one white panel. The 1px gaps over a
+   light background draw the dividers between them at every layout. */
+.stages { display: grid; gap: 1px; overflow: hidden; border: 1px solid #f1e1d8; border-radius: 20px; background: #f3e6df; box-shadow: 0 1px 2px rgba(25, 43, 52, .04), 0 12px 32px -18px rgba(25, 43, 52, .18); list-style: none; }
+.stages > li { display: flex; flex-direction: column; padding: clamp(24px, 2.4vw, 30px); background: #fff; }
+.stage-icon { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 18px; border-radius: 12px; background: #ffe9df; color: var(--accent); }
+.stage-icon .icon { width: 24px; height: 24px; }
+.stage-step { margin-bottom: 4px; color: var(--accent); font-size: .8125rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.stage-text { margin-top: 8px; color: var(--muted); }
+.stages .checks { gap: 8px; margin-top: auto; padding-top: 18px; color: var(--ink); font-size: var(--fs-small); }
+.stages .checks::before { content: ""; display: block; margin: 2px 0 6px; border-top: 1px dashed #ead3c7; }
+.stages .checks .icon { width: 16px; height: 16px; margin-top: 4px; stroke-width: 2.5; }
+
+/* Process */
+/* phones and tablets: steps down the page, a dashed line joining the
+   numbers on the left; desktop (below): steps across, line through them */
+.process { display: grid; counter-reset: step; list-style: none; }
+.process li { position: relative; padding: 0 0 30px 72px; counter-increment: step; }
+.process li:last-child { padding-bottom: 0; }
+.process li::before { content: counter(step); position: absolute; z-index: 1; top: 0; left: 0; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 0 6px #ffe9df; color: #fff; font: 700 1.125rem/1 var(--head); }
+.process li:not(:last-child)::after { content: ""; position: absolute; top: 58px; bottom: 6px; left: 23px; border-left: 2px dashed #ecc3ae; }
+.process h3 { padding-top: 10px; }
+.process p { margin-top: 6px; color: var(--muted); }
+
+/* What happens if…: three cards on the dark band */
+.whatif { display: grid; gap: 16px; list-style: none; }
+.whatif li { padding: clamp(24px, 2.4vw, 30px); border: 1px solid rgba(255, 255, 255, .12); border-radius: 16px; background: rgba(255, 255, 255, .045); transition: border-color .2s, background-color .2s; }
+.whatif li:hover { border-color: rgba(255, 176, 138, .45); background: rgba(255, 255, 255, .07); }
+.whatif-icon { display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 20px; border-radius: 12px; background: rgba(241, 90, 38, .18); color: #ff9e78; }
+.whatif-icon .icon { width: 24px; height: 24px; }
+.whatif-if { margin-bottom: 6px; color: #ffb08a; font-weight: 600; }
+.whatif h3 { color: #fff; }
+.whatif li > p:last-child { margin-top: 10px; color: #c5d0d5; }
+
+/* Contact */
+/* Contact: one rounded panel — dark side (heading, steps, promises) and
+   white side (form). Stacked on phones, side by side from 900px. */
+.contact { display: grid; overflow: hidden; border: 1px solid #f1e1d8; border-radius: 24px; background: #fff; box-shadow: 0 1px 2px rgba(25, 43, 52, .04), 0 24px 48px -28px rgba(25, 43, 52, .3); }
+.contact-copy { display: flex; flex-direction: column; gap: 20px; padding: clamp(28px, 4vw, 52px); background: var(--ink); color: #fff; }
+
+.contact-copy .lead { color: #c5d0d5; }
+.next { display: grid; gap: 22px; margin-top: 8px; counter-reset: next; list-style: none; }
+.next li { position: relative; padding-left: 52px; counter-increment: next; }
+.next li::before { content: counter(next); position: absolute; top: 0; left: 0; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--orange); color: #fff; font: 700 1rem/1 var(--head); }
+.next strong { display: block; font: 600 var(--fs-h4)/1.3 var(--head); letter-spacing: -0.01em; }
+.next span { display: block; margin-top: 4px; color: #c5d0d5; }
+.contact-trust { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 12px; list-style: none; }
+.contact-trust li { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border: 1px solid rgba(255, 255, 255, .16); border-radius: 999px; color: #e3e9ec; font-size: var(--fs-small); }
+.contact-trust .icon { width: 15px; height: 15px; color: #ffb08a; stroke-width: 3; }
+/* the form side: centred top to bottom against the dark side, so there
+   is no empty block under the form; one 14px gap between all the boxes,
+   across and down */
+.card { display: flex; flex-direction: column; justify-content: center; padding: clamp(28px, 4vw, 52px); background: #fff; }
+.card h3 { font-size: clamp(1.75rem, 2.6vw, 2.125rem); }
+.form-lead { margin: 10px 0 26px; color: var(--muted); font-size: 1.0625rem; }
+.fields { display: grid; gap: 14px; }
+.field { display: grid; gap: 6px; align-content: start; }
+.field label { font-size: var(--fs-small); font-weight: 600; }
+.field small { color: var(--muted); font-size: 1em; font-weight: 400; }
+.field input, .field textarea { width: 100%; min-height: 54px; padding: 14px 16px; border: 1px solid #7d8b92; border-radius: 12px; background: #fff; font-size: 1rem; transition: border-color .2s, box-shadow .2s; }
+.field input:hover, .field textarea:hover { border-color: var(--ink); }
+/* the placeholder is the only visible name of each box, so it is darker
+   than a usual hint (4.9:1 on white) */
+.field input::placeholder, .field textarea::placeholder { color: #66747b; opacity: 1; }
+.field input:focus, .field textarea:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px rgba(199, 65, 15, .2); }
+.field textarea { min-height: 124px; resize: vertical; }
+.field [aria-invalid="true"] { border-color: #b3261e; box-shadow: 0 0 0 1px #b3261e; }
+.error { color: #b3261e; font-size: var(--fs-small); font-weight: 500; }
+.error:empty { display: none; }
+.picked { padding: 12px 16px; border: 1px solid #f3cdb9; border-radius: 10px; background: var(--tint); }
+.btn--block { width: 100%; min-height: 56px; margin-top: 6px; }
+.fine { color: var(--muted); font-size: var(--fs-fine); text-align: center; }
+.done { display: grid; gap: 12px; justify-items: start; }
+.done h3 { margin: 0; }
+.done-icon { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: #e7f6ec; color: #1e7a3d; }
+.done-icon .icon { width: 26px; height: 26px; stroke-width: 3; }
+
+/* footer: phones — one centred stack (logo, links, ©) with small gaps;
+   desktop (below) — one row like the header: logo left, © centre, links right */
+.foot { padding: 24px 0; background: var(--ink); color: #c5d0d5; font-size: var(--fs-small); }
+.foot .wrap { display: grid; justify-items: center; gap: 12px; text-align: center; }
+.foot-brand { display: block; }
+.foot-brand img { display: block; width: 172px; height: auto; }
+.foot-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 24px; }
+.foot-links a { color: #e3e9ec; text-decoration: none; }
+.foot-links a:hover { color: #fff; text-decoration: underline; }
+.foot-copy { order: 3; color: #9fb0b8; }
+.stick { position: fixed; z-index: 15; right: 0; bottom: 0; left: 0; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: #fff; transform: translateY(110%); visibility: hidden; transition: transform .25s, visibility .25s; }
+.stick.is-on { transform: none; visibility: visible; }
+.stick .btn { width: 100%; }
+
+@media (min-width: 640px) {
+  .work > li { flex-basis: calc((100% - 16px) / 2); }
+  .rail-box { --card: calc(50cqw - 8px); }
+  .reviews > li { flex-basis: calc((100% - 20px) / 2); }
+  .services { grid-template-columns: 1fr 1fr; }
+  .stages { grid-template-columns: 1fr 1fr; }
+  .fields .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+}
+@media (max-width: 639.98px) {
+  .fields .pair { display: grid; gap: 14px; }
+  .hero .actions, .hero .actions .btn { width: 100%; }
+  .brief { padding: 20px; }
+  .brief .btn { width: 100%; }
+  /* compact service cards: number and tick on one line, tighter padding */
+  .services { gap: 12px; }
+  .service { gap: 8px; padding: 18px 18px 20px; border-radius: 14px; }
+}
+@media (min-width: 900px) {
+  .clients .wrap { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 40px; }
+  .clients-head { gap: 24px; }
+  .clients h2 { width: 11em; }
+  .work > li { flex-basis: calc((100% - 20px) / 2); }
+  .rail-box { --card: calc(50cqw - 10px); }
+  .reviews > li { flex-basis: calc((100% - 40px) / 3); }
+  .foot { padding: 20px 0; }
+  .foot .wrap { grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; text-align: left; }
+  .foot-brand { justify-self: start; }
+  .foot-brand img { width: 184px; }
+  .foot-copy { order: 0; }
+  .foot-links { justify-content: flex-end; justify-self: end; }
+  /* equal halves (was 1.08fr 1fr) and a square stage with bigger screens
+     (40% of it, up to 250px, was 36% up to 205px), so the screens match
+     the size of the heading beside them */
+  .hero-grid { grid-template-columns: 1fr 1fr; gap: clamp(40px, 5vw, 72px); }
+  .stage { aspect-ratio: 1; max-height: none; }
+  .stage::before { width: min(88%, 540px); }
+  .stage::after { width: min(100%, 612px); }
+  .stage .phone { top: 7%; width: min(40%, 250px); }
+  .stage .phone--back { top: 15%; }
+  .facts { grid-template-columns: repeat(4, 1fr); }
+  .problems { grid-template-columns: repeat(3, 1fr); gap: 24px; }
+  .services { grid-template-columns: repeat(3, 1fr); }
+  .whatif { grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .process { grid-template-columns: repeat(5, 1fr); gap: 24px; }
+  .process li { padding: 76px 0 0; text-align: center; }
+  .process li::before { left: 50%; transform: translateX(-50%); }
+  .process li:not(:last-child)::after { top: 23px; right: auto; bottom: auto; left: calc(50% + 36px); width: calc(100% + 24px - 72px); border-top: 2px dashed #ecc3ae; border-left: 0; }
+  .process p { max-width: 15em; margin-right: auto; margin-left: auto; }
+  .contact { grid-template-columns: 0.9fr 1.1fr; }
+  .stick { display: none; }
+}
+@media (max-width: 899.98px) { .foot { padding-bottom: 96px; } }
+@media (max-width: 639.98px) { .top .wrap { gap: 16px; } }
+@media (min-width: 900px) { .top .wrap { min-height: 84px; } }
+/* phones: the v2 pages' 16px sides */
+@media (max-width: 575.98px) { :root { --gutter: 16px; } }
+@media (max-width: 639.98px) { .top .btn--pill { padding: 10px 16px; font-size: .9375rem; } }
+@media (max-width: 359.98px) { .brand img { width: 146px; } .top .btn--pill { padding: 9px 13px; font-size: .875rem; } }
+/* Motion: light and once only, never in the way.
+   - Hero: the orange circle grows in, the dashed ring turns very slowly,
+     the two app screens rise into place and then float gently, out of
+     step with each other. The text under the heading fades up after it.
+     The heading and the front screen are never hidden (opacity 0 would
+     delay the page's first big paint), they only move.
+   - Further down: section headings and cards fade up as they come on
+     screen, a few at a time (landing-us.js adds .reveal / .is-in; without
+     the script, or with reduced motion, everything is simply there).
+   Moves use the separate translate / scale / rotate properties, so they
+   don't fight the cards' own hover lift (which uses transform). */
+@media (prefers-reduced-motion: no-preference) {
+  .stage::before { animation: mc-grow .9s cubic-bezier(.2, .7, .2, 1) both; }
+  .stage::after { animation: mc-fade 1s .2s ease-out both; }
+  /* the turning ring's box grows into a bigger square as it turns (the
+     circle itself doesn't), which would poke past the page edge and let
+     the page scroll sideways: the hero clips it, and browsers too old to
+     clip keep the ring still */
+  @supports (overflow: clip) {
+    .hero { overflow-x: clip; }
+    .stage::after { animation: mc-fade 1s .2s ease-out both, mc-turn 90s linear infinite; }
+  }
+  .stage .phone { animation: mc-phone-in .9s .1s cubic-bezier(.2, .7, .2, 1) both, mc-float 6s 1.1s ease-in-out infinite alternate; }
+  .stage .phone--back { animation-name: mc-phone-in-back, mc-float; animation-delay: .25s, 1.9s; animation-duration: .9s, 7s; }
+  .hero-copy .lead, .hero-copy .checks, .hero-copy .actions { animation: mc-rise .7s cubic-bezier(.2, .7, .2, 1) both; }
+  .hero-copy .lead { animation-delay: .1s; }
+  .hero-copy .checks { animation-delay: .2s; }
+  .hero-copy .actions { animation-delay: .3s; }
+  .reveal { opacity: 0; }
+  .reveal.is-in { animation: mc-rise .7s var(--delay, 0s) cubic-bezier(.2, .7, .2, 1) both; }
+  /* project pictures zoom in a touch under the mouse */
+  .shot img { transition: scale .5s cubic-bezier(.2, .7, .2, 1); }
+  @media (hover: hover) { .work > li:hover .shot img { scale: 1.035; } }
+}
+@keyframes mc-grow { from { opacity: 0; scale: .82; } }
+@keyframes mc-fade { from { opacity: 0; } }
+@keyframes mc-turn { to { rotate: 1turn; } }
+@keyframes mc-phone-in { from { transform: translateY(44px); } }
+@keyframes mc-phone-in-back { from { opacity: 0; transform: translateY(64px); } }
+@keyframes mc-float { to { translate: 0 -10px; } }
+/* an explicit end: .reveal itself is opacity 0, so "from" alone would end there */
+@keyframes mc-rise { from { opacity: 0; translate: 0 20px; } to { opacity: 1; translate: 0 0; } }
+@media print { .reveal { opacity: 1 !important; animation: none !important; } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; }
+  .clients-track { width: auto; animation: none; }
+  .clients-track ul { flex: 1; flex-wrap: wrap; gap: 28px 48px; padding: 0; }
+  .clients-track ul + ul, .pause { display: none; }
+}
+@media (min-width: 1024px) { .stages { grid-template-columns: repeat(4, 1fr); } }

@@ -8,3 +8,5 @@
 error_log
 # Designer source renders: too large for GitHub (100 MB per-file limit).
 # The site uses the trimmed .webp made from them.
+# Static HTML copies (e.g. us-app-development.html): kept locally, not in git
+*.html
