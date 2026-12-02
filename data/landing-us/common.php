@@ -60,7 +60,7 @@ return [
     ],
 
     /* ---- client logos: [file in landing-us/clients/, width, height, name] ---- */
-    'clients_title' => 'Trusted by businesses and government teams',
+    // 'clients_title' => 'Trusted by businesses and government teams',
     'clients' => [
         ['the-australia-today.webp',       77, 72, 'The Australia Today'],
         ['victoria-state-government.webp', 111, 65, 'Victoria State Government'],

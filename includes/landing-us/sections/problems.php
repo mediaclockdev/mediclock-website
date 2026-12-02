@@ -7,7 +7,11 @@
 <section class="section problems-sec" aria-labelledby="h-problems">
   <div class="wrap">
     <?= us_intro('h-problems', $us['problems_title']) ?>
-    <ul class="problems">
+    <!-- .swipe-box: on phones and tablets the cards slide, with the same
+         round arrows as the project and review sliders (hidden on desktop,
+         where the cards sit in a grid) -->
+    <div class="swipe-box">
+    <ul class="problems swipe" id="problems-row">
       <?php foreach ($us['problems'] as [$usTitle, $usText, $usFix, $usIcon]): ?>
       <li>
         <span class="problem-icon"><?= us_icon($usIcon) ?></span>
@@ -20,5 +24,7 @@
       </li>
       <?php endforeach; unset($usTitle, $usText, $usFix, $usIcon); ?>
     </ul>
+    <?= us_rail_nav('problem', 'problems-row', 'rail-nav--over') ?>
+    </div>
   </div>
 </section>

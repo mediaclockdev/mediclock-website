@@ -23,7 +23,7 @@
          data-empty-count="<?= $e($us['brief_empty_count']) ?>" data-empty-text="<?= $e($us['brief_empty_text']) ?>"
          data-count="<?= $e($us['brief_count']) ?>" data-text="<?= $e($us['brief_text']) ?>">
       <p aria-live="polite"><strong id="brief-count"><?= $e($us['brief_empty_count']) ?></strong><span id="brief-text"><?= $e($us['brief_empty_text']) ?></span></p>
-      <a class="btn btn--pill" href="#contact"><?= $e($us['brief_cta']) ?> <?= us_icon('arrow') ?></a>
+      <a class="btn btn--pill" href="#book-a-call"><?= $e($us['brief_cta']) ?> <?= us_icon('arrow') ?></a>
     </div>
   </div>
 </section>

@@ -13,6 +13,6 @@
       <?= us_fold($usQ, '<p>' . $e($usA) . '</p>', $usI === 0, 'faq') ?>
       <?php endforeach; unset($usI, $usQ, $usA); ?>
     </div>
-    <p class="faq-more"><?= $e($us['faq_more']) ?> <a href="#contact"><?= $e($us['faq_more_cta']) ?> <?= us_icon('arrow') ?></a></p>
+    <p class="faq-more"><?= $e($us['faq_more']) ?> <a href="#book-a-call"><?= $e($us['faq_more_cta']) ?> <?= us_icon('arrow') ?></a></p>
   </div>
 </section>

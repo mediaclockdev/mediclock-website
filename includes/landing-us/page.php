@@ -127,7 +127,7 @@ unset($usFaq, $usQ, $usA);
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap">
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
     <link rel="stylesheet" href="<?= $e(asset_url('assets/css/landing-us.css')) ?>">
     <!-- AD TRACKING: paste the US campaign's Google or Meta tag here.
      A successful form sends the dataLayer event "us_app_lead".
@@ -144,7 +144,7 @@ unset($usFaq, $usQ, $usA);
             <?php /* no section links in the header: an ad page keeps visitors on
                      one path, down the page to the form (the links were Reviews,
                      Our work, Services, Process, FAQ) */ ?>
-            <a class="btn btn--pill" href="#contact"><?= $e($us['header_cta']) ?></a>
+            <a class="btn btn--pill" href="#book-a-call"><?= $e($us['header_cta']) ?></a>
         </div>
     </header>
 
@@ -184,7 +184,7 @@ unset($usSection);
     </footer>
 
     <!-- phone-size button: shows after the hero, hides at the form -->
-    <div class="stick" id="stick"><a class="btn" href="#contact"><?= $e($us['sticky_cta']) ?>
+    <div class="stick" id="stick"><a class="btn" href="#book-a-call"><?= $e($us['sticky_cta']) ?>
             <?= us_icon('arrow') ?></a></div>
 
     <script src="<?= $e(asset_url('assets/js/landing-us.js')) ?>" defer></script>

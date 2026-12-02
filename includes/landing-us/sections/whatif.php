@@ -6,7 +6,9 @@
 <section class="section section--dark" aria-labelledby="h-whatif">
   <div class="wrap">
     <?= us_intro('h-whatif', $us['whatif_title']) ?>
-    <ul class="body whatif">
+    <!-- .swipe-box: see problems.php -->
+    <div class="body swipe-box">
+    <ul class="whatif swipe" id="whatif-row">
       <?php foreach ($us['whatif'] as $usItem): ?>
       <li>
         <span class="whatif-icon"><?= us_icon($usItem['icon']) ?></span>
@@ -16,5 +18,7 @@
       </li>
       <?php endforeach; unset($usItem); ?>
     </ul>
+    <?= us_rail_nav('answer', 'whatif-row', 'rail-nav--over') ?>
+    </div>
   </div>
 </section>

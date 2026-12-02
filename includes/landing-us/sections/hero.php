@@ -11,13 +11,13 @@
         <p class="lead"><?= $e($us['hero_lead']) ?></p>
         <?= us_checks($us['hero_checks']) ?>
         <div class="actions">
-          <a class="btn" href="#contact"><?= $e($us['hero_cta']) ?> <?= us_icon('arrow') ?></a>
+          <a class="btn" href="#book-a-call"><?= $e($us['hero_cta']) ?> <?= us_icon('arrow') ?></a>
           <a class="btn btn--line" href="#services"><?= $e($us['hero_cta_2']) ?></a>
         </div>
       </div>
       <div class="stage">
         <?php foreach ($us['hero_phones'] as $usPhone): ?>
-        <img class="phone phone--<?= $e($usPhone['class']) ?>" src="<?= $e(img_src($usPhone['src'])) ?>" alt="<?= $e($usPhone['alt']) ?>" width="<?= (int) $usPhone['w'] ?>" height="<?= (int) $usPhone['h'] ?>"<?= $usPhone['class'] === 'front' ? ' fetchpriority="high"' : '' ?>>
+        <span class="phone phone--<?= $e($usPhone['class']) ?>"><img src="<?= $e(img_src($usPhone['src'])) ?>" alt="<?= $e($usPhone['alt']) ?>" width="<?= (int) $usPhone['w'] ?>" height="<?= (int) $usPhone['h'] ?>"<?= $usPhone['class'] === 'front' ? ' fetchpriority="high"' : '' ?>></span>
         <?php endforeach; unset($usPhone); ?>
       </div>
     </div>

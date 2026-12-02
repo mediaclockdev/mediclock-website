@@ -24,7 +24,10 @@
         <?php endforeach; unset($usItem); ?>
       </ul>
     </div>
-    <div class="card">
+    <!-- #book-a-call: every "book a call" button lands here, on the form
+         itself (on a phone it sits below the dark panel, so #contact landed
+         above it) -->
+    <div class="card" id="book-a-call">
       <div id="form-area">
         <h3><?= $e($us['form_title']) ?></h3>
         <p class="form-lead"><?= $e($us['form_lead']) ?></p>

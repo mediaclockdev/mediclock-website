@@ -5,6 +5,28 @@
    The words it shows come from data-* attributes printed by the PHP
    (data/landing-us/common.php), with the same English as a fallback.
    ============================================================ */
+/* Controls row under a slider (phones and tablets, landing-us.css
+   ".slide-bar"): back arrow, the dots, next arrow. The two buttons are
+   copies of the slider's own arrows and simply press them, so each slider
+   keeps one set of rules for stepping, looping and autoplay. */
+function usSlideBar(box, dots) {
+  "use strict";
+  var prev = box.querySelector("[data-prev]"), next = box.querySelector("[data-next]");
+  if (!prev || !next) return;
+  var bar = document.createElement("div");
+  bar.className = "slide-bar";
+  dots.replaceWith(bar);
+  var copy = function (btn) {
+    var b = btn.cloneNode(true);
+    b.removeAttribute("data-prev");
+    b.removeAttribute("data-next");
+    b.classList.add("slide-bar-btn");
+    b.addEventListener("click", function () { btn.click(); });
+    return b;
+  };
+  bar.append(copy(prev), dots, copy(next));
+}
+
 (function () {
   "use strict";
   const $ = (s, r) => (r || document).querySelector(s);
@@ -54,6 +76,7 @@
     dots.className = "rail-dots";
     dots.setAttribute("aria-hidden", "true");
     box.after(dots);
+    usSlideBar(box, dots);
     let dotCount = -1;
     const sync = () => {
       const n = last() + 1, i = current();
@@ -167,15 +190,6 @@
     if (document.fonts) document.fonts.ready.then(sync);
     sync();
   });
-
-  /* Client logos: pause and play */
-  const clients = $("#clients"), pause = $("#clients-pause");
-  if (clients && pause) {
-    pause.addEventListener("click", () => {
-      const off = clients.classList.toggle("is-paused");
-      pause.setAttribute("aria-label", off ? "Play client logos" : "Pause client logos");
-    });
-  }
 
   /* Services: what the visitor picks is added to the form */
   const brief = $(".brief");
@@ -352,6 +366,57 @@
       send.disabled = false;
       send.innerHTML = label;
     }
+  });
+})();
+
+/* Swipe rows (.swipe): on phones and tablets the problem cards and the
+   "What if" cards scroll sideways (landing-us.css). This adds a dot per
+   card under the row and lights the one in view, as the v2 page does
+   (landing-v2.js). The dots are hidden on desktop, where the cards sit in
+   a grid. */
+(function () {
+  "use strict";
+  document.querySelectorAll(".swipe").forEach(function (row) {
+    var cards = row.children;
+    if (cards.length < 2) return;
+    var dots = document.createElement("div");
+    dots.className = "swipe-dots";
+    dots.setAttribute("aria-hidden", "true");
+    for (var i = 0; i < cards.length; i++) dots.appendChild(document.createElement("span"));
+    /* dots (and the arrows, in .slide-bar) under the whole box */
+    var box = row.closest(".swipe-box") || row;
+    box.after(dots);
+    usSlideBar(box, dots);
+    var sync = function () {
+      var step = cards[1].offsetLeft - cards[0].offsetLeft || row.clientWidth;
+      var on = Math.round(row.scrollLeft / step);
+      /* the last card can't scroll to the left edge: at the end, it's lit */
+      if (row.scrollLeft + row.clientWidth >= row.scrollWidth - 2) on = cards.length - 1;
+      Array.prototype.forEach.call(dots.children, function (d, n) {
+        d.classList.toggle("is-on", n === Math.min(on, cards.length - 1));
+      });
+    };
+    row.addEventListener("scroll", sync, { passive: true });
+    window.addEventListener("resize", sync);
+    sync();
+
+    /* arrows: one card at a time, and round the ends like the other
+       sliders ("next" on the last card goes back to the first) */
+    var calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+    /* worked out in whole cards, so a second tap while the row is still
+       moving goes on to the next card rather than somewhere in between */
+    var go = function (dir) {
+      var step = cards[1].offsetLeft - cards[0].offsetLeft || row.clientWidth;
+      var max = row.scrollWidth - row.clientWidth, last = cards.length - 1;
+      var at = row.scrollLeft >= max - 2 ? last : Math.round(row.scrollLeft / step);
+      var to = at + dir;
+      if (to > last) to = 0;
+      else if (to < 0) to = last;
+      row.scrollTo({ left: to === last ? max : Math.min(to * step, max), behavior: calm.matches ? "auto" : "smooth" });
+    };
+    var prev = box.querySelector("[data-prev]"), next = box.querySelector("[data-next]");
+    if (prev) prev.addEventListener("click", function () { go(-1); });
+    if (next) next.addEventListener("click", function () { go(1); });
   });
 })();
 
