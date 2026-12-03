@@ -11,7 +11,8 @@
    keeps one set of rules for stepping, looping and autoplay. */
 function usSlideBar(box, dots) {
   "use strict";
-  var prev = box.querySelector("[data-prev]"), next = box.querySelector("[data-next]");
+  var prev = box.querySelector("[data-prev]"),
+    next = box.querySelector("[data-next]");
   if (!prev || !next) return;
   var bar = document.createElement("div");
   bar.className = "slide-bar";
@@ -21,7 +22,9 @@ function usSlideBar(box, dots) {
     b.removeAttribute("data-prev");
     b.removeAttribute("data-next");
     b.classList.add("slide-bar-btn");
-    b.addEventListener("click", function () { btn.click(); });
+    b.addEventListener("click", function () {
+      btn.click();
+    });
     return b;
   };
   bar.append(copy(prev), dots, copy(next));
@@ -50,7 +53,9 @@ function usSlideBar(box, dots) {
        for reduced motion. Scrolling down the page with a finger on the row
        is not a swipe and does not count. */
   $$("[data-rail]").forEach((box) => {
-    const rail = $(".rail", box), prev = $("[data-prev]", box), next = $("[data-next]", box);
+    const rail = $(".rail", box),
+      prev = $("[data-prev]", box),
+      next = $("[data-next]", box);
     const cards = rail ? rail.children : [];
     if (!rail || !prev || !next || !cards.length) return;
     const delay = parseInt(box.dataset.autoplay, 10) || 0;
@@ -59,13 +64,27 @@ function usSlideBar(box, dots) {
 
     /* distance from one card to the next, and the last stop, read live so
        they follow the layout (one, two or three cards across) */
-    const step = () => (cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : rail.clientWidth) || 1;
-    const last = () => Math.max(0, Math.ceil((rail.scrollWidth - rail.clientWidth) / step() - 0.05));
-    const atEnd = () => rail.scrollLeft + rail.clientWidth > rail.scrollWidth - 8;
-    const current = () => (atEnd() ? last() : Math.min(last(), Math.round(rail.scrollLeft / step())));
-    const go = (i) => rail.scrollTo({ left: i * step(), behavior: calm.matches ? "auto" : "smooth" });
+    const step = () =>
+      (cards.length > 1
+        ? cards[1].offsetLeft - cards[0].offsetLeft
+        : rail.clientWidth) || 1;
+    const last = () =>
+      Math.max(
+        0,
+        Math.ceil((rail.scrollWidth - rail.clientWidth) / step() - 0.05),
+      );
+    const atEnd = () =>
+      rail.scrollLeft + rail.clientWidth > rail.scrollWidth - 8;
+    const current = () =>
+      atEnd() ? last() : Math.min(last(), Math.round(rail.scrollLeft / step()));
+    const go = (i) =>
+      rail.scrollTo({
+        left: i * step(),
+        behavior: calm.matches ? "auto" : "smooth",
+      });
     const slide = (dir) => {
-      const i = current(), end = last();
+      const i = current(),
+        end = last();
       if (loop && dir > 0 && i >= end) return go(0);
       if (loop && dir < 0 && i <= 0) return go(end);
       go(Math.max(0, Math.min(end, i + dir)));
@@ -79,14 +98,18 @@ function usSlideBar(box, dots) {
     usSlideBar(box, dots);
     let dotCount = -1;
     const sync = () => {
-      const n = last() + 1, i = current();
+      const n = last() + 1,
+        i = current();
       if (n !== dotCount) {
         dotCount = n;
         dots.textContent = "";
-        for (let k = 0; k < n; k++) dots.appendChild(document.createElement("span"));
+        for (let k = 0; k < n; k++)
+          dots.appendChild(document.createElement("span"));
         dots.hidden = n < 2;
       }
-      Array.from(dots.children).forEach((d, k) => d.classList.toggle("is-on", k === i));
+      Array.from(dots.children).forEach((d, k) =>
+        d.classList.toggle("is-on", k === i),
+      );
       if (!loop) {
         prev.disabled = rail.scrollLeft < 8;
         next.disabled = atEnd();
@@ -94,20 +117,30 @@ function usSlideBar(box, dots) {
     };
 
     /* autoplay */
-    const firstDelay = Math.min(delay, 1500), recheck = 500;
-    let timer = 0, wait = firstDelay, onScreen = false, held = false, keyboard = false, touchX = 0, touchY = 0;
+    const firstDelay = Math.min(delay, 1500),
+      recheck = 500;
+    let timer = 0,
+      wait = firstDelay,
+      onScreen = false,
+      held = false,
+      keyboard = false,
+      touchX = 0,
+      touchY = 0;
     const schedule = (ms) => {
       if (!loop) return;
       clearTimeout(timer);
       if (onScreen) timer = setTimeout(tick, ms || wait);
     };
     const blocked = () =>
-      held || document.hidden || calm.matches ||
+      held ||
+      document.hidden ||
+      calm.matches ||
       (keyboard && box.contains(document.activeElement)) ||
       /* touch screens keep :hover on the last thing tapped, so mouse only */
       (canHover.matches && box.matches(":hover"));
     function tick() {
-      const i = current(), to = i >= last() ? 0 : i + 1;
+      const i = current(),
+        to = i >= last() ? 0 : i + 1;
       const img = cards[to] && cards[to].querySelector("img");
       if (blocked() || (img && !img.complete)) return schedule(recheck);
       wait = delay;
@@ -121,21 +154,27 @@ function usSlideBar(box, dots) {
     };
 
     if (loop && "IntersectionObserver" in window) {
-      new IntersectionObserver((entries) => {
-        /* the share showing, not isIntersecting: some browsers set that as
+      new IntersectionObserver(
+        (entries) => {
+          /* the share showing, not isIntersecting: some browsers set that as
            soon as any of the row shows, whatever the threshold */
-        const now = entries[entries.length - 1].intersectionRatio >= 0.29;
-        if (now === onScreen) return;
-        onScreen = now;
-        schedule();
-      }, { threshold: 0.3 }).observe(rail);
+          const now = entries[entries.length - 1].intersectionRatio >= 0.29;
+          if (now === onScreen) return;
+          onScreen = now;
+          schedule();
+        },
+        { threshold: 0.3 },
+      ).observe(rail);
 
       /* the images load lazily, only once their card is scrolled to, so a
          card could slide in empty: load them all once the page has (or the
          row is nearly on screen, if that is sooner) */
-      const preload = new IntersectionObserver((entries) => {
-        if (entries[entries.length - 1].isIntersecting) loadAll();
-      }, { rootMargin: "800px 0px" });
+      const preload = new IntersectionObserver(
+        (entries) => {
+          if (entries[entries.length - 1].isIntersecting) loadAll();
+        },
+        { rootMargin: "800px 0px" },
+      );
       function loadAll() {
         preload.disconnect();
         $$('img[loading="lazy"]', rail).forEach((img) => {
@@ -149,94 +188,147 @@ function usSlideBar(box, dots) {
 
       /* touch events, not pointer ones: a pointer is cancelled as soon as a
          swipe starts scrolling, while the finger is still down */
-      rail.addEventListener("touchstart", (e) => {
-        touchX = e.touches[0].clientX;
-        touchY = e.touches[0].clientY;
-        held = true;
-      }, { passive: true });
+      rail.addEventListener(
+        "touchstart",
+        (e) => {
+          touchX = e.touches[0].clientX;
+          touchY = e.touches[0].clientY;
+          held = true;
+        },
+        { passive: true },
+      );
       ["touchend", "touchcancel"].forEach((type) => {
-        rail.addEventListener(type, (e) => {
-          held = e.touches.length > 0;
-          /* only a sideways swipe counts, judged by the finger */
-          const dx = Math.abs(e.changedTouches[0].clientX - touchX);
-          const dy = Math.abs(e.changedTouches[0].clientY - touchY);
-          if (dx > 10 && dx > dy) handled();
-        }, { passive: true });
+        rail.addEventListener(
+          type,
+          (e) => {
+            held = e.touches.length > 0;
+            /* only a sideways swipe counts, judged by the finger */
+            const dx = Math.abs(e.changedTouches[0].clientX - touchX);
+            const dy = Math.abs(e.changedTouches[0].clientY - touchY);
+            if (dx > 10 && dx > dy) handled();
+          },
+          { passive: true },
+        );
       });
-      rail.addEventListener("wheel", (e) => {
-        /* a real sideways swipe, not the sideways drift in a scroll down */
-        if (Math.abs(e.deltaX) > 10 && Math.abs(e.deltaX) > Math.abs(e.deltaY)) handled();
-      }, { passive: true });
+      rail.addEventListener(
+        "wheel",
+        (e) => {
+          /* a real sideways swipe, not the sideways drift in a scroll down */
+          if (
+            Math.abs(e.deltaX) > 10 &&
+            Math.abs(e.deltaX) > Math.abs(e.deltaY)
+          )
+            handled();
+        },
+        { passive: true },
+      );
       /* focus only counts when it came from the keyboard: a clicked arrow
          keeps its focus too, and would stop the row for good */
-      document.addEventListener("keydown", () => { keyboard = true; }, true);
-      document.addEventListener("pointerdown", () => { keyboard = false; }, true);
+      document.addEventListener(
+        "keydown",
+        () => {
+          keyboard = true;
+        },
+        true,
+      );
+      document.addEventListener(
+        "pointerdown",
+        () => {
+          keyboard = false;
+        },
+        true,
+      );
     }
 
-    prev.addEventListener("click", () => { slide(-1); handled(); });
-    next.addEventListener("click", () => { slide(1); handled(); });
+    prev.addEventListener("click", () => {
+      slide(-1);
+      handled();
+    });
+    next.addEventListener("click", () => {
+      slide(1);
+      handled();
+    });
 
     let ticking = false;
-    rail.addEventListener("scroll", () => {
-      schedule();
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(() => {
-        ticking = false;
-        sync();
-      });
-    }, { passive: true });
+    rail.addEventListener(
+      "scroll",
+      () => {
+        schedule();
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(() => {
+          ticking = false;
+          sync();
+        });
+      },
+      { passive: true },
+    );
     window.addEventListener("resize", sync);
     if (document.fonts) document.fonts.ready.then(sync);
     sync();
   });
 
-  /* Services: what the visitor picks is added to the form */
+  /* Services: what the visitor picks is added to the form, and the bar
+     under the cards shows it: a count beside its title (read out as
+     "2 selected"), its line changes and each pick becomes a chip */
   const brief = $(".brief");
-  const picks = $$(".service input"), picked = $("#picked"), interest = $("#interest");
+  const picks = $$(".service input"),
+    picked = $("#picked"),
+    interest = $("#interest");
   if (brief && picked && interest) {
-    const say = brief.dataset;
+    const say = brief.dataset,
+      count = $("#brief-count"),
+      line = $("#brief-text"),
+      chips = $("#brief-picks");
+    let shown = 0;
     const updateBrief = () => {
       const names = picks.filter((p) => p.checked).map((p) => p.value);
       interest.value = names.join(", ");
-      $("#brief-count").textContent = names.length
-        ? (say.count || "{n} selected").replace("{n}", names.length)
-        : say.emptyCount || "Choose what you need";
-      $("#brief-text").textContent = names.length
-        ? say.text || "We’ve added this to your request."
-        : say.emptyText || "Select one or more services above, or tell us in your own words.";
       picked.hidden = !names.length;
-      brief.classList.toggle("is-picked", names.length > 0);
       $("#picked-list").textContent = names.join(", ");
+      brief.classList.toggle("is-picked", names.length > 0);
+      line.textContent = names.length ? say.text : say.emptyText;
+      // the count: the number for the eye, "2 selected" for screen readers
+      count.hidden = chips.hidden = !names.length;
+      if (names.length !== shown) {
+        const n = document.createElement("span"),
+          sr = document.createElement("span");
+        n.textContent = names.length;
+        n.setAttribute("aria-hidden", "true");
+        sr.className = "sr";
+        sr.textContent = (say.count || "{n} selected").replace("{n}", names.length);
+        count.replaceChildren(n, sr);
+        // replay the pop on each change
+        count.style.animation = "none";
+        void count.offsetWidth;
+        count.style.animation = "";
+        shown = names.length;
+      }
+      // keep the chips already there, so only a new one pops in
+      const have = new Map($$("li", chips).map((li) => [li.textContent, li]));
+      chips.replaceChildren(
+        ...names.map((name) => {
+          if (have.has(name)) return have.get(name);
+          const li = document.createElement("li");
+          li.textContent = name;
+          return li;
+        }),
+      );
     };
     picks.forEach((p) => p.addEventListener("change", updateBrief));
     updateBrief();
   }
 
-  /* What-if tabs. Without JavaScript every answer is visible. */
-  const tablist = $("#tabs");
-  if (tablist) {
-    const tabs = $$('[role="tab"]', tablist);
-    const pick = (i, focus) => {
-      tabs.forEach((tab, n) => {
-        tab.setAttribute("aria-selected", String(n === i));
-        tab.tabIndex = n === i ? 0 : -1;
-        document.getElementById(tab.getAttribute("aria-controls")).hidden = n !== i;
-      });
-      if (focus) tabs[i].focus();
-    };
-    tabs.forEach((tab, i) => {
-      tab.addEventListener("click", () => pick(i));
-      tab.addEventListener("keydown", (ev) => {
-        const n = tabs.length;
-        const to = { ArrowRight: (i + 1) % n, ArrowLeft: (i + n - 1) % n, Home: 0, End: n - 1 }[ev.key];
-        if (to === undefined) return;
-        ev.preventDefault();
-        pick(to, true);
+  /* Service cards: the soft glow follows the mouse (--x / --y); mouse and
+     pen only, so a tap never leaves it behind */
+  if (window.matchMedia("(hover: hover)").matches) {
+    $$(".service").forEach((card) => {
+      card.addEventListener("pointermove", (ev) => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty("--x", ev.clientX - r.left + "px");
+        card.style.setProperty("--y", ev.clientY - r.top + "px");
       });
     });
-    tablist.hidden = false;
-    if (tabs.length) pick(0);
   }
 
   /* Phone-size button: shows after the hero, hides at the form */
@@ -244,7 +336,9 @@ function usSlideBar(box, dots) {
   if (stick && "IntersectionObserver" in window) {
     const seen = { hero: true, contact: false };
     const watch = new IntersectionObserver((entries) => {
-      entries.forEach((e) => { seen[e.target.id] = e.isIntersecting; });
+      entries.forEach((e) => {
+        seen[e.target.id] = e.isIntersecting;
+      });
       stick.classList.toggle("is-on", !seen.hero && !seen.contact);
     });
     watch.observe($("#hero"));
@@ -262,10 +356,12 @@ function usSlideBar(box, dots) {
        shows an error; everything is checked again on Send */
   const form = $("#lead-form");
   if (!form) return;
-  const status = $("#form-status"), send = $("#send");
+  const status = $("#form-status"),
+    send = $("#send");
   const say = form.dataset;
   const label = send.innerHTML;
-  const EMAIL = /^[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+(\.[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+)*@[^\s@.]+(\.[^\s@.]+)*\.[a-z]{2,}$/i;
+  const EMAIL =
+    /^[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+(\.[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+)*@[^\s@.]+(\.[^\s@.]+)*\.[a-z]{2,}$/i;
   /* ’ as well as ': phones swap in a typographic apostrophe (O’Brien) */
   const PERSON = /^[\p{L}][\p{L}\s'\u2019.-]*$/u;
   const collapse = (v) => v.replace(/\s{2,}/g, " ").replace(/^\s+/, "");
@@ -276,21 +372,37 @@ function usSlideBar(box, dots) {
   };
   const rules = {
     name: (v) =>
-      !v ? say.errorName || "Please enter your name."
-      : v.length < 2 ? say.errorNameShort || "Name must be at least 2 characters."
-      : PERSON.test(v) ? "" : say.errorNameChars || "Name can only contain letters, spaces, apostrophes and hyphens.",
+      !v
+        ? say.errorName || "Please enter your name."
+        : v.length < 2
+          ? say.errorNameShort || "Name must be at least 2 characters."
+          : PERSON.test(v)
+            ? ""
+            : say.errorNameChars ||
+              "Name can only contain letters, spaces, apostrophes and hyphens.",
     email: (v) =>
-      !v ? say.errorEmailEmpty || "Please enter your email address."
-      : EMAIL.test(v) ? "" : say.errorEmail || "Please enter a valid email address, e.g. name@company.com.",
+      !v
+        ? say.errorEmailEmpty || "Please enter your email address."
+        : EMAIL.test(v)
+          ? ""
+          : say.errorEmail ||
+            "Please enter a valid email address, e.g. name@company.com.",
     phone: (v) => {
       if (!v) return say.errorPhoneEmpty || "Please enter your phone number.";
-      if (/[^\d\s()+.-]/.test(v)) return say.errorPhoneChars || "Phone number can only contain digits, spaces, +, - and brackets.";
+      if (/[^\d\s()+.-]/.test(v))
+        return (
+          say.errorPhoneChars ||
+          "Phone number can only contain digits, spaces, +, - and brackets."
+        );
       const digits = v.replace(/\D/g, "").length;
-      return digits >= 8 && digits <= 15 ? "" : say.errorPhone || "Please enter a valid phone number (8–15 digits).";
+      return digits >= 8 && digits <= 15
+        ? ""
+        : say.errorPhone || "Please enter a valid phone number (8–15 digits).";
     },
   };
   const check = (key) => {
-    const el = form.elements[key], msg = rules[key](el.value.trim());
+    const el = form.elements[key],
+      msg = rules[key](el.value.trim());
     if (msg) el.setAttribute("aria-invalid", "true");
     else el.removeAttribute("aria-invalid");
     $("#" + key + "-error").textContent = msg;
@@ -302,7 +414,10 @@ function usSlideBar(box, dots) {
       const next = clean[key](el.value);
       if (next !== el.value) {
         /* keep the caret where the visitor left it, not at the end */
-        const at = Math.max(0, (el.selectionStart || 0) - (el.value.length - next.length));
+        const at = Math.max(
+          0,
+          (el.selectionStart || 0) - (el.value.length - next.length),
+        );
         el.value = next;
         try {
           el.setSelectionRange(at, at);
@@ -328,7 +443,9 @@ function usSlideBar(box, dots) {
     /* the shared copy (us-app-development.html opened as a file) has no
        server to send to: everything is checked as usual, then it says so */
     if (location.protocol === "file:") {
-      status.textContent = say.preview || "This is a preview copy, so the form doesn’t send. On the live page it sends your details to our team.";
+      status.textContent =
+        say.preview ||
+        "This is a preview copy, so the form doesn’t send. On the live page it sends your details to our team.";
       return;
     }
     form.elements.page_url.value = location.href;
@@ -338,17 +455,24 @@ function usSlideBar(box, dots) {
       const res = await fetch(form.getAttribute("action"), {
         method: "POST",
         body: new FormData(form),
-        headers: { "X-Requested-With": "XMLHttpRequest", Accept: "application/json" },
+        headers: {
+          "X-Requested-With": "XMLHttpRequest",
+          Accept: "application/json",
+        },
       });
       const data = await res.json();
       /* the server's own reason (e.g. "Please enter a valid email address.")
          is clearer than the general message, so it is shown when there is one */
-      if (!data.success) throw Object.assign(new Error("rejected"), { say: data.message });
+      if (!data.success)
+        throw Object.assign(new Error("rejected"), { say: data.message });
       /* Conversion event for the ad tag: use "us_app_lead" as the trigger */
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push({ event: "us_app_lead" });
       send.textContent = say.redirecting || "Redirecting…";
-      const to = (say.thankYou || "/thank-you/") + "?form=" + encodeURIComponent(data.kind || "enquiry");
+      const to =
+        (say.thankYou || "/thank-you/") +
+        "?form=" +
+        encodeURIComponent(data.kind || "enquiry");
       try {
         window.location.replace(to);
       } catch (e) {
@@ -362,61 +486,13 @@ function usSlideBar(box, dots) {
         done.focus();
       }, 2500);
     } catch (err) {
-      status.textContent = (err && err.say) || say.errorSend || "We couldn’t send your request. Your details are still here, so please try again.";
+      status.textContent =
+        (err && err.say) ||
+        say.errorSend ||
+        "We couldn’t send your request. Your details are still here, so please try again.";
       send.disabled = false;
       send.innerHTML = label;
     }
-  });
-})();
-
-/* Swipe rows (.swipe): on phones and tablets the problem cards and the
-   "What if" cards scroll sideways (landing-us.css). This adds a dot per
-   card under the row and lights the one in view, as the v2 page does
-   (landing-v2.js). The dots are hidden on desktop, where the cards sit in
-   a grid. */
-(function () {
-  "use strict";
-  document.querySelectorAll(".swipe").forEach(function (row) {
-    var cards = row.children;
-    if (cards.length < 2) return;
-    var dots = document.createElement("div");
-    dots.className = "swipe-dots";
-    dots.setAttribute("aria-hidden", "true");
-    for (var i = 0; i < cards.length; i++) dots.appendChild(document.createElement("span"));
-    /* dots (and the arrows, in .slide-bar) under the whole box */
-    var box = row.closest(".swipe-box") || row;
-    box.after(dots);
-    usSlideBar(box, dots);
-    var sync = function () {
-      var step = cards[1].offsetLeft - cards[0].offsetLeft || row.clientWidth;
-      var on = Math.round(row.scrollLeft / step);
-      /* the last card can't scroll to the left edge: at the end, it's lit */
-      if (row.scrollLeft + row.clientWidth >= row.scrollWidth - 2) on = cards.length - 1;
-      Array.prototype.forEach.call(dots.children, function (d, n) {
-        d.classList.toggle("is-on", n === Math.min(on, cards.length - 1));
-      });
-    };
-    row.addEventListener("scroll", sync, { passive: true });
-    window.addEventListener("resize", sync);
-    sync();
-
-    /* arrows: one card at a time, and round the ends like the other
-       sliders ("next" on the last card goes back to the first) */
-    var calm = window.matchMedia("(prefers-reduced-motion: reduce)");
-    /* worked out in whole cards, so a second tap while the row is still
-       moving goes on to the next card rather than somewhere in between */
-    var go = function (dir) {
-      var step = cards[1].offsetLeft - cards[0].offsetLeft || row.clientWidth;
-      var max = row.scrollWidth - row.clientWidth, last = cards.length - 1;
-      var at = row.scrollLeft >= max - 2 ? last : Math.round(row.scrollLeft / step);
-      var to = at + dir;
-      if (to > last) to = 0;
-      else if (to < 0) to = last;
-      row.scrollTo({ left: to === last ? max : Math.min(to * step, max), behavior: calm.matches ? "auto" : "smooth" });
-    };
-    var prev = box.querySelector("[data-prev]"), next = box.querySelector("[data-next]");
-    if (prev) prev.addEventListener("click", function () { go(-1); });
-    if (next) next.addEventListener("click", function () { go(1); });
   });
 })();
 
@@ -431,8 +507,8 @@ function usSlideBar(box, dots) {
   if (!("IntersectionObserver" in window)) return;
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   var targets = document.querySelectorAll(
-    ".section .intro, .facts > li, .problems > li, .rail-box, .services > .service, .brief, " +
-    ".stages, .process > li, .whatif > li, .faq > details, .faq-more, .contact"
+    ".section .intro, .facts > li, .problem-row, .rail-box, .services > .service, .brief, " +
+      ".road-intro, .whatif-chat, .faq > details, .faq-more, .contact",
   );
   var waiting = new Set();
   var reveal = function (el, delay) {
@@ -441,14 +517,17 @@ function usSlideBar(box, dots) {
     waiting.delete(el);
     watch.unobserve(el);
   };
-  var watch = new IntersectionObserver(function (entries) {
-    var step = 0;
-    entries.forEach(function (entry) {
-      var above = entry.boundingClientRect.bottom <= 0;
-      if (!entry.isIntersecting && !above) return;
-      reveal(entry.target, above ? "0ms" : Math.min(step++, 4) * 90 + "ms");
-    });
-  }, { rootMargin: "0px 0px -8% 0px", threshold: 0.1 });
+  var watch = new IntersectionObserver(
+    function (entries) {
+      var step = 0;
+      entries.forEach(function (entry) {
+        var above = entry.boundingClientRect.bottom <= 0;
+        if (!entry.isIntersecting && !above) return;
+        reveal(entry.target, above ? "0ms" : Math.min(step++, 4) * 90 + "ms");
+      });
+    },
+    { rootMargin: "0px 0px -8% 0px", threshold: 0.1 },
+  );
   targets.forEach(function (el) {
     el.classList.add("reveal");
     waiting.add(el);
@@ -466,7 +545,10 @@ function usSlideBar(box, dots) {
     if (!waiting.size) window.removeEventListener("scroll", onScroll);
   };
   var onScroll = function () {
-    if (!queued) { queued = true; requestAnimationFrame(catchUp); }
+    if (!queued) {
+      queued = true;
+      requestAnimationFrame(catchUp);
+    }
   };
   window.addEventListener("scroll", onScroll, { passive: true });
 })();
@@ -476,12 +558,314 @@ function usSlideBar(box, dots) {
    Firefox before 130). Opening one closes any other in the same group. */
 (function () {
   "use strict";
-  document.addEventListener("toggle", function (event) {
-    var opened = event.target;
-    if (!opened.matches || !opened.matches("details[name]") || !opened.open) return;
-    var name = opened.getAttribute("name");
-    document.querySelectorAll("details[name]").forEach(function (other) {
-      if (other !== opened && other.open && other.getAttribute("name") === name) other.open = false;
+  document.addEventListener(
+    "toggle",
+    function (event) {
+      var opened = event.target;
+      if (!opened.matches || !opened.matches("details[name]") || !opened.open)
+        return;
+      var name = opened.getAttribute("name");
+      document.querySelectorAll("details[name]").forEach(function (other) {
+        if (
+          other !== opened &&
+          other.open &&
+          other.getAttribute("name") === name
+        )
+          other.open = false;
+      });
+    },
+    true,
+  );
+})();
+
+/* Header: home-new's header turns from see-through to a solid dark bar once
+   the page has scrolled 60px (main.js does the same for .site-header) */
+(function () {
+  "use strict";
+  var top = document.querySelector(".top");
+  if (!top) return;
+  var on = false,
+    queued = false;
+  function update() {
+    queued = false;
+    var next = window.scrollY > 60;
+    if (next !== on) {
+      on = next;
+      top.classList.toggle("is-scrolled", on);
+    }
+  }
+  window.addEventListener(
+    "scroll",
+    function () {
+      if (!queued) {
+        queued = true;
+        requestAnimationFrame(update);
+      }
+    },
+    { passive: true },
+  );
+  update();
+})();
+
+/* Hero: home-new's typed headline (home-new.js), with this page's one
+   slide. It types the two lines letter by letter, shows the intro, holds,
+   hides the intro, clears the lines and starts again; each new start
+   plays the soft orange sweep and nudges the words. With reduced motion
+   the headline and intro simply stay as they are in the HTML. */
+(function () {
+  "use strict";
+  var hero = document.querySelector(".hero");
+  var data = hero && hero.querySelector(".hero-data");
+  if (!data) return;
+  var slides;
+  try {
+    slides = JSON.parse(data.textContent);
+  } catch (err) {
+    return;
+  }
+  if (!slides.length) return;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var t1 = hero.querySelector(".hero-t1"),
+    t2 = hero.querySelector(".hero-t2"),
+    caret = hero.querySelector(".hero-caret"),
+    lead = hero.querySelector(".hero-lead"),
+    sweep = hero.querySelector(".hero-sweep");
+  if (!t1 || !t2 || !caret || !lead) return;
+  var wait = function (ms) {
+    return new Promise(function (r) {
+      setTimeout(r, ms);
     });
-  }, true);
+  };
+  // n letters of the slide, spread over the two lines; the caret follows
+  function render(d, n) {
+    var n1 = Math.min(n, d.a.length),
+      n2 = Math.max(0, n - d.a.length);
+    t1.textContent = d.a.slice(0, n1);
+    t2.textContent = d.b.slice(0, n2);
+    (n2 > 0 ? t2 : t1).parentNode.appendChild(caret);
+  }
+  var started = false;
+  function begin() {
+    if (started && sweep) {
+      hero.classList.add("is-shifting");
+      sweep.classList.remove("is-playing");
+      void sweep.offsetWidth; // restart the animation
+      sweep.classList.add("is-playing");
+      setTimeout(function () {
+        hero.classList.remove("is-shifting");
+      }, 520);
+    }
+    started = true;
+  }
+  lead.classList.remove("is-shown");
+  (async function loop() {
+    for (var i = 0; ; i = (i + 1) % slides.length) {
+      begin();
+      var d = slides[i],
+        len = d.a.length + d.b.length,
+        c;
+      for (c = 1; c <= len; c++) {
+        render(d, c);
+        await wait(40);
+      }
+      lead.classList.add("is-shown");
+      await wait(2500);
+      lead.classList.remove("is-shown");
+      await wait(400);
+      for (c = len; c >= 0; c--) {
+        render(d, c);
+        await wait(20);
+      }
+      await wait(220);
+    }
+  })();
+})();
+
+/* * Stages roadmap — /home-new/'s "Our process" route. A line a little
+   below the middle of the screen is the "now": the orange route is drawn
+   down to it (each stage's piece of the route gets --fill, 0 → 1, from
+   its point to the next), every point above it is reached, and the last
+   of those is the stage in focus. Runs only while the list is near the
+   screen; skipped for reduced motion, which leaves every stage in full. */
+(function () {
+  "use strict";
+  var road = document.querySelector("[data-road]");
+  if (!road || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  var steps = Array.prototype.slice.call(road.children),
+    dots = steps.map(function (s) {
+      return s.querySelector(".road-dot");
+    });
+  road.classList.add("is-live");
+  var queued = false;
+  function update() {
+    queued = false;
+    var now = window.innerHeight * 0.58,
+      active = 0;
+    var ys = dots.map(function (d) {
+      var r = d.getBoundingClientRect();
+      return r.top + r.height / 2;
+    });
+    ys.forEach(function (y, i) {
+      if (y <= now) active = i;
+    });
+    steps.forEach(function (step, i) {
+      var fill = i < ys.length - 1 ? (now - ys[i]) / (ys[i + 1] - ys[i]) : 0;
+      step.style.setProperty("--fill", Math.max(0, Math.min(1, fill)).toFixed(3));
+      step.classList.toggle("is-active", i === active);
+      step.classList.toggle("is-done", i < active);
+      step.classList.toggle("is-reached", i <= active);
+    });
+  }
+  function queue() {
+    if (!queued) {
+      queued = true;
+      requestAnimationFrame(update);
+    }
+  }
+  update();
+  var on = false;
+  function listen(yes) {
+    if (yes === on) return;
+    on = yes;
+    window[yes ? "addEventListener" : "removeEventListener"]("scroll", queue, { passive: true });
+    window[yes ? "addEventListener" : "removeEventListener"]("resize", queue);
+    if (yes) queue();
+  }
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(
+      function (entries) {
+        listen(entries[0].isIntersecting);
+      },
+      { rootMargin: "200px 0px" },
+    ).observe(road);
+  } else {
+    listen(true);
+  }
+})();
+
+/* * Process road — "From first call to launch" (includes/landing-us/
+   sections/process.php). Desktop: puts each step's pin on the road at its
+   distance along it (data-at, 0 → 1), its card above or below depending on
+   which half of the road the pin is in, and measures the room the cards
+   need above and below the road. As the page scrolls, the road fills with
+   orange, the rocket rides its front (turned along the road) and every
+   pin it has passed lights up. Smaller screens: the steps are a list, and
+   each pin lights as it passes a line a little below the middle of the
+   screen. Reduced motion: everything lit, the road full. Runs only while
+   the section is near the screen. */
+(function () {
+  "use strict";
+  var journey = document.querySelector("[data-journey]");
+  if (!journey) return;
+  var box = journey.querySelector(".journey-box"),
+    path = journey.querySelector(".journey-base"),
+    fill = journey.querySelector(".journey-fill"),
+    car = journey.querySelector(".journey-car"),
+    steps = Array.prototype.slice.call(journey.querySelectorAll(".journey-step"));
+  if (!box || !path || !path.getTotalLength) return;
+  var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+    wide = window.matchMedia("(min-width: 992px)"),
+    total = path.getTotalLength();
+  journey.classList.add("is-live");
+
+  // a point on the road, in the road's own units (1000 × 240)
+  function at(t) {
+    return path.getPointAtLength(total * Math.max(0, Math.min(1, t)));
+  }
+  steps.forEach(function (step) {
+    var q = at(+step.dataset.at);
+    step.style.setProperty("--x", (q.x / 10).toFixed(2) + "%");
+    step.style.setProperty("--y", (q.y / 2.4).toFixed(2) + "%");
+    step.classList.add(q.y < 120 ? "is-up" : "is-down");
+  });
+
+  // room above and below the road for the tallest card on each side, and
+  // a sideways nudge (--shift) for a card that would stick out past the
+  // road's ends (its pointer stays on the pin)
+  function measure() {
+    journey.classList.toggle("is-road", wide.matches);
+    if (!wide.matches) return;
+    var height = box.offsetHeight,
+      width = box.offsetWidth,
+      top = 0,
+      bottom = 0;
+    steps.forEach(function (step) {
+      var card = step.querySelector(".journey-card"),
+        pin = step.querySelector(".journey-pin"),
+        x = (parseFloat(step.style.getPropertyValue("--x")) / 100) * width,
+        y = (parseFloat(step.style.getPropertyValue("--y")) / 100) * height,
+        half = card.offsetWidth / 2,
+        shift = Math.max(0, half - x) - Math.max(0, x + half - width);
+      step.style.setProperty("--shift", Math.round(shift) + "px");
+      // the card, its 18px gap, half the (slightly enlarged) pin, its lift
+      var need = card.offsetHeight + 18 + pin.offsetHeight * 0.54 + 4;
+      if (step.classList.contains("is-up")) top = Math.max(top, need - y);
+      else bottom = Math.max(bottom, need - (height - y));
+    });
+    journey.style.setProperty("--room-top", Math.ceil(top + 2) + "px");
+    journey.style.setProperty("--room-bottom", Math.ceil(bottom + 2) + "px");
+  }
+
+  var queued = false;
+  function update() {
+    queued = false;
+    var vh = window.innerHeight;
+    if (wide.matches) {
+      var r = box.getBoundingClientRect(),
+        p = calm ? 1 : (vh * 0.75 - r.top) / (r.height + vh * 0.35);
+      p = Math.max(0, Math.min(1, p));
+      fill.style.strokeDashoffset = (100 - p * 100).toFixed(2);
+      var c = at(Math.max(0.002, p)),
+        a = at(p - 0.004),
+        b = at(p + 0.004),
+        // the rocket icon points up and to the right (-45°)
+        turn = (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI + 45;
+      car.style.setProperty("--car-x", (c.x / 10).toFixed(2) + "%");
+      car.style.setProperty("--car-y", (c.y / 2.4).toFixed(2) + "%");
+      car.style.setProperty("--car-turn", turn.toFixed(1) + "deg");
+      steps.forEach(function (step) {
+        step.classList.toggle("is-on", p >= +step.dataset.at - 0.02);
+      });
+    } else {
+      var now = vh * 0.7;
+      steps.forEach(function (step) {
+        var pin = step.querySelector(".journey-pin").getBoundingClientRect();
+        step.classList.toggle("is-on", calm || pin.top + pin.height / 2 <= now);
+      });
+    }
+  }
+  function queue() {
+    if (!queued) {
+      queued = true;
+      requestAnimationFrame(update);
+    }
+  }
+  function resized() {
+    measure();
+    queue();
+  }
+  measure();
+  update();
+  if (document.fonts) document.fonts.ready.then(resized);
+  if (wide.addEventListener) wide.addEventListener("change", resized);
+
+  var on = false;
+  function listen(yes) {
+    if (yes === on) return;
+    on = yes;
+    var how = yes ? "addEventListener" : "removeEventListener";
+    window[how]("scroll", queue, { passive: true });
+    window[how]("resize", resized);
+    if (yes) resized();
+  }
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(
+      function (entries) {
+        listen(entries[0].isIntersecting);
+      },
+      { rootMargin: "300px 0px" },
+    ).observe(journey);
+  } else {
+    listen(true);
+  }
 })();

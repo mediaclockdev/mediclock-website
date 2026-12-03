@@ -4,10 +4,10 @@
    screen readers. It holds still under the mouse, and with reduced motion
    the logos simply wrap onto rows instead. (The pause button was removed.) */
 ?>
-<section class="clients" id="clients" aria-labelledby="h-clients">
+<section class="clients" id="clients" aria-label="Our clients">
   <div class="wrap">
     <div class="clients-head">
-      <!-- <h2 id="h-clients"><?= $e($us['clients_title']) ?></h2> -->
+      <?php /* heading removed: <h2 id="h-clients">clients_title</h2> */ ?>
     </div>
     <div class="clients-view">
       <div class="clients-track">

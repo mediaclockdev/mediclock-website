@@ -8,7 +8,7 @@
    on its own for visitors who ask for reduced motion (landing-us.js).
    Each image sits on its own soft background colour ('bg' in the data). */
 ?>
-<section class="section" id="work" aria-labelledby="h-work">
+<section class="section section--dark" id="work" aria-labelledby="h-work">
   <div class="wrap">
     <?= us_intro('h-work', $us['work_title']) ?>
     <div class="body rail-box" data-rail data-autoplay="4500">

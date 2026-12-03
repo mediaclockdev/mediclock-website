@@ -5,7 +5,7 @@
    opening one closes the other (older browsers: landing-us.js does it).
    The first starts open. Under the list, a link to the form. */
 ?>
-<section class="section" id="questions" aria-labelledby="h-faq">
+<section class="section section--dark" id="questions" aria-labelledby="h-faq">
   <div class="wrap">
     <?= us_intro('h-faq', $us['faq_title']) ?>
     <div class="body faq">

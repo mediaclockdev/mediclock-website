@@ -1,26 +1,23 @@
 <?php
-/* * US page : contact — one rounded panel: a dark side with the heading,
-   the three next steps and three short promises; a white side with the form.
+/* * US page : contact — one rounded panel: a dark side (the designer's: a
+   "Free first call" pill, the heading, the intro line and three ticks, an
+   orange glow in the corner); a white side with the form.
    Side by side on desktop, the dark part on top on phones.
    The form posts to send-contact.php as a "landing" lead with source "USA"
    (the email badge reads "Mobile App Development | USA"). landing-us.js
    checks the fields, sends it in the background and shows the thank-you
    in place; the error texts come from the form's data-* attributes. */
 ?>
-<section class="section section--tint" id="contact" aria-labelledby="h-contact">
+<section class="section section--light" id="contact" aria-labelledby="h-contact">
   <div class="wrap">
    <div class="contact">
     <div class="contact-copy">
+      <p class="contact-badge"><?= us_icon('call') ?><?= $e($us['contact_badge']) ?></p>
       <h2 id="h-contact"><?= $e($us['contact_title']) ?></h2>
       <p class="lead"><?= $e($us['contact_lead']) ?></p>
-      <ol class="next">
-        <?php foreach ($us['contact_next'] as [$usStrong, $usText]): ?>
-        <li><strong><?= $e($usStrong) ?></strong><span><?= $e($usText) ?></span></li>
-        <?php endforeach; unset($usStrong, $usText); ?>
-      </ol>
-      <ul class="contact-trust">
-        <?php foreach ($us['contact_trust'] as $usItem): ?>
-        <li><?= us_icon('check') ?><?= $e($usItem) ?></li>
+      <ul class="contact-checks">
+        <?php foreach ($us['contact_checks'] as $usItem): ?>
+        <li><span class="contact-tick" aria-hidden="true"><?= us_icon('check') ?></span><?= $e($usItem) ?></li>
         <?php endforeach; unset($usItem); ?>
       </ul>
     </div>

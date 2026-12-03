@@ -103,7 +103,7 @@ unset($usFaq, $usQ, $usA);
     <link rel="icon" type="image/webp" sizes="32x32" href="<?= $e(img_src('favicon-32.webp')) ?>">
     <link rel="icon" type="image/webp" sizes="192x192" href="<?= $e(img_src('favicon-192.webp')) ?>">
     <link rel="apple-touch-icon" href="<?= $e(img_src('apple-touch-icon.webp')) ?>">
-    <meta name="theme-color" content="#ffffff">
+    <meta name="theme-color" content="#192b33">
     <!-- social card -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Media Clock">
@@ -128,7 +128,12 @@ unset($usFaq, $usQ, $usA);
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+    <!-- assets/css/scroll-stack.css + assets/js/scroll-stack.js (the reusable
+         stacking cards) are no longer used here: the process is now the road.
+         Load both again, before this page's own files, to bring them back. -->
     <link rel="stylesheet" href="<?= $e(asset_url('assets/css/landing-us.css')) ?>">
+    <!-- the hero picture is the page's largest paint: fetch it early -->
+    <link rel="preload" as="image" href="<?= $e(img_src($us['hero_bg'])) ?>" fetchpriority="high">
     <!-- AD TRACKING: paste the US campaign's Google or Meta tag here.
      A successful form sends the dataLayer event "us_app_lead".
      The AU ad pages' tags (includes/landing/header.php) are not loaded here. -->
@@ -137,31 +142,38 @@ unset($usFaq, $usQ, $usA);
 <body>
     <a class="skip" href="#main">Skip to main content</a>
 
+    <!-- header: /home-new/'s site header, with this page's own content
+         (logo and "Book a call"). Desktop: see-through over the hero, the
+         light logo, then a solid dark bar once the page scrolls (landing-us.js
+         adds .is-scrolled). Phones and tablets: a white bar, the dark logo. -->
     <header class="top">
-        <div class="wrap">
-            <a class="brand" href="#hero"><img src="<?= $e(img_src('logo-dark.png')) ?>" alt="<?= $e($us['brand']) ?>"
-                    width="261" height="36"></a>
+        <div class="top-bar">
+            <a class="brand" href="#hero"><picture>
+                    <source media="(min-width: 992px)" srcset="<?= $e(img_src('logo-light.webp')) ?>" width="239" height="48">
+                    <img src="<?= $e(img_src('logo-dark.png')) ?>" alt="<?= $e($us['brand']) ?>" width="261" height="36">
+                </picture></a>
             <?php /* no section links in the header: an ad page keeps visitors on
                      one path, down the page to the form (the links were Reviews,
                      Our work, Services, Process, FAQ) */ ?>
-            <a class="btn btn--pill" href="#book-a-call"><?= $e($us['header_cta']) ?></a>
+            <a class="btn btn--head" href="#book-a-call"><?= $e($us['header_cta']) ?></a>
         </div>
     </header>
 
     <main id="main">
         <?php
 foreach ([
-    'hero',      /* headline, three promises, two app screens, four facts */
-    'clients',   /* dark band of client logos sliding past, with a pause button */
-    'reviews',   /* the Melbourne page's Google reviews, sliding row (tint) */
-    'work',      /* sliding row of six project images (white) */
-    'services',  /* tick-box cards; what is ticked is added to the form (tint) */
-    'problems',  /* "What’s holding your app back?" — three problems and the fix (white) */
-    'stages',    /* "Get support at every stage" — four stage cards (tint) */
-    'process',   /* five numbered steps (white) */
-    'whatif',    /* dark band, three answer cards */
-    'faq',       /* seven questions, then a link to the form */
-    'contact',   /* next steps and the lead form */
+    'hero',      /* /home-new/'s hero, "App development": picture, typed headline, figures */
+    /* bands alternate dark and light, as on /home-new/ */
+    'clients',   /* client logos sliding past (dark, the foot of the hero) */
+    'reviews',   /* the Melbourne page's Google reviews, one large quote at a time (light) */
+    'work',      /* sliding row of project images (dark) */
+    'services',  /* tick-box cards; what is ticked is added to the form (light) */
+    'problems',  /* "What’s holding your app back?" — three problems and the fix (dark) */
+    'stages',    /* "Get support at every stage" — four stage cards (light) */
+    'process',   /* the road from first call to launch, a rocket riding it (dark) */
+    'whatif',    /* three chat cards (light) */
+    'faq',       /* seven questions, then a link to the form (dark) */
+    'contact',   /* next steps and the lead form (light) */
 ] as $usSection) {
     include __DIR__ . '/sections/' . $usSection . '.php';
 }

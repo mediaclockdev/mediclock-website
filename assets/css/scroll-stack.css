@@ -1,0 +1,78 @@
+/* ============================================================
+   * Scroll stack — step cards that pile up as the page scrolls
+   A reusable piece (first used by the US ad page's process section).
+   Each card sticks a little lower than the one before, so the next card
+   slides up over it and the earlier ones show as a neat pile of edges.
+   With assets/js/scroll-stack.js the card being covered also eases back
+   (a touch smaller and darker, more so the deeper it lies in the pile),
+   which gives the pile its depth.
+
+   How to use it on a page:
+     1. load this file and assets/js/scroll-stack.js
+     2. markup: a list with data-scroll-stack, each card numbered from 0
+          <ol class="scroll-stack" data-scroll-stack>
+            <li style="--stack-i:0">…</li>
+            <li style="--stack-i:1">…</li>
+          </ol>
+        (the script fills in --stack-i itself if it is missing)
+     3. style the cards themselves in the page's own CSS (background,
+        corners, layout); this file only does the stacking
+     4. tune it per page with these custom properties on the list:
+          --stack-top     where the first card sticks (clear a fixed header)
+          --stack-step    how much lower each next card sticks (the edge
+                          of every earlier card that stays visible)
+          --stack-gap     the space between cards before they stack
+          --stack-shrink  how much a card shrinks for each card on top of
+                          it (0.03 = 3%)
+          --stack-dim     the veil laid over covered cards, as a colour
+          --stack-fade    how much of that veil each card on top adds
+                          (0.35: one card on top shows 35% of it, three
+                          cards or more the whole of it)
+
+   It never traps the page: there is no scroll-jacking, the cards are in
+   the normal flow and simply stick for a while. Short screens (under
+   560px tall, e.g. a phone held sideways) get a plain list, and visitors
+   who ask for reduced motion get the stacking without the easing back.
+   ============================================================ */
+.scroll-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--stack-gap, 40px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.scroll-stack > * {
+  position: sticky;
+  top: calc(var(--stack-top, 24px) + var(--stack-i, 0) * var(--stack-step, 24px));
+  transform-origin: 50% 0;
+}
+/* the covered card eases back: --stack-depth goes 0 → 1 as the next card
+   slides over it, and on up by one for every card piled on after that
+   (set by scroll-stack.js) */
+@media (prefers-reduced-motion: no-preference) {
+  .scroll-stack.is-live > * {
+    scale: calc(1 - var(--stack-depth, 0) * var(--stack-shrink, 0.03));
+  }
+  .scroll-stack.is-live > *::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    border-radius: inherit;
+    background: var(--stack-dim, rgba(9, 20, 26, 0.5));
+    opacity: min(1, var(--stack-depth, 0) * var(--stack-fade, 0.35));
+    pointer-events: none;
+  }
+}
+@media (max-height: 559.98px) {
+  .scroll-stack > * {
+    position: relative;
+    top: auto;
+  }
+}
+@media print {
+  .scroll-stack > * {
+    position: static;
+  }
+}

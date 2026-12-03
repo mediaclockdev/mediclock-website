@@ -36,27 +36,25 @@ return [
        Process, FAQ) were removed: logo and button only */
     'header_cta' => 'Book a call',
 
-    /* ---- hero ---- */
-    /* 'hero_eyebrow' => 'For US companies',  — removed from the hero */
-    'hero_title'   => 'Mobile app development built around your business',
-    'hero_lead'    => 'Launch a new iOS or Android app, or fix the one you have. We’ll help you plan, design, build and improve it.',
-    'hero_checks'  => [
-        'Scope, price and dates in writing',
-        'A new build to test every week',
-        'Full ownership of your code',
-    ],
+    /* ---- hero ----
+       Laid out and animated as /home-new/'s hero ("App development" slide,
+       same picture), with words written for this ad page: the headline
+       says "mobile apps" (the search the ad answers), the intro says who
+       it is for and why us (one team, a fixed quote first), the main
+       button matches the form ("Book a free call") and the figures are
+       proof, not location (the FAQ answers "where is your team?").
+       'hero_a' is typed in white, then 'hero_b' in orange (landing-us.js);
+       keep each to about 14 characters so it fits one line. */
+    'hero_a'     => 'Mobile apps',
+    'hero_b'     => 'people love.',
+    'hero_lead'  => 'iOS and Android app development for US businesses: one team to plan, design, build and launch your app, with a fixed quote before work starts.',
+    'hero_bg'    => 'pages/home-new/hero/app-development.webp',
     'hero_cta'   => 'Book a free call',
-    'hero_cta_2' => 'See our services',
-    /* back phone first; the front one loads first (it is the larger paint) */
-    'hero_phones' => [
-        ['class' => 'back',  'src' => 'landing-us/work/hero-mining-safety.webp',     'w' => 540, 'h' => 1107, 'alt' => 'Mining safety app showing active hazards'],
-        ['class' => 'front', 'src' => 'landing-us/work/hero-total-inspections.webp', 'w' => 540, 'h' => 1109, 'alt' => 'Total Inspections app showing inspections in progress'],
-    ],
-    'facts' => [
-        ['iOS and Android', 'Native or cross-platform'],
-        ['NDA available', 'Before you share details'],
-        ['Your store accounts', 'You control the app'],
-        ['Free first call', 'No commitment'],
+    'hero_cta_2' => 'See our work',
+    'hero_proof' => [
+        ['100s', 'projects delivered'],
+        ['2017', 'founded'],
+        ['End-to-end', 'strategy to launch'],
     ],
 
     /* ---- client logos: [file in landing-us/clients/, width, height, name] ---- */
@@ -76,15 +74,15 @@ return [
         ['one-stop-utilities.webp',        115, 62, 'One Stop Utilities'],
     ],
 
-    /* ---- problems: [heading, problem, how we fix it, icon] ----
+    /* ---- problems: [heading, problem, how we fix it, problem icon, fix icon] ----
        icon is a name from us_icon() in includes/landing-us/helpers.php */
     // 'problems_label' => 'Common problems',  — removed; the heading stands alone
     'problems_title'     => 'What’s holding your app back?',
     'problems_fix_label' => 'How we help',
     'problems' => [
-        ['Users sign up, then leave', 'People download the app but give up before it becomes useful.', 'We find where they get stuck and make those steps simpler.', 'leave'],
-        ['The feature list keeps growing', 'Every team wants something different, and there is still no launch date.', 'We help you choose what goes in the first release and write it down.', 'list'],
-        ['Small updates take too long', 'Old code makes every change slow, costly or risky.', 'We review the code and recommend whether to repair or rebuild it.', 'clock'],
+        ['Users sign up, then leave', 'People download the app but give up before it becomes useful.', 'We find where they get stuck and make those steps simpler.', 'leave', 'route'],
+        ['The feature list keeps growing', 'Every team wants something different, and there is still no launch date.', 'We help you choose what goes in the first release and write it down.', 'list', 'target'],
+        ['Small updates take too long', 'Old code makes every change slow, costly or risky.', 'We review the code and recommend whether to repair or rebuild it.', 'clock', 'scan'],
     ],
 
     /* ---- our work (images in landing-us/work/, 1000px wide) ---- */
@@ -116,9 +114,10 @@ return [
     // 'reviews_label'  => 'Client reviews',  — labels removed; headings stand alone
     'reviews_title'  => 'What clients say', /* was 'What clients say about working with us' */
     'reviews_source' => 'Reviews from Google',
-    /* the rating badge under the heading — the same claim the v2 ad pages make */
+    /* the "Excellent ★★★★★ on Google" badge under the heading was removed
+       to match /home-new/:
     'reviews_rating'      => 'Excellent',
-    'reviews_rating_note' => 'on Google',
+    'reviews_rating_note' => 'on Google', */
     /* the five reviews about apps; dropped 4, 5 (websites) and 2 (a short
        pizza-shop review) — was [6, 7, 1, 0, 3, 4, 5, 2] */
     'reviews_order'  => [6, 7, 1, 0, 3],
@@ -127,23 +126,29 @@ return [
     // 'services_label' => 'Services',  — labels removed; headings stand alone
     'services_title' => 'What do you need help with?',
     // 'services_lead' => 'Choose the services you need, and we’ll add them to your request.',  — removed; the heading says it
+    /* [name, what it covers, icon] — icon is a name from us_icon() in
+       includes/landing-us/helpers.php, drawn on the card's orange tile */
     'services' => [
-        ['New app or MVP', 'Plan and launch a focused first release that real users can test.'],
-        ['App redesign', 'Make an existing app easier to learn, use and return to.'],
-        ['Rescue or rebuild', 'Get a stalled, outdated or unreliable app moving again.'],
-        ['Backend and integrations', 'Connect accounts, payments, notifications and the systems you already use.'],
-        ['Speed and offline use', 'Improve slow screens and plan for places with a weak signal.'],
-        ['Store launch and support', 'Prepare for App Store and Google Play review, then keep the app up to date.'],
+        ['New app or MVP', 'Plan and launch a focused first release that real users can test.', 'rocket'],
+        ['App redesign', 'Make an existing app easier to learn, use and return to.', 'brush'],
+        ['Rescue or rebuild', 'Get a stalled, outdated or unreliable app moving again.', 'wrench'],
+        ['Backend and integrations', 'Connect accounts, payments, notifications and the systems you already use.', 'database'],
+        ['Speed and offline use', 'Improve slow screens and plan for places with a weak signal.', 'zap'],
+        ['Store launch and support', 'Prepare for App Store and Google Play review, then keep the app up to date.', 'store'],
     ],
-    'brief_empty_count' => 'Choose what you need',
-    'brief_empty_text'  => 'Select one or more services above, or tell us in your own words.',
-    'brief_count'       => '{n} selected',
-    'brief_text'        => 'We’ve added this to your request.',
+    /* the dark bar under the cards: its title stays, a count appears beside
+       it, the line under it changes and the picks are listed as chips */
+    'brief_title'      => 'Choose what you need',
+    'brief_empty_text' => 'Select one or more services above, or tell us in your own words.',
+    'brief_count'      => '{n} selected',  // read out by screen readers with the count
+    'brief_text'       => 'We’ve added this to your request.',
     'brief_cta'         => 'Continue to the form',
 
     /* ---- how we help: [title, text, [checks], icon] — icon from us_icon() ---- */
     // 'stages_label' => 'How we help',  — labels removed; headings stand alone
     'stages_title' => 'Get support at every stage',
+    // the line under the heading, beside the roadmap
+    'stages_lead'  => 'One team stays with your app from the first plan to launch day, and keeps improving it after release.',
     'stages' => [
         ['Product strategy', 'Agree on who the app is for, what it needs to do and what can wait.',
             ['User and business goals', 'Features for the first release', 'Written scope, price and dates'], 'target'],
@@ -158,24 +163,30 @@ return [
     /* ---- process ---- */
     // 'process_label' => 'Process',  — labels removed; headings stand alone
     'process_title' => 'From first call to launch',
+    /* [step, what happens, icon] — icon is a name from us_icon() in
+       includes/landing-us/helpers.php, drawn in the step's pin on the road */
     'process' => [
-        ['Talk', 'Tell us about your goals, users and any existing app.'],
-        ['Scope', 'Review the features, price and dates in writing.'],
-        ['Design', 'Try a prototype and tell us what to change.'],
-        ['Build', 'Test a new build every week as the app takes shape.'],
-        ['Launch', 'Go live on the app stores and plan what comes next.'],
+        ['Talk', 'Tell us about your goals, users and any existing app.', 'chat'],
+        ['Scope', 'Review the features, price and dates in writing.', 'file'],
+        ['Design', 'Try a prototype and tell us what to change.', 'edit'],
+        ['Build', 'Test a new build every week as the app takes shape.', 'code'],
+        ['Launch', 'Go live on the app stores and plan what comes next.', 'rocket'],
     ],
 
-    /* ---- what happens if… : three cards. 'if' finishes the heading's sentence;
-       'tab' was the old tab label, kept for reference. ---- */
+    /* ---- what happens if… : three chat cards. 'topic' heads the card, 'if'
+       finishes the question "What happens if…", 'title' and 'text' are our
+       answer. 'tab' was the old tab label, kept for reference. ---- */
     // 'whatif_label' => 'Before you commit',  — labels removed; headings stand alone
     'whatif_title' => 'What happens if…',
+    'whatif_ask'   => 'What happens if',
+    'whatif_team'  => 'Media Clock team',
+    'whatif_sign'  => 'Media Clock',
     'whatif' => [
-        ['id' => 'scope', 'icon' => 'edit', 'tab' => 'The scope changes', 'if' => '…the scope changes', 'title' => 'Know what changes before we build it',
+        ['id' => 'scope', 'icon' => 'refresh', 'topic' => 'Scope', 'tab' => 'The scope changes', 'if' => '…the scope changes', 'title' => 'Know what changes before we build it',
          'text' => 'Your scope, price and dates are agreed in writing. If you need something new, we’ll agree on the change with you before we start on it.'],
-        ['id' => 'progress', 'icon' => 'eye', 'tab' => 'I need to see progress', 'if' => '…I need to see progress', 'title' => 'Use the app while we’re building it',
+        ['id' => 'progress', 'icon' => 'eye', 'topic' => 'Progress', 'tab' => 'I need to see progress', 'if' => '…I need to see progress', 'title' => 'Use the app while we’re building it',
          'text' => 'You’ll get a new build to test every week and can speak directly with the people designing and developing your app.'],
-        ['id' => 'owner', 'icon' => 'key', 'tab' => 'I change teams later', 'if' => '…I change teams later', 'title' => 'Your app stays with you',
+        ['id' => 'owner', 'icon' => 'key', 'topic' => 'Ownership', 'tab' => 'I change teams later', 'if' => '…I change teams later', 'title' => 'Your app stays with you',
          'text' => 'You own the code. The app is published through your own Apple and Google developer accounts, so you stay in control of it.'],
     ],
 
@@ -203,13 +214,22 @@ return [
     /* ---- contact ---- */
     'contact_title' => 'Let’s talk about your app',
     'contact_lead'  => 'You don’t need a finished brief. Tell us what you want to build or improve.',
-    /* three short promises under the steps */
+    /* the designer's dark side: a small pill over the heading, then three
+       ticks (the reply time is in the form's own intro line, the NDA in
+       the line under its button) */
+    'contact_badge'  => 'Free first call',
+    'contact_checks' => [
+        'Scope, price and dates in writing',
+        'A new build to test every week',
+        'Full ownership of your code',
+    ],
+    /* was: three numbered next steps and three promise chips
     'contact_trust' => ['Free first call', 'NDA available', 'No commitment'],
     'contact_next'  => [
         ['We’ll reply within one business day', 'We’ll contact you to arrange a time to talk.'],
         ['We’ll talk through your project', 'Ask questions and find out whether we’re a good fit.'],
         ['You’ll get a written scope and price', 'Review them before you decide what to do next.'],
-    ],
+    ], */
     /* the v2 pages' form (includes/landing/sections/contact.php): four
        inputs with the words inside them — name, then phone and email side
        by side, then the app idea. Was: Name, Company (optional), Work email,
