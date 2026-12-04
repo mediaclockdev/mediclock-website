@@ -450,6 +450,57 @@
 }
 
 /* ============================================================
+   * Client logos — a dark band at the foot of the hero, logos sliding
+   past (the US ad page's .clients, landing-us.css). The list is printed
+   twice; the track moves left by half its width, so the loop is seamless.
+   ============================================================ */
+.hn-clients {
+  border-top: 1px solid var(--hn-line-dark);
+  background: var(--hn-navy);
+  padding: 32px 0;
+}
+.hn-clients-view {
+  min-width: 0;
+  overflow: hidden;
+  -webkit-mask: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+  mask: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+}
+.hn-clients-track {
+  display: flex;
+  width: max-content;
+  animation: hn-clients 48s linear infinite;
+}
+.hn-clients-track ul {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: clamp(48px, 5.5vw, 84px);
+  margin: 0;
+  padding: 0 clamp(48px, 5.5vw, 84px) 0 0;
+  list-style: none;
+}
+.hn-clients-track li {
+  flex: none;
+  margin: 0;
+}
+.hn-clients-track img {
+  display: block;
+  max-width: none;
+  height: auto;
+  opacity: 0.85;
+}
+@media (hover: hover) {
+  .hn-clients-view:hover .hn-clients-track {
+    animation-play-state: paused;
+  }
+}
+@keyframes hn-clients {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ============================================================
    * Recent projects — 2 x 2 grid on white
    ============================================================ */
 .hn-work {
@@ -1339,6 +1390,20 @@
     transform: scale(1.04);
   }
   .hn-hero-sweep {
+    display: none;
+  }
+  /* client logos: still, wrapped onto rows, shown once */
+  .hn-clients-track {
+    width: auto;
+  }
+  .hn-clients-track ul {
+    flex: 1;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 28px 48px;
+    padding: 0;
+  }
+  .hn-clients-track ul + ul {
     display: none;
   }
 }

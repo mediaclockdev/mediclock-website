@@ -54,10 +54,10 @@ function mc_build_confirmation(string $formType, array $data, array $summary): a
         '{first_name}' => $firstName !== '' ? $firstName : 'there',
         '{position}'   => $val('position') !== '' ? $val('position') : 'the role',
         '{service}'    => $val('service') !== '' ? $val('service') : 'your project',
-        /* a city the team works in (Melbourne, Perth); the US ad page sends
-           its market, "USA", which is where the visitor is, not the team,
-           so "our mobile app team in USA" would mislead: left out */
-        '{in_city}'    => $val('source') !== '' && !in_array($val('source'), ['USA'], true) ? ' in ' . $val('source') : '',
+        /* a city the team works in (Melbourne, Perth); the US and UK ad pages
+           send their market, "USA" or "UK", which is where the visitor is,
+           not the team, so "our mobile app team in UK" would mislead: left out */
+        '{in_city}'    => $val('source') !== '' && !in_array($val('source'), ['USA', 'UK'], true) ? ' in ' . $val('source') : '',
         '{from_page}'  => $val('page_context') !== '' ? ' after viewing ' . $val('page_context') : '',
     ];
     $fill = fn(string $s): string => strtr($s, $vars);

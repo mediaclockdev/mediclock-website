@@ -1,21 +1,27 @@
 <?php
 /* ============================================================
-   * US mobile app development ad page — template
+   * Overseas mobile app development ad pages — template
+   Serves the US page (/mobile-app-development-usa/) and the UK page
+   (/mobile-app-development-uk/): the same design, sections, stylesheet and
+   script, with each country's own words and settings in its data file:
+     data/landing-us/common.php   US
+     data/landing-uk/common.php   UK
    Built like the v2 ad pages (one template, one file per section, all the
    words in a data file) but kept fully separate from them:
      - no AU header or footer, so no AU phone number and no AU tracking
      - its own stylesheet and script (landing-us.css / landing-us.js)
-     - its own words (data/landing-us/common.php)
    The only shared pieces are the asset helpers in includes/img.php, the
    form handler (send-contact.php) and the Google reviews text.
 
+     $usData = 'landing-uk';   // the data folder; leave unset for the US page
      require __DIR__ . '/includes/landing-us/page.php';
    ============================================================ */
 require_once dirname(__DIR__) . '/img.php';
 require_once __DIR__ . '/helpers.php';
 
 $usRoot = dirname(__DIR__, 2);
-$us = require $usRoot . '/data/landing-us/common.php';
+$us = require $usRoot . '/data/' . ($usData ?? 'landing-us') . '/common.php';
+unset($usData);
 
 /* Reviews: the Melbourne page's Google reviews — reviewer names from
    data/landing/reviews.php, the shortened text from v2_reviews_excerpt
@@ -43,7 +49,8 @@ $usSite      = rtrim($us['site_url'], '/');
 $usCanonical = $usSite . '/' . $us['slug'] . '/';
 $usOgImage   = $usSite . '/assets/images/' . $us['og_image'];
 
-/* Structured data: who we are, what this page offers (to the US), and the
+/* Structured data: who we are, what this page offers (to the country in
+   'area_served'), and the
    FAQ — every answer is the same text the visitor sees on the page. */
 $usFaq = [];
 foreach ($us['faq'] as [$usQ, $usA]) {
@@ -69,7 +76,7 @@ $usSchema = [
             'serviceType' => 'Mobile app development',
             'description' => $us['description'],
             'provider'    => ['@id' => $usSite . '/#organization'],
-            'areaServed'  => ['@type' => 'Country', 'name' => 'United States'],
+            'areaServed'  => ['@type' => 'Country', 'name' => $us['area_served']],
             'url'         => $usCanonical,
         ],
         [
@@ -78,7 +85,7 @@ $usSchema = [
             'url'         => $usCanonical,
             'name'        => $us['title'],
             'description' => $us['description'],
-            'inLanguage'  => 'en-US',
+            'inLanguage'  => $us['lang'],
             'isPartOf'    => ['@type' => 'WebSite', 'name' => 'Media Clock', 'url' => $usSite . '/'],
             'about'       => ['@id' => $usCanonical . '#service'],
             'primaryImageOfPage' => $usOgImage,
@@ -89,7 +96,7 @@ $usSchema = [
 unset($usFaq, $usQ, $usA);
 ?>
 <!doctype html>
-<html lang="en-US">
+<html lang="<?= $e($us['lang']) ?>">
 
 <head>
     <meta charset="utf-8">
@@ -107,7 +114,7 @@ unset($usFaq, $usQ, $usA);
     <!-- social card -->
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Media Clock">
-    <meta property="og:locale" content="en_US">
+    <meta property="og:locale" content="<?= $e($us['og_locale']) ?>">
     <meta property="og:title" content="<?= $e($us['og_title']) ?>">
     <meta property="og:description" content="<?= $e($us['og_desc']) ?>">
     <meta property="og:url" content="<?= $e($usCanonical) ?>">
@@ -134,8 +141,9 @@ unset($usFaq, $usQ, $usA);
     <link rel="stylesheet" href="<?= $e(asset_url('assets/css/landing-us.css')) ?>">
     <!-- the hero picture is the page's largest paint: fetch it early -->
     <link rel="preload" as="image" href="<?= $e(img_src($us['hero_bg'])) ?>" fetchpriority="high">
-    <!-- AD TRACKING: paste the US campaign's Google or Meta tag here.
-     A successful form sends the dataLayer event "us_app_lead".
+    <!-- AD TRACKING: paste this country's Google or Meta tag here.
+     A successful form sends the dataLayer event in 'lead_event'
+     ("us_app_lead" on the US page, "uk_app_lead" on the UK page).
      The AU ad pages' tags (includes/landing/header.php) are not loaded here. -->
 </head>
 

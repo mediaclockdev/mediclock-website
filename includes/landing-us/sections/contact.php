@@ -3,8 +3,9 @@
    "Free first call" pill, the heading, the intro line and three ticks, an
    orange glow in the corner); a white side with the form.
    Side by side on desktop, the dark part on top on phones.
-   The form posts to send-contact.php as a "landing" lead with source "USA"
-   (the email badge reads "Mobile App Development | USA"). landing-us.js
+   The form posts to send-contact.php as a "landing" lead with the page's
+   'lead_source' ("USA" or "UK"; the email badge reads e.g.
+   "Mobile App Development | USA"). landing-us.js
    checks the fields, sends it in the background and shows the thank-you
    in place; the error texts come from the form's data-* attributes. */
 ?>
@@ -37,11 +38,14 @@
               data-error-phone-empty="<?= $e($us['form_error_phone_empty']) ?>"
               data-error-phone-chars="<?= $e($us['form_error_phone_chars']) ?>"
               data-error-phone="<?= $e($us['form_error_phone']) ?>"
+              data-error-message="<?= $e($us['form_error_message']) ?>"
+              data-error-failed="<?= $e($us['form_error_failed']) ?>"
               data-error-send="<?= $e($us['form_error_send']) ?>"
               data-sending="<?= $e($us['form_sending']) ?>"
               data-redirecting="<?= $e($us['form_redirecting']) ?>"
               data-preview="<?= $e($us['form_preview']) ?>"
-              data-thank-you="<?= $e(page_url('thank-you')) ?>">
+              data-thank-you="<?= $e(page_url('thank-you')) ?>"
+              data-lead-event="<?= $e($us['lead_event']) ?>">
           <input type="hidden" name="form_type" value="landing">
           <input type="hidden" name="source" value="<?= $e($us['lead_source']) ?>">
           <input type="hidden" name="service" value="<?= $e($us['lead_service']) ?>">
@@ -57,7 +61,7 @@
             <div class="field"><label class="sr" for="email"><?= $e(rtrim($us['form_email'], '*')) ?></label><input id="email" name="email" type="email" autocomplete="email" placeholder="<?= $e($us['form_email']) ?>" required aria-describedby="email-error"><p class="error" id="email-error"></p></div>
           </div>
           <p class="picked" id="picked" hidden><strong><?= $e($us['form_picked']) ?></strong> <span id="picked-list"></span></p>
-          <div class="field"><label class="sr" for="message"><?= $e($us['form_message']) ?></label><textarea id="message" name="message" maxlength="1500" placeholder="<?= $e($us['form_message']) ?>"></textarea></div>
+          <div class="field"><label class="sr" for="message"><?= $e($us['form_message']) ?></label><textarea id="message" name="message" maxlength="180" placeholder="<?= $e($us['form_message']) ?>" aria-describedby="message-error"></textarea><p class="error" id="message-error"></p></div>
           <button class="btn btn--pill btn--block" id="send" type="submit"><?= $e($us['form_send']) ?> <?= us_icon('arrow') ?></button>
           <p class="error" id="form-status" role="alert"></p>
           <p class="fine"><?= $e($us['form_note']) ?> <a href="<?= $e(page_url('privacy-policy')) ?>" target="_blank" rel="noopener"><?= $e($us['form_privacy']) ?></a></p>

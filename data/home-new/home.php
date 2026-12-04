@@ -40,9 +40,60 @@ return [
         ['End-to-end', 'strategy to launch'],
     ],
 
+    /* * Client logos : the band under the hero, sliding past (the same list
+       and the same files as the US ad page, assets/images/landing-us/clients/).
+       [file in landing-us/clients/, width, height, name] */
+    'clients' => [
+        ['the-australia-today.webp',       77, 72, 'The Australia Today'],
+        ['victoria-state-government.webp', 111, 65, 'Victoria State Government'],
+        ['keycon-constructions.webp',      114, 63, 'Keycon Constructions'],
+        ['quick-key.webp',                 132, 54, 'Quick Key'],
+        ['tasmanian-government.webp',      77, 72, 'Tasmanian Government'],
+        ['australian-scaffold.webp',       159, 45, 'Australian Scaffold'],
+        ['west-coast-council.webp',        76, 72, 'West Coast Council'],
+        ['richards-aluminium.webp',        171, 42, 'Richards Aluminium Windows & Doors'],
+        ['fnd-australia.webp',             64, 72, 'FND Australia Support Services Inc'],
+        ['instro-west.webp',               110, 66, 'Instro West'],
+        ['curious-beee.webp',              145, 50, 'Curious Beee'],
+        ['one-stop-utilities.webp',        115, 62, 'One Stop Utilities'],
+    ],
+
     /* * Recent projects : 2 x 2 grid.
        'case_study' optional — slug of data/portfolio/case-studies/<slug>.php;
        the arrow then opens that case study, otherwise the portfolio page. */
+    'work' => [
+        [
+            'title' => 'SHYLynx',
+            'meta'  => 'Marketplace · Web & Mobile Platform',
+            'image' => 'pages/home-new/work/shylynx.webp',
+            'alt'   => 'SHYLynx marketplace with trust score, local agents and products, shown on a desktop screen and a phone',
+            'case_study' => 'shelynx',
+        ],
+        [
+            'title' => 'Richards Aluminium',
+            'meta'  => 'Fabrication Management · Web Platform',
+            'image' => 'pages/home-new/work/richards-aluminium-platform.webp',
+            'alt'   => 'Richards Aluminium sliding window designer with dimensions and panels, shown on a desktop screen and a phone',
+            'case_study' => 'richards-aluminium',
+        ],
+        [
+            'title' => 'Tas Precision',
+            'meta'  => 'Job Management · Web Platform',
+            'image' => 'pages/home-new/work/tas-precision.webp',
+            'alt'   => 'Tas Precision job management dashboard with jobs, claims and upcoming appointments, shown on a desktop screen and a phone',
+            'case_study' => 'tas-precision',
+        ],
+        [
+            'title' => 'HazCom',
+            'meta'  => 'Mining & Safety · Hazard Reporting',
+            'image' => 'pages/home-new/work/hazcom.webp',
+            'alt'   => 'HazCom safety dashboard with hazard reports and an employee directory, shown on a desktop screen and a phone',
+            'case_study' => 'hazcom',
+        ],
+    ],
+
+    /* was: two projects and two design placeholders (their pictures are
+       still in pages/home-new/work/)
     'work' => [
         [
             'title' => 'Richards Aluminium',
@@ -72,6 +123,7 @@ return [
             'alt'   => 'Placeholder project 2 mockup for portfolio layout preview',
         ],
     ],
+    */
 
     /* * About : the three pillars under the intro copy */
     'pillars' => [
@@ -83,6 +135,18 @@ return [
     /* * What we do : hovering (or tapping / focusing) a service swaps the
        picture behind the panel. */
     'services' => [
+        ['title' => 'Mobile App Development',           'image' => 'pages/home-new/services/mobile-app.webp',          'alt' => 'Property services mobile app shown on two phones and a tablet'],
+        ['title' => 'CRM Implementation & Integration', 'image' => 'pages/home-new/services/crm.webp',                 'alt' => 'CRM hub with contacts, activity and performance, connected to email, calendar, chat and video tools'],
+        ['title' => 'Custom Software Development',      'image' => 'pages/home-new/services/custom-software.webp',     'alt' => 'Richards Aluminium production board software shown on a screen in a fabrication workshop'],
+        ['title' => 'AI Automation',                    'image' => 'pages/home-new/services/ai-automation.webp',       'alt' => 'AI agent running automated workflows, with a smart agent, an auto-workflow and completed tasks'],
+        ['title' => 'Business Automation',              'image' => 'pages/home-new/services/business-automation.webp', 'alt' => 'Automated workflow linking invoicing and finance, HR and onboarding, and operations, saving 18+ hours a week'],
+        ['title' => 'Website Design & Build',           'image' => 'pages/home-new/services/website-build.webp',       'alt' => 'Home builder website design shown in desktop and mobile layouts'],
+        ['title' => 'SEO Marketing',                    'image' => 'pages/home-new/services/seo-marketing.webp',       'alt' => 'Local search results for a dental implant clinic, with consultation enquiries, phone calls and map visibility'],
+        ['title' => 'Product & UI/UX Design',           'image' => 'pages/home-new/services/product-design.webp',      'alt' => 'Property inspections product design shown on a desktop screen, a tablet and phones'],
+    ],
+
+    /* was: six services (their pictures are still in pages/home-new/services/)
+    'services' => [
         ['title' => 'Product & UI/UX Design',      'image' => 'pages/home-new/services/ui-ux-design.webp',                'alt' => 'Product and UI UX design shown across desktop, tablet and mobile screens'],
         ['title' => 'Mobile App Development',      'image' => 'pages/home-new/services/mobile-app-development.webp',      'alt' => 'Mobile app development shown on phone screens'],
         ['title' => 'Web Application Development', 'image' => 'pages/home-new/services/web-application-development.webp', 'alt' => 'Richards Aluminium production management web application in a fabrication workshop'],
@@ -90,6 +154,7 @@ return [
         ['title' => 'eCommerce Experiences',       'image' => 'pages/home-new/services/ecommerce.webp',                   'alt' => 'Atelier Lane eCommerce journey showing handbag customisation, checkout and fulfilment'],
         ['title' => 'Digital Marketing',           'image' => 'pages/home-new/services/digital-marketing.webp',           'alt' => 'Digital marketing campaign journey for a dental implant consultation campaign'],
     ],
+    */
 
     /* * Our process : the five roadmap steps */
     'process' => [

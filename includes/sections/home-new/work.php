@@ -19,7 +19,7 @@ $hnCaseBase = (require dirname(__DIR__, 3) . '/data/portfolio/work.php')['case_s
             <article class="hn-work-item">
                 <div class="hn-work-visual">
                     <img src="<?= $e(img_src($hnProject['image'])) ?>" alt="<?= $e($hnProject['alt']) ?>"
-                        width="1400" height="697" loading="lazy" decoding="async" />
+                        width="1774" height="887" loading="lazy" decoding="async" />
                 </div>
                 <div class="hn-work-caption">
                     <div>

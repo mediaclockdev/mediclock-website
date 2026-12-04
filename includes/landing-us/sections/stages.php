@@ -13,7 +13,7 @@
         <div class="road-intro">
             <h2 id="h-stages"><?= $e($us['stages_title']) ?></h2>
             <p class="lead"><?= $e($us['stages_lead']) ?></p>
-            <a class="btn" href="#book-a-call"><?= $e($us['hero_cta']) ?> <?= us_icon('arrow') ?></a>
+            <!-- <a class="btn" href="#book-a-call"><?= $e($us['hero_cta']) ?> <?= us_icon('arrow') ?></a> -->
         </div>
         <ol class="road" data-road>
             <?php foreach ($us['stages'] as $usI => [$usTitle, $usText, $usChecks, $usIcon]): ?>

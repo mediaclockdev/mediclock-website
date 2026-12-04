@@ -24,11 +24,17 @@ return [
     /* social card (Facebook, LinkedIn, X, iMessage, Slack…): 1200×630 */
     'og_title'     => 'Mobile App Development for US Companies | Media Clock',
     'og_desc'      => 'iOS and Android apps with a written scope and price, a new build to test every week, and full ownership of your code.',
-    'og_image'     => 'landing-us/og-image.jpg',
-    'og_image_alt' => 'Media Clock: mobile app development built around your business, with two app screens',
+    'og_image'     => 'landing-us/og-image-dark.jpg', /* a new file name, so apps that cached the old card fetch this one */
+    'og_image_alt' => 'Media Clock: Mobile apps people love, with two app screens on a dark background',
     /* sent with each lead; the email badge reads "Mobile App Development | USA" */
     'lead_source'  => 'USA',
     'lead_service' => 'Mobile App Development',
+    /* the dataLayer event a sent form fires: the ad tag's conversion trigger */
+    'lead_event'   => 'us_app_lead',
+    /* language and country, for the page, the social card and the schema */
+    'lang'        => 'en-US',
+    'og_locale'   => 'en_US',
+    'area_served' => 'United States',
 
     /* ---- header ---- */
     'brand' => 'Media Clock',
@@ -148,7 +154,7 @@ return [
     // 'stages_label' => 'How we help',  — labels removed; headings stand alone
     'stages_title' => 'Get support at every stage',
     // the line under the heading, beside the roadmap
-    'stages_lead'  => 'One team stays with your app from the first plan to launch day, and keeps improving it after release.',
+    'stages_lead'  => 'One team stays with your mobile app from the first plan to launch day, and keeps improving it after release.',
     'stages' => [
         ['Product strategy', 'Agree on who the app is for, what it needs to do and what can wait.',
             ['User and business goals', 'Features for the first release', 'Written scope, price and dates'], 'target'],
@@ -201,7 +207,7 @@ return [
     'faq_title' => 'Frequently asked questions',
     'faq' => [
         ['How much does it cost to build a mobile app?', 'It depends on the number of screens, the features, the design, and any systems the app needs to connect to. After a free call about your project, we’ll send a fixed quote in writing, usually within 3 business days. You can review it before you commit.'],
-        ['How long does it take to build an app?', 'A first version, or MVP, usually takes 6–8 weeks, and a full product takes 10–14 weeks. Your schedule depends on the scope. We’ll confirm the dates in writing before work starts.'],
+        ['How long does it take to build a mobile app?', 'A first version, or MVP, usually takes 6–8 weeks, and a full product takes 10–14 weeks. Your schedule depends on the scope. We’ll confirm the dates in writing before work starts.'],
         ['Where is your team, and can we meet during US hours?', 'We’re based in Australia and work with clients remotely. Our morning is the afternoon on the West Coast, and late afternoon or evening on the East Coast. We’ll agree on call times with you before the project starts.'],
         ['Should I build for iPhone, Android, or both?', 'It depends on your users, budget, and features. Cross-platform development covers both with one codebase, so it’s often faster to launch and cheaper to maintain. Separate native apps can be a better fit if you rely heavily on device features or performance. We’ll recommend an option and explain why.'],
         ['Can you fix or take over an existing app?', 'Often, yes. We start with a code review. Then we’ll tell you what can be kept, what needs work, and whether it makes more sense to fix the app or rebuild it.'],
@@ -238,16 +244,19 @@ return [
     /* v2 says "within 4 business hours"; kept to one business day here, to
        match the steps beside the form and the thank-you message */
     'form_lead'         => 'Share your idea and we’ll call you back within one business day.',
-    'form_name'         => 'Your name*',
-    'form_phone'        => 'Phone number*',
+    /* the same words, capitals and limits as the Melbourne / Perth form
+       (includes/landing/sections/contact.php): was 'Your name*' and
+       'Phone number*', and the idea box took 1500 characters (now 180) */
+    'form_name'         => 'Your Name*',
+    'form_phone'        => 'Phone Number*',
     'form_email'        => 'Email*',
     'form_message'      => 'What’s your app idea?',
     'form_picked'       => 'You selected:',
     'form_send'         => 'Request my free call',
-    'form_sending'      => 'Sending…',
+    'form_sending'      => 'Sending...',      /* as Melbourne / Perth (was 'Sending…') */
     /* shown only in the shared HTML copy opened as a file, which can't send */
     'form_preview'      => 'This is a preview copy, so the form doesn’t send. On the live page it sends your details to our team.',
-    'form_redirecting'  => 'Redirecting…',
+    'form_redirecting'  => 'Redirecting...',  /* as Melbourne / Perth (was 'Redirecting…') */
     /* matches "NDA available" in the hero and beside the form (was "Your
        idea is protected by our Non-Disclosure Agreement (NDA)", which read
        as if one were already in place) */
@@ -262,7 +271,15 @@ return [
     'form_error_phone_empty' => 'Please enter your phone number.',
     'form_error_phone_chars' => 'Phone number can only contain digits, spaces, +, - and brackets.',
     'form_error_phone'       => 'Please enter a valid phone number (8–15 digits).',
-    'form_error_send'   => 'We couldn’t send your request. Your details are still here, so please try again.',
+    /* the idea box: optional, but if filled in, at least 10 characters (main.js) */
+    'form_error_message' => 'Please add a little more detail (at least 10 characters).',
+    /* a send that fails is reported in a pop-up, as on Melbourne / Perth
+       (landing.js): the server's own reason when it gives one, else 'form_error_failed';
+       'form_error_send' when the request can't be made at all. Was one line
+       under the button: 'We couldn’t send your request. Your details are
+       still here, so please try again.' */
+    'form_error_failed' => 'Failed to send request. Please try again.',
+    'form_error_send'   => 'Sorry, an error occurred while sending your request. Please try again.',
     'form_done_title'   => 'Thanks, we’ve got your request',
     'form_done_text'    => 'We’ll reply within one business day to arrange your call.',
 

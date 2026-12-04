@@ -345,15 +345,19 @@ function usSlideBar(box, dots) {
     watch.observe($("#contact"));
   }
 
-  /* Form: the same checks as the v2 ad pages' form (main.js), sent to
-     send-contact.php in the background. On success the visitor goes to
-     /thank-you/, as on v2: that URL is what ad conversions are counted on.
+  /* Form: the same checks and error handling as the Melbourne / Perth form
+     (main.js validator, landing.js send), sent to send-contact.php in the
+     background. On success the visitor goes to /thank-you/, as on v2: that
+     URL is what ad conversions are counted on.
      - name: letters, spaces, ' ’ . - only, at least 2 characters
      - email: name@domain.tld (v2's pattern)
      - phone: digits, spaces, + - ( ) . only, 8–15 digits
+     - app idea: optional; if filled in, at least 10 characters
      - characters a field can't hold are dropped as they're typed or pasted
+       (not in the idea box)
      - a field is checked when the visitor leaves it, then live while it
-       shows an error; everything is checked again on Send */
+       shows an error; everything is checked again on Send
+     - a send that fails is reported in a pop-up (alert), as on v2 */
   const form = $("#lead-form");
   if (!form) return;
   const status = $("#form-status"),
@@ -399,6 +403,11 @@ function usSlideBar(box, dots) {
         ? ""
         : say.errorPhone || "Please enter a valid phone number (8–15 digits).";
     },
+    message: (v) =>
+      !v || v.length >= 10
+        ? ""
+        : say.errorMessage ||
+          "Please add a little more detail (at least 10 characters).",
   };
   const check = (key) => {
     const el = form.elements[key],
@@ -411,7 +420,7 @@ function usSlideBar(box, dots) {
   Object.keys(rules).forEach((key) => {
     const el = form.elements[key];
     el.addEventListener("input", () => {
-      const next = clean[key](el.value);
+      const next = clean[key] ? clean[key](el.value) : el.value;
       if (next !== el.value) {
         /* keep the caret where the visitor left it, not at the end */
         const at = Math.max(
@@ -461,13 +470,22 @@ function usSlideBar(box, dots) {
         },
       });
       const data = await res.json();
-      /* the server's own reason (e.g. "Please enter a valid email address.")
-         is clearer than the general message, so it is shown when there is one */
-      if (!data.success)
-        throw Object.assign(new Error("rejected"), { say: data.message });
-      /* Conversion event for the ad tag: use "us_app_lead" as the trigger */
+      /* refused by the server: its own reason (e.g. "Please enter a valid
+         email address.") in a pop-up, else the general line, as on v2 */
+      if (!data || !data.success) {
+        alert(
+          (data && data.message) ||
+            say.errorFailed ||
+            "Failed to send request. Please try again.",
+        );
+        send.disabled = false;
+        send.innerHTML = label;
+        return;
+      }
+      /* Conversion event for the ad tag, from the form's data-lead-event
+         ("us_app_lead" on the US page, "uk_app_lead" on the UK page) */
       window.dataLayer = window.dataLayer || [];
-      window.dataLayer.push({ event: "us_app_lead" });
+      window.dataLayer.push({ event: say.leadEvent || "us_app_lead" });
       send.textContent = say.redirecting || "Redirecting…";
       const to =
         (say.thankYou || "/thank-you/") +
@@ -486,10 +504,12 @@ function usSlideBar(box, dots) {
         done.focus();
       }, 2500);
     } catch (err) {
-      status.textContent =
-        (err && err.say) ||
+      /* no answer, or not one we can read (e.g. the host's 409 check page) */
+      console.error("Form error:", err);
+      alert(
         say.errorSend ||
-        "We couldn’t send your request. Your details are still here, so please try again.";
+          "Sorry, an error occurred while sending your request. Please try again.",
+      );
       send.disabled = false;
       send.innerHTML = label;
     }
@@ -666,15 +686,15 @@ function usSlideBar(box, dots) {
         c;
       for (c = 1; c <= len; c++) {
         render(d, c);
-        await wait(40);
+        await wait(55); /* was 40: typed a little slower */
       }
       lead.classList.add("is-shown");
-      await wait(2500);
+      await wait(4000); /* was 2500: the full headline stays 4 seconds before it clears */
       lead.classList.remove("is-shown");
       await wait(400);
       for (c = len; c >= 0; c--) {
         render(d, c);
-        await wait(20);
+        await wait(28); /* was 20: cleared a little slower */
       }
       await wait(220);
     }

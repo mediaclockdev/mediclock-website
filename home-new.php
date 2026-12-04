@@ -22,11 +22,14 @@ $hn = require __DIR__ . '/data/home-new/home.php';
 ?>
 <div class="hn-page">
     <!-- reveal-on-scroll only hides content once JS is known to be running -->
-    <script>document.documentElement.classList.add('hn-js');</script>
+    <script>
+    document.documentElement.classList.add('hn-js');
+    </script>
     <!-- scroll progress bar along the top of the window -->
     <div class="hn-progress" aria-hidden="true"></div>
-<?php
+    <?php
 include 'includes/sections/home-new/hero.php';
+include 'includes/sections/home-new/clients.php';   // client logos sliding past (as on the US ad page)
 include 'includes/sections/home-new/work.php';
 include 'includes/sections/home-new/about.php';
 include 'includes/sections/home-new/services.php';
