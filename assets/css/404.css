@@ -1,0 +1,281 @@
+/* ============================================================
+   404.css
+   Page not found only. Loads after main.css + service.css
+   (service.css supplies .projects-cta-btn).
+   Media Clock — static rebuild
+
+   Section rhythm — the same short shape as the thank-you page:
+   .nf-hero   dark   404 clock, message, home + contact
+   .nf-more   light  six popular pages
+   Footer     dark
+   ============================================================ */
+
+/* * Message — centred, no photo: the visitor wants a way out, fast.
+   Same padding as the thank-you hero, so the two pages sit alike.
+   Vertical rhythm inside it:
+   404 -28- eyebrow -10- h1 -16- address -16- lead -32- buttons */
+.nf-hero {
+  padding: calc(var(--header-h) + 64px) 0 72px;
+  text-align: center;
+}
+.nf-hero .container {
+  max-width: 760px;
+}
+
+/* * "4 [clock] 4" — the big display number.
+   line-height 0.72 is the digits' own height in Poppins, so the box hugs the
+   ink: at 1 it carried ~20px of empty font space above and below, and every
+   gap measured from it looked bigger than its number */
+.nf-code {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(6px, 1.4vw, 14px);
+  margin: 0 0 28px;
+  font-family: var(--font-head);
+  font-size: clamp(5.5rem, 15vw, 9.5rem);
+  font-weight: 700;
+  line-height: 0.72;
+  letter-spacing: -0.04em;
+  color: #fff;
+}
+/* a touch taller than the digits: a circle looks smaller than a square
+   letter of the same height */
+.nf-clock {
+  flex: 0 0 auto;
+  width: 0.76em;
+  height: 0.76em;
+  color: var(--orange);
+}
+/* the minute hand sweeps once a minute: alive, but not distracting */
+.nf-clock-min {
+  transform-origin: 50px 50px;
+  animation: nf-sweep 60s linear infinite;
+}
+.nf-clock-hour {
+  transform-origin: 50px 50px;
+  animation: nf-sweep 720s linear infinite;
+}
+@keyframes nf-sweep {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.nf-hero .eyebrow {
+  /* the site-wide 14px label reads as a footnote under a 150px "404" */
+  margin: 0 0 10px;
+  font-size: 17px;
+}
+.nf-hero h1 {
+  margin: 0 0 16px;
+  font-family: var(--font-head);
+  font-size: clamp(2.1rem, 4vw, 3.2rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: #fff;
+  /* evens the lines out, so a phone never leaves "page" alone on the last */
+  text-wrap: balance;
+}
+.nf-lead {
+  margin: 0 auto;
+  max-width: 60ch;
+  text-wrap: pretty;
+  font-size: 19px;
+  line-height: 1.65;
+  color: #cdd6db;
+}
+/* * The missing address — a quiet pill between the heading and the copy.
+   Only an address longer than the line wraps, instead of pushing the page wide */
+.nf-missing {
+  margin: 0 0 16px;
+}
+.nf-path {
+  display: inline-block;
+  max-width: 100%;
+  padding: 5px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  font-size: 15px;
+  line-height: 1.5;
+  color: #cdd6db;
+  overflow-wrap: anywhere;
+}
+
+/* * Actions — orange primary (shared button), quiet outline beside it */
+.nf-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 32px;
+}
+.nf-actions .projects-cta-btn {
+  padding: 15px 30px;
+  font-size: 20px;
+}
+.nf-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  /* 1px less than the orange button, which has no border: same height and
+     width either way, side by side or stacked */
+  padding: 14px 29px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 4px;
+  font-size: 20px;
+  line-height: 1;
+  color: #fff;
+  text-decoration: none;
+  transition:
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+.nf-btn-ghost:hover {
+  border-color: var(--orange);
+  color: var(--orange);
+}
+.nf-btn-ghost:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+
+/* * Popular pages — light cards, the same build as the thank-you steps.
+   64px, the step the testimonial band uses, so the cards get the same
+   breathing room as a band on any other page */
+.nf-more {
+  padding: 64px 0;
+}
+.nf-more .container {
+  max-width: var(--page);
+}
+.nf-more .head h2 {
+  color: var(--orange);
+}
+/* 18px, the intro size the What we do band uses */
+.nf-more .head p {
+  font-size: 18px;
+  line-height: 1.6;
+}
+.nf-links {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+@media (min-width: 768px) {
+  .nf-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+}
+@media (min-width: 992px) {
+  .nf-links {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.nf-link {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  height: 100%;
+  padding: 26px 24px;
+  border: 1px solid var(--line-soft);
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(25, 43, 51, 0.06);
+  text-decoration: none;
+  transition:
+    border-color 0.25s ease,
+    transform 0.25s ease;
+}
+.nf-link:hover,
+.nf-link:focus-visible {
+  border-color: rgba(241, 90, 38, 0.6);
+  transform: translateY(-3px);
+}
+.nf-link h3 {
+  margin: 0;
+  font-family: var(--font-head);
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink);
+}
+.nf-link h3 span {
+  color: var(--orange);
+}
+.nf-link p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+/* ------------------------------------------------------------
+   Tablet + phone
+   ------------------------------------------------------------ */
+@media (max-width: 991.98px) {
+  .nf-hero {
+    padding: calc(var(--header-h-mobile) + 44px) 0 56px;
+  }
+  .nf-code {
+    margin-bottom: 24px;
+  }
+  .nf-hero .eyebrow {
+    font-size: 15px;
+  }
+  .nf-lead {
+    font-size: 17px;
+  }
+  .nf-more .head p {
+    font-size: 17px;
+  }
+  .nf-actions {
+    margin-top: 28px;
+  }
+  /* the roomier mobile step main.css gives the FAQ band, not the 24px
+     every other band drops to: cards with a shadow need more than that */
+  .nf-more {
+    padding: 48px 0;
+  }
+  .nf-link {
+    padding: 22px 20px;
+  }
+}
+@media (max-width: 575.98px) {
+  .nf-hero {
+    padding-bottom: 44px;
+  }
+  .nf-code {
+    margin-bottom: 20px;
+  }
+  .nf-more {
+    padding: 40px 0;
+  }
+  .nf-links {
+    gap: 16px;
+  }
+  .nf-actions {
+    flex-direction: column;
+    gap: 12px;
+  }
+  .nf-actions .projects-cta-btn,
+  .nf-btn-ghost {
+    justify-content: center;
+    width: 100%;
+    font-size: 18px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nf-clock-min,
+  .nf-clock-hour {
+    animation: none;
+  }
+  .nf-link {
+    transition: none;
+  }
+  .nf-link:hover {
+    transform: none;
+  }
+}

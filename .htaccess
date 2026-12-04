@@ -90,9 +90,13 @@ DirectoryIndex index.php
 </IfModule>
 
 # ------------------------------------------------------------
-#  404 page — uncomment once 404.php exists
+#  404 page — 404.php, served with a real 404 status.
+#  Keep it a path, never a full https:// URL: a URL makes Apache
+#  send a redirect instead, and Google then sees missing pages as live.
+#  On a sub-folder deploy, put the folder in front, matching RewriteBase
+#  (e.g. /website_b2369336/new/404.php).
 # ------------------------------------------------------------
-# ErrorDocument 404 /404.php
+ErrorDocument 404 /404.php
 
 # ------------------------------------------------------------
 #  Compression

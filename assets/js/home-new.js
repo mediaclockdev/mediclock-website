@@ -114,17 +114,22 @@
         setSlide(i);
         const d = slides[i],
           len = d.a.length + d.b.length;
+        /* slowed to match the US ad page: typing 40 -> 55ms a letter,
+           erasing 20 -> 28ms, and the finished line stays 4s (was 2.5s) */
         for (let c = 1; c <= len; c++) {
           render(d, c);
-          await wait(40);
+          // await wait(40);
+          await wait(55);
         }
         lead.classList.add("is-shown");
-        await wait(2500);
+        // await wait(2500);
+        await wait(4000);
         lead.classList.remove("is-shown");
         await wait(400);
         for (let c = len; c >= 0; c--) {
           render(d, c);
-          await wait(20);
+          // await wait(20);
+          await wait(28);
         }
         await wait(220);
       }
@@ -204,30 +209,118 @@
     update();
   })();
 
+  /* * Client perspective — review carousel. The row slides by a CSS
+     transform (--hn-i = the card in view), so every move takes the same
+     0.6s however far it goes. Arrows, dots, ← → keys and swipe; loops at
+     both ends; moves on by itself every few seconds. Autoplay waits while
+     the mouse is over it or it has keyboard focus, when it's off screen,
+     and never runs for reduced motion. */
+  (function () {
+    const box = page.querySelector(".hn-reviews"),
+      view = box && box.querySelector(".hn-reviews-view"),
+      track = box && box.querySelector(".hn-reviews-track");
+    if (!track || !view) return;
+    const slides = [...track.children],
+      dots = [...box.querySelectorAll(".hn-reviews-dots button")];
+    if (slides.length < 2) return;
+    let current = 0;
+    const go = (i) => {
+      current = (i + slides.length) % slides.length;
+      track.style.setProperty("--hn-i", current);
+      track.style.removeProperty("translate");
+      dots.forEach((d, k) => (k === current ? d.setAttribute("aria-current", "true") : d.removeAttribute("aria-current")));
+      // only the card in view is read out by screen readers
+      slides.forEach((s, k) => s.setAttribute("aria-hidden", k === current ? "false" : "true"));
+    };
+    go(0);
+
+    box.querySelectorAll(".hn-reviews-arrow").forEach((b) => b.addEventListener("click", () => go(current + Number(b.dataset.dir))));
+    dots.forEach((d, i) => d.addEventListener("click", () => go(i)));
+    track.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
+        e.preventDefault();
+        go(current + (e.key === "ArrowRight" ? 1 : -1));
+      }
+    });
+
+    /* swipe: the row follows the finger, then settles on the next card if
+       it moved far enough (a sixth of the card), otherwise springs back */
+    let startX = null,
+      dx = 0;
+    view.addEventListener("pointerdown", (e) => {
+      if (e.pointerType === "mouse") return; // a mouse uses the arrows
+      startX = e.clientX;
+      dx = 0;
+    });
+    view.addEventListener("pointermove", (e) => {
+      if (startX === null) return;
+      dx = e.clientX - startX;
+      if (Math.abs(dx) < 6) return;
+      track.classList.add("is-dragging");
+      track.style.translate = dx + "px 0";
+    });
+    const end = () => {
+      if (startX === null) return;
+      startX = null;
+      track.classList.remove("is-dragging");
+      const far = Math.abs(dx) > view.clientWidth / 6;
+      go(far ? current + (dx < 0 ? 1 : -1) : current);
+      dx = 0;
+    };
+    view.addEventListener("pointerup", end);
+    view.addEventListener("pointercancel", end);
+
+    const every = Number(box.dataset.autoplay) || 0;
+    if (!every || reduced) return;
+    let held = false,
+      seen = false,
+      timer = null;
+    const tick = () => {
+      if (!held && seen && !document.hidden && startX === null) go(current + 1);
+    };
+    const restart = () => {
+      clearInterval(timer);
+      timer = setInterval(tick, every);
+    };
+    box.addEventListener("pointerenter", (e) => e.pointerType === "mouse" && (held = true));
+    box.addEventListener("pointerleave", () => ((held = false), restart()));
+    /* only keyboard focus holds it: a clicked arrow keeps focus, and
+       autoplay shouldn't stop for good after one click */
+    box.addEventListener("focusin", (e) => (held = e.target.matches(":focus-visible")));
+    box.addEventListener("focusout", () => ((held = false), restart()));
+    // any press or swipe starts the wait again, so it doesn't jump straight on
+    box.addEventListener("pointerdown", restart);
+    box.addEventListener("click", restart);
+    new IntersectionObserver((entries) => (seen = entries[0].isIntersecting), { threshold: 0.4 }).observe(box);
+    restart();
+  })();
+
   /* * Enquiry form — sends to send-contact.php in the background, then opens
      the thank-you page (main.js mcThankYou), like every other form on the site */
   (function () {
     const form = document.getElementById("hnContactForm");
     if (!form) return;
     const status = form.querySelector(".hn-form-status"),
-      btn = form.querySelector('button[type="submit"]'),
-      phone = form.querySelector('[name="phone"]');
+      btn = form.querySelector('button[type="submit"]');
+    // phone = form.querySelector('[name="phone"]');
     const say = (msg, isError) => {
       status.textContent = msg;
       status.classList.toggle("is-error", !!isError);
     };
+    /* every field (phone included) is now checked by main.js's shared
+       validator, which stops an invalid form before this handler runs */
     // the handler wants at least 8 digits
-    const checkPhone = () =>
-      phone.setCustomValidity(
-        phone.value.trim() && phone.value.replace(/\D/g, "").length < 8
-          ? "Please enter a valid phone number (at least 8 digits)."
-          : "",
-      );
-    phone.addEventListener("input", checkPhone);
+    // const checkPhone = () =>
+    //   phone.setCustomValidity(
+    //     phone.value.trim() && phone.value.replace(/\D/g, "").length < 8
+    //       ? "Please enter a valid phone number (at least 8 digits)."
+    //       : "",
+    //   );
+    // phone.addEventListener("input", checkPhone);
 
     form.addEventListener("submit", (e) => {
       e.preventDefault();
-      checkPhone();
+      // checkPhone();
       if (!form.checkValidity()) {
         form.reportValidity();
         return;

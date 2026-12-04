@@ -10,33 +10,58 @@ return [
        picture behind it. The first slide is also rendered in the HTML, so the
        page reads correctly before (or without) JavaScript. */
     'hero' => [
+        /* order: mobile apps, CRM, websites (digital marketing slide removed) */
+        // [
+        //     'tag' => '01 · Web development',
+        //     'a'   => 'Websites that',
+        //     'b'   => 'win customers.',
+        //     'sub' => 'Fast, beautiful websites and web platforms built around your goals, designed to earn trust and drive enquiries.',
+        //     'bg'  => 'pages/home-new/hero/web-development.webp',
+        // ],
+        // [
+        //     'tag' => '02 · App development',
+        //     'a'   => 'Apps people',
+        //     'b'   => 'love to use.',
+        //     'sub' => 'Reliable iOS and Android apps designed for everyday use, from the first prototype to a confident launch.',
+        //     'bg'  => 'pages/home-new/hero/app-development.webp',
+        // ],
+        // [
+        //     'tag' => '03 · Digital marketing',
+        //     'a'   => 'Growth you',
+        //     'b'   => 'can measure.',
+        //     'sub' => 'SEO, content and campaigns tied to real business outcomes, so the right people find you and take action.',
+        //     'bg'  => 'pages/home-new/hero/digital-marketing.webp',
+        // ],
         [
-            'tag' => '01 · Web development',
-            'a'   => 'Websites that',
-            'b'   => 'win customers.',
-            'sub' => 'Fast, beautiful websites and web platforms built around your goals, designed to earn trust and drive enquiries.',
-            'bg'  => 'pages/home-new/hero/web-development.webp',
-        ],
-        [
-            'tag' => '02 · App development',
+            'tag' => '01 · App development',
             'a'   => 'Apps people',
             'b'   => 'love to use.',
             'sub' => 'Reliable iOS and Android apps designed for everyday use, from the first prototype to a confident launch.',
             'bg'  => 'pages/home-new/hero/app-development.webp',
         ],
         [
-            'tag' => '03 · Digital marketing',
-            'a'   => 'Growth you',
-            'b'   => 'can measure.',
-            'sub' => 'SEO, content and campaigns tied to real business outcomes, so the right people find you and take action.',
-            'bg'  => 'pages/home-new/hero/digital-marketing.webp',
+            'tag' => '02 · CRM implementation & integration',
+            'a'   => 'One view of',
+            'b'   => 'every customer.',
+            'sub' => 'CRM setup and integrations that bring your leads, emails, calls and sales tools together in one place.',
+            'bg'  => 'pages/home-new/hero/crm-integration.webp',
+        ],
+        [
+            'tag' => '03 · Web development',
+            'a'   => 'Websites that',
+            'b'   => 'win customers.',
+            'sub' => 'Fast, beautiful websites and web platforms built around your goals, designed to earn trust and drive enquiries.',
+            'bg'  => 'pages/home-new/hero/web-development.webp',
         ],
     ],
 
     /* * Hero : the three proof points under the buttons */
     'proof' => [
         ['100s', 'projects delivered'],
-        ['2017', 'established in Australia'],
+        // ['2017', 'established in Australia'],
+        /* the same claim as the ad pages' "★★★★★ Google reviews" note
+           (data/landing/common.php); every review quoted there is 5 stars */
+        ['5★', 'Google reviews'],
         ['End-to-end', 'strategy to launch'],
     ],
 
@@ -167,6 +192,10 @@ return [
 
     /* * Client perspective : which testimonial from data/shared/testimonials.php */
     'testimonial' => 'Adam Death',
+    /* * Client perspective : the Google reviews after it, in this order —
+       indexes into data/landing/reviews.php (text: the ad pages' shortened
+       version). 2 (a one-line pizza-shop review) left out, as on the US page. */
+    'reviews_order' => [6, 7, 1, 0, 3, 4, 5],
 
     /* * Contact band : the three notes under the copy */
     'contact_notes' => ['Free initial consultation', 'NDA available', 'Practical next steps'],

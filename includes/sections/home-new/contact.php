@@ -17,9 +17,17 @@
                 <?php endforeach; ?>
             </div>
         </div>
-        <form class="hn-form hn-reveal hn-delay-1" id="hnContactForm" method="POST" action="<?= $e(asset_url('send-contact.php')) ?>">
+        <!-- novalidate: main.js's shared validator checks it (red message under each
+             field), as on every other form, instead of the browser's own pop-ups -->
+        <!-- <form class="hn-form hn-reveal hn-delay-1" id="hnContactForm" method="POST" action="<?= $e(asset_url('send-contact.php')) ?>"> -->
+        <form class="hn-form hn-reveal hn-delay-1" id="hnContactForm" method="POST" action="<?= $e(asset_url('send-contact.php')) ?>" novalidate>
             <input type="hidden" name="form_type" value="contact" />
             <input type="hidden" name="interest" value="Free consultation" />
+            <!-- honeypot: hidden from people, filled in by bots; send-contact.php drops those -->
+            <div class="hn-hp" aria-hidden="true">
+                <label for="hnHp">Leave this empty</label>
+                <input type="text" id="hnHp" name="website_check" tabindex="-1" autocomplete="off" />
+            </div>
             <div class="hn-field">
                 <!-- <label for="hnName">First name</label> -->
                 <label for="hnName">Name</label>
@@ -31,7 +39,7 @@
             </div>
             <div class="hn-field">
                 <label for="hnPhone">Contact number</label>
-                <!-- the handler needs at least 8 digits; home-new.js checks that before sending -->
+                <!-- the handler needs at least 8 digits; main.js checks 8–15 before sending -->
                 <input id="hnPhone" name="phone" type="tel" placeholder="+61 412 345 678" autocomplete="tel" inputmode="tel"
                     maxlength="20" required />
             </div>

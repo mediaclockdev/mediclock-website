@@ -63,6 +63,7 @@ if (preg_match('#^[a-z0-9-]+$#i', $slug) && is_file(__DIR__ . "/$slug.php")) {
     return true;
 }
 
-http_response_code(404);
-echo '<h1>404 Not Found</h1><p>No page for <code>' .
-    htmlspecialchars($path, ENT_QUOTES, 'UTF-8') . '</code></p>';
+// Anything else -> the site's 404 page (matches ErrorDocument in .htaccess)
+$_SERVER['SCRIPT_NAME'] = '/404.php';
+require __DIR__ . '/404.php';
+return true;
