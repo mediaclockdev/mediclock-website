@@ -131,9 +131,15 @@ if ($post) {
 <!-- * Article body — optional contents rail beside the copy -->
 <section class="post-body band-light">
     <div class="container">
-        <?php if ($post['img']): ?>
-        <img class="post-cover" src="<?= $e(img_src($post['img'])) ?>" alt="" width="1200" height="800" decoding="async" />
-        <?php endif; ?>
+        <?php if ($post['img']):
+            /* the file's real size, so the browser reserves the right shape
+               before it loads (the cover is no longer forced to 16:9 / 3:2) */
+            $coverSize = @getimagesize(__DIR__ . '/assets/images/' . $post['img']);
+            $coverW    = $coverSize ? $coverSize[0] : 1200;
+            $coverH    = $coverSize ? $coverSize[1] : 800; ?>
+        <!-- <img class="post-cover" src="<?= $e(img_src($post['img'])) ?>" alt="" width="1200" height="800" decoding="async" /> -->
+        <img class="post-cover" src="<?= $e(img_src($post['img'])) ?>" alt="" width="<?= (int) $coverW ?>" height="<?= (int) $coverH ?>" decoding="async" />
+        <?php unset($coverSize, $coverW, $coverH); endif; ?>
 
         <div class="post-layout<?= $showToc ? '' : ' post-layout--wide' ?>">
             <?php if ($showToc): ?>
@@ -260,7 +266,7 @@ if ($post) {
             <?php foreach ($related as $rp): ?>
             <li class="blog-grid-item">
                 <article class="blog-card h-100">
-                    <a class="blog-card-media" href="<?= $e(page_url('blog/' . $rp['slug'])) ?>" tabindex="-1" aria-hidden="true">
+                    <a class="blog-card-media" href="<?= $e(page_url('blog/' . $rp['slug'])) ?>" tabindex="-1" aria-hidden="true"<?php if ($rp['img']): /* blurred copy behind the whole picture (blog.css) */ ?> style="--media-bg:url('<?= $e(img_src($rp['img'])) ?>')"<?php endif; ?>>
                         <?php if ($rp['img']): ?>
                         <img src="<?= $e(img_src($rp['img'])) ?>" alt="" width="1200" height="800" loading="lazy" decoding="async" />
                         <?php else: ?>

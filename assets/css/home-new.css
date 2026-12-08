@@ -1252,6 +1252,13 @@ img.hn-avatar {
   /* the current homepage's enquiry band (main.css .contact--form) */
   padding: 80px 0;
 }
+/* the dark enquiry band runs straight into the dark footer: the same
+   hairline seam main.css gives a dark contact band above the footer
+   (.contact--static + .global-footer). The band sits inside .hn-page,
+   so that rule doesn't reach it here. */
+.hn-page + .global-footer {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
 .hn-cta-grid {
   display: grid;
   grid-template-columns: 1.05fr 0.95fr;

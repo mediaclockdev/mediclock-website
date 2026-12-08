@@ -16,9 +16,17 @@ return [
        near-source quality (x264 CRF 18). The source cuts the globe's right
        edge, so the frame is 160px wider (1440x720) and that strip rebuilds
        the edge and its glow from the globe's matching left side, mirrored. */
+    // 'hero_video' => [
+    //     'src'    => 'assets/videos/home-hero-globe.mp4',
+    //     'poster' => 'pages/home-new/hero/globe-poster.webp', // its first frame
+    // ],
+    /* for now: the orange globe (media clock orange globe.mp4), handled the
+       same way — forward then backward (its own loop jumps), no sound,
+       x264 CRF 18. Its globe sits inside the frame, so no widening needed.
+       To go back to the blue globe, swap this for the entry above. */
     'hero_video' => [
-        'src'    => 'assets/videos/home-hero-globe.mp4',
-        'poster' => 'pages/home-new/hero/globe-poster.webp', // its first frame
+        'src'    => 'assets/videos/home-hero-globe-orange.mp4',
+        'poster' => 'pages/home-new/hero/globe-orange-poster.webp', // its first frame
     ],
 
     'hero' => [

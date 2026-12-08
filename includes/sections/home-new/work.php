@@ -14,9 +14,14 @@ $hnCaseBase = (require dirname(__DIR__, 3) . '/data/portfolio/work.php')['case_s
         </div>
         <div class="hn-work-grid" aria-label="Selected projects">
             <?php foreach ($hn['work'] as $hnProject):
-                $hnHref = !empty($hnProject['case_study'])
+                /* $hnHref = !empty($hnProject['case_study'])
                     ? page_url($hnCaseBase . '/' . $hnProject['case_study'])
-                    : page_url('portfolio'); ?>
+                    : page_url('portfolio'); */
+                /* for now every card opens the current portfolio, like the
+                   header and footer: the case studies only exist under the
+                   new portfolio (/portfolio-new/<slug>/). Restore the lines
+                   above when the new portfolio goes live. */
+                $hnHref = page_url('portfolio'); ?>
             <article class="hn-work-item">
                 <div class="hn-work-visual">
                     <img src="<?= $e(img_src($hnProject['image'])) ?>" alt="<?= $e($hnProject['alt']) ?>"
@@ -33,7 +38,10 @@ $hnCaseBase = (require dirname(__DIR__, 3) . '/data/portfolio/work.php')['case_s
             <?php endforeach; ?>
         </div>
         <div class="hn-work-cta">
-            <a class="hn-btn hn-work-more" href="<?= $e(page_url('portfolio-new')) ?>">See More Projects</a>
+            <!-- <a class="hn-btn hn-work-more" href="<?= $e(page_url('portfolio-new')) ?>">See More Projects</a> -->
+            <!-- the current portfolio, the same page the header and footer link to;
+                 switch back to 'portfolio-new' when the new portfolio goes live -->
+            <a class="hn-btn hn-work-more" href="<?= $e(page_url('portfolio')) ?>">See More Projects</a>
         </div>
     </div>
 </section>

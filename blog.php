@@ -17,7 +17,9 @@ $blogCats = array_keys($blogCats);
 $blogDate = fn(string $d): string => date('j M Y', strtotime($d));
 $blogSlug = fn(string $s): string => 'cat-' . strtolower(preg_replace('/[^a-z0-9]+/i', '-', $s));
 ?>
-<!-- * Blog hero — dark band, no photo: the cards below carry the colour -->
+<?php /* * Blog hero — dark band, no photo (replaced by the shared photo banner
+         below: SEO feedback, the blog was the one main page without one).
+         The lead line moved under "All articles".
 <section class="blog-hero band-dark" aria-labelledby="blog-hero-title">
     <div class="container">
         <p class="eyebrow">Media Clock journal</p>
@@ -25,12 +27,26 @@ $blogSlug = fn(string $s): string => 'cat-' . strtolower(preg_replace('/[^a-z0-9
         <p class="blog-hero-lead">Practical guides on mobile apps, websites and digital growth — written by the team that builds them for Australian businesses.</p>
     </div>
 </section>
+*/ ?>
+<?php
+// * Hero : the same photo banner + Request For Proposal card as About us,
+//   Portfolio and the service pages. The photo is About us's (a desk under
+//   "Ideas · Skills · Progress"); give the blog its own by pointing this at
+//   another file in assets/images/.
+// $hero_eyebrow = 'Media Clock Journal'; // off: it sat on the photo's on-screen text; About us has none either
+$hero_title   = 'Ideas Worth Building On';
+$hero_cta     = '';
+$hero_image   = 'pages/about-us/hero.webp';
+include 'includes/components/hero.php';
+?>
 
 <!-- * All articles — category filter + card grid -->
 <section class="section blog-list band-light" id="articles" aria-labelledby="blog-list-title">
     <div class="container">
         <div class="head blog-list-head">
             <h2 id="blog-list-title">All articles</h2>
+            <!-- the old hero's lead line, kept on the page for readers and search -->
+            <p>Practical guides on mobile apps, websites and digital growth — written by the team that builds them for Australian businesses.</p>
         </div>
 
         <!-- * Blog list : category filter (main.js-free, assets/js/blog.js) -->
@@ -45,7 +61,7 @@ $blogSlug = fn(string $s): string => 'cat-' . strtolower(preg_replace('/[^a-z0-9
             <?php foreach ($posts as $bp): ?>
             <li class="blog-grid-item" data-cat="<?= $e($blogSlug($bp['cat'])) ?>">
                 <article class="blog-card h-100">
-                    <a class="blog-card-media" href="<?= $e(page_url('blog/' . $bp['slug'])) ?>" tabindex="-1" aria-hidden="true">
+                    <a class="blog-card-media" href="<?= $e(page_url('blog/' . $bp['slug'])) ?>" tabindex="-1" aria-hidden="true"<?php if ($bp['img']): /* blurred copy behind the whole picture (blog.css) */ ?> style="--media-bg:url('<?= $e(img_src($bp['img'])) ?>')"<?php endif; ?>>
                         <?php if ($bp['img']): ?>
                         <img src="<?= $e(img_src($bp['img'])) ?>" alt="" width="1200" height="800" loading="lazy" decoding="async" />
                         <?php else: ?>

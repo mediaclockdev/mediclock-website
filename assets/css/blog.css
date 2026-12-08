@@ -15,7 +15,36 @@
    reads as part of the site rather than a bolt-on.
    ============================================================ */
 
-/* * Blog hero — headline band, no photo */
+/* * Blog hero — the shared photo banner (includes/components/hero.php).
+   The photo is About us's, which has a bright monitor right where the copy
+   sits, so it takes the same scrim as there (about-us.css): it darkens the
+   copy side and clears by 62%. */
+.service-hero-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(12, 23, 28, 0.62) 0%,
+    rgba(12, 23, 28, 0.42) 35%,
+    rgba(12, 23, 28, 0) 62%
+  );
+  pointer-events: none;
+}
+/* stacked, the copy runs the full width over the monitor, so the scrim
+   becomes an even tint instead of fading out by 62% */
+@media (max-width: 991.98px) {
+  .service-hero-bg::after {
+    background: linear-gradient(180deg, rgba(12, 23, 28, 0.55), rgba(12, 23, 28, 0.62));
+  }
+}
+/* "Ideas Worth / Building On" rather than a lone "On" on the second line */
+.service-hero-title {
+  text-wrap: balance;
+}
+
+/* * Blog hero — headline band, no photo (no longer used: blog.php now has
+   the shared photo banner; kept for going back) */
 .blog-hero {
   padding: calc(var(--header-h) + 44px) 0 52px;
 }
@@ -88,10 +117,30 @@
 }
 .feature-post-media img,
 .blog-card-media img {
+  /* position + z-index: above the blurred backdrop below */
+  position: relative;
+  z-index: 1;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  /* object-fit: cover; */
+  /* the whole picture, never cropped: several thumbnails are graphics with
+     text to their edges (SEO feedback: "image text getting cropped"). Photos
+     are already 3:2 and still fill the box edge to edge. */
+  object-fit: contain;
   transition: transform 0.4s ease;
+}
+/* where a picture isn't 3:2, the gap around it shows a blurred, enlarged
+   copy of the same picture (--media-bg, set in the markup) rather than a
+   flat band, so it blends whatever colour the picture's edges are */
+.feature-post-media::before,
+.blog-card-media::before {
+  content: "";
+  position: absolute;
+  inset: -24px;
+  z-index: 0;
+  background: var(--media-bg, none) center / cover no-repeat;
+  filter: blur(18px) saturate(1.1);
+  opacity: 0.9;
 }
 .feature-post:hover .feature-post-media img,
 .blog-card:hover .blog-card-media img {
@@ -358,8 +407,10 @@
   max-width: 900px;
   height: auto;
   margin: 0 auto 44px;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
+  /* aspect-ratio: 16 / 9;
+  object-fit: cover; */
+  /* the picture's own shape, like the in-article figures below: a forced
+     16:9 / 3:2 cut the text off the cover graphics (SEO feedback) */
   border-radius: 18px;
   box-shadow: 0 18px 44px rgba(25, 43, 51, 0.16);
 }
@@ -627,7 +678,7 @@
   }
   .post-cover {
     margin-bottom: 30px;
-    aspect-ratio: 3 / 2;
+    /* aspect-ratio: 3 / 2; */
   }
 }
 /* tablet: the hero headline has room to grow past the shared vw scale */
