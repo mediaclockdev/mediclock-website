@@ -9,7 +9,8 @@
     <div class="hn-shell hn-cta-grid">
         <div class="hn-cta-copy hn-reveal">
             <span class="hn-eyebrow">Start a conversation</span>
-            <h2 id="hn-cta-title">Have an idea worth <span class="hn-accent">building?</span></h2>
+            <!-- <h2 id="hn-cta-title">Have an idea worth <span class="hn-accent">building?</span></h2> -->
+            <h2 id="hn-cta-title">Have an Idea Worth <span class="hn-accent">Building?</span></h2>
             <p>Share the problem, opportunity or rough concept. We will help make the next step clearer, including feasibility, approach, timing and likely investment.</p>
             <div class="hn-contact-notes">
                 <?php foreach ($hn['contact_notes'] as $hnI => $hnNote): ?>
@@ -59,7 +60,8 @@
             <script src="https://www.google.com/recaptcha/api.js" async defer></script>
             <?php endif; ?>
             <?php endif; ?>
-            <button class="hn-btn" type="submit">Send project enquiry <span aria-hidden="true">↗</span></button>
+            <!-- <button class="hn-btn" type="submit">Send project enquiry <span aria-hidden="true">↗</span></button> -->
+            <button class="hn-btn" type="submit">Send Project Enquiry <span aria-hidden="true">↗</span></button>
             <div class="hn-form-status" role="status" aria-live="polite"></div>
         </form>
     </div>

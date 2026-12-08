@@ -9,6 +9,18 @@ return [
        ('a' white, 'b' orange) by assets/js/home-new.js; 'bg' is the full-bleed
        picture behind it. The first slide is also rendered in the HTML, so the
        page reads correctly before (or without) JavaScript. */
+    /* * Hero : one background for every slide — the rotating globe video.
+       Only the slide text changes; the slides' 'bg' pictures are no longer
+       shown (hero.php). The video is mediaclockherosection.mp4 played forward
+       then backward, so the loop has no jump, re-encoded without sound at
+       near-source quality (x264 CRF 18). The source cuts the globe's right
+       edge, so the frame is 160px wider (1440x720) and that strip rebuilds
+       the edge and its glow from the globe's matching left side, mirrored. */
+    'hero_video' => [
+        'src'    => 'assets/videos/home-hero-globe.mp4',
+        'poster' => 'pages/home-new/hero/globe-poster.webp', // its first frame
+    ],
+
     'hero' => [
         /* order: mobile apps, CRM, websites (digital marketing slide removed) */
         // [
@@ -34,22 +46,29 @@ return [
         // ],
         [
             'tag' => '01 · App development',
-            'a'   => 'Apps people',
-            'b'   => 'love to use.',
+            // 'a'   => 'Apps people',
+            // 'b'   => 'love to use.',
+            /* Title Case, no full stop (tester feedback) */
+            'a'   => 'Apps People',
+            'b'   => 'Love to Use',
             'sub' => 'Reliable iOS and Android apps designed for everyday use, from the first prototype to a confident launch.',
             'bg'  => 'pages/home-new/hero/app-development.webp',
         ],
         [
             'tag' => '02 · CRM implementation & integration',
-            'a'   => 'One view of',
-            'b'   => 'every customer.',
+            // 'a'   => 'One view of',
+            // 'b'   => 'every customer.',
+            'a'   => 'One View of',
+            'b'   => 'Every Customer',
             'sub' => 'CRM setup and integrations that bring your leads, emails, calls and sales tools together in one place.',
             'bg'  => 'pages/home-new/hero/crm-integration.webp',
         ],
         [
             'tag' => '03 · Web development',
-            'a'   => 'Websites that',
-            'b'   => 'win customers.',
+            // 'a'   => 'Websites that',
+            // 'b'   => 'win customers.',
+            'a'   => 'Websites That',
+            'b'   => 'Win Customers',
             'sub' => 'Fast, beautiful websites and web platforms built around your goals, designed to earn trust and drive enquiries.',
             'bg'  => 'pages/home-new/hero/web-development.webp',
         ],
@@ -57,12 +76,15 @@ return [
 
     /* * Hero : the three proof points under the buttons */
     'proof' => [
-        ['100s', 'projects delivered'],
+        // ['100s', 'projects delivered'],
+        ['100+', 'projects delivered'],
         // ['2017', 'established in Australia'],
         /* the same claim as the ad pages' "★★★★★ Google reviews" note
            (data/landing/common.php); every review quoted there is 5 stars */
-        ['5★', 'Google reviews'],
-        ['End-to-end', 'strategy to launch'],
+        // ['5★', 'Google reviews'],
+        ['★★★★★', 'Google reviews'],
+        // ['End-to-end', 'strategy to launch'],
+        ['End-to-End', 'strategy to launch'],
     ],
 
     /* * Client logos : the band under the hero, sliding past (the same list
@@ -152,9 +174,12 @@ return [
 
     /* * About : the three pillars under the intro copy */
     'pillars' => [
-        ['Business first', 'Every feature begins with a useful outcome.'],
-        ['Built together', 'Clear communication from discovery to launch.'],
-        ['Made to last', 'Scalable foundations without unnecessary complexity.'],
+        // ['Business first', 'Every feature begins with a useful outcome.'],
+        // ['Built together', 'Clear communication from discovery to launch.'],
+        // ['Made to last', 'Scalable foundations without unnecessary complexity.'],
+        ['Business First', 'Every feature begins with a useful outcome.'],
+        ['Built Together', 'Clear communication from discovery to launch.'],
+        ['Made to Last', 'Scalable foundations without unnecessary complexity.'],
     ],
 
     /* * What we do : hovering (or tapping / focusing) a service swaps the
@@ -182,12 +207,13 @@ return [
     */
 
     /* * Our process : the five roadmap steps */
+    /* step titles in Title Case (tester feedback): were 'Build & validate', 'Launch & improve' */
     'process' => [
         ['Discover',          'We unpack the business goal, user needs, risks and practical constraints before deciding what should be built.', 'Goals · users · scope'],
         ['Define',            'We structure the product, prioritise the right features and turn assumptions into a clear working plan.',        'Flows · features · roadmap'],
         ['Design',            'Wireframes become a polished, consistent interface that is understandable before development begins.',            'UX · UI · prototype'],
-        ['Build & validate',  'Development happens in visible increments, with review, testing and refinement throughout the process.',           'Engineering · QA · feedback'],
-        ['Launch & improve',  'We prepare for release, support the product in the real world and use evidence to guide what comes next.',        'Release · support · growth'],
+        ['Build & Validate',  'Development happens in visible increments, with review, testing and refinement throughout the process.',           'Engineering · QA · feedback'],
+        ['Launch & Improve',  'We prepare for release, support the product in the real world and use evidence to guide what comes next.',        'Release · support · growth'],
     ],
 
     /* * Client perspective : which testimonial from data/shared/testimonials.php */

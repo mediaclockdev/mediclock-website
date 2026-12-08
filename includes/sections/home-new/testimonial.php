@@ -43,7 +43,8 @@ if ($hnReviews):
         <div class="hn-section-head">
             <div>
                 <span class="hn-eyebrow">Client perspective</span>
-                <h2 class="hn-reveal" id="hn-quote-title">Good work earns <span class="hn-accent">confidence.</span></h2>
+                <!-- <h2 class="hn-reveal" id="hn-quote-title">Good work earns <span class="hn-accent">confidence.</span></h2> -->
+                <h2 class="hn-reveal" id="hn-quote-title">Good Work Earns <span class="hn-accent">Confidence.</span></h2>
             </div>
         </div>
         <?php /* single quote card, before the carousel:

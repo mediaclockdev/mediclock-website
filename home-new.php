@@ -39,6 +39,7 @@ include 'includes/sections/home-new/contact.php';
 
 // * Quote popup — the header's "Get a Quote" (and any .contactBtn) opens it in place
 $quote_context = 'our homepage';
+$quote_title   = 'Tell Us About Your Project'; /* Title Case like the rest of this page (tester feedback); the shared default is 'Tell us about your project' */
 include 'includes/components/quote-modal.php';
 ?>
 </div>

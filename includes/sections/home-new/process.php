@@ -3,7 +3,8 @@
     <div class="hn-shell hn-process-grid">
         <div class="hn-process-sticky hn-reveal">
             <span class="hn-eyebrow">Our process</span>
-            <h2 id="hn-process-title">The road from <span class="hn-accent">idea to impact.</span></h2>
+            <!-- <h2 id="hn-process-title">The road from <span class="hn-accent">idea to impact.</span></h2> -->
+            <h2 id="hn-process-title">The Road from <span class="hn-accent">Idea to Impact.</span></h2>
             <p>Follow the orange route. Each milestone becomes clear as the journey reaches it, then settles back as the next stage takes focus.</p>
         </div>
         <div class="hn-roadmap">

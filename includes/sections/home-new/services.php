@@ -4,7 +4,8 @@
         <div class="hn-section-head">
             <div>
                 <span class="hn-eyebrow">What we do</span>
-                <h2 class="hn-reveal" id="hn-services-title">One team for the full <span class="hn-accent">digital journey.</span></h2>
+                <!-- <h2 class="hn-reveal" id="hn-services-title">One team for the full <span class="hn-accent">digital journey.</span></h2> -->
+                <h2 class="hn-reveal" id="hn-services-title">One Team for the Full <span class="hn-accent">Digital Journey.</span></h2>
             </div>
             <p class="hn-reveal">From the first sketch to a working product and the campaigns that help people find it.</p>
         </div>

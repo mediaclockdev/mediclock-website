@@ -5,11 +5,24 @@ $hnSlides = $hn['hero'];
 $hnFirst  = $hnSlides[0];
 ?>
 <section class="hn-hero" aria-labelledby="hn-hero-title">
+    <?php /* One picture per slide, swapped and zoomed with each slide — replaced
+             by the single globe video below, so only the text changes.
+             Uncomment (and remove the video) to bring them back.
     <div class="hn-hero-sweep" aria-hidden="true"></div>
     <?php foreach ($hnSlides as $hnI => $hnSlide): ?>
     <div class="hn-hero-bg<?= $hnI === 0 ? ' is-on' : '' ?>" data-slide="<?= $hnI ?>" aria-hidden="true"
         style="--hn-bg:url('<?= $e(img_src($hnSlide['bg'])) ?>')"></div>
     <?php endforeach; ?>
+    */ ?>
+    <?php /* The same background for all three slides. No autoplay here:
+             home-new.js starts it, so readers who ask for less motion or save
+             data never download it and keep the poster (its first frame). */ ?>
+    <div class="hn-hero-media" aria-hidden="true">
+        <video class="hn-hero-video" muted loop playsinline preload="none"
+            poster="<?= $e(img_src($hn['hero_video']['poster'])) ?>">
+            <source src="<?= $e(asset_url($hn['hero_video']['src'])) ?>" type="video/mp4">
+        </video>
+    </div>
     <div class="hn-shell hn-hero-grid">
         <div class="hn-hero-copy">
             <div class="hn-eyebrow">
@@ -28,8 +41,10 @@ $hnFirst  = $hnSlides[0];
             </h1>
             <p class="hn-hero-lead is-shown"><?= $e($hnFirst['sub']) ?></p>
             <div class="hn-hero-actions">
-                <a class="hn-btn" href="#contact">Discuss your idea <span aria-hidden="true">↗</span></a>
-                <a class="hn-btn hn-btn-ghost" href="#work">See our work</a>
+                <!-- <a class="hn-btn" href="#contact">Discuss your idea <span aria-hidden="true">↗</span></a>
+                <a class="hn-btn hn-btn-ghost" href="#work">See our work</a> -->
+                <a class="hn-btn" href="#contact">Discuss Your Idea <span aria-hidden="true">↗</span></a>
+                <a class="hn-btn hn-btn-ghost" href="#work">See Our Work</a>
             </div>
             <div class="hn-proof">
                 <?php foreach ($hn['proof'] as $hnI => [$hnBig, $hnSmall]): ?>

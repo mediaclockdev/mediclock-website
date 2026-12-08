@@ -50,6 +50,28 @@
     items.forEach((el) => io.observe(el));
   })();
 
+  /* * Hero background — the globe video behind every slide (hero.php).
+     Never starts for readers who ask for less motion or save data (no
+     autoplay attribute, so it never downloads and the poster stays);
+     otherwise it plays while the hero is on screen and the tab is in front. */
+  (function () {
+    const video = page.querySelector(".hn-hero-video");
+    if (!video) return;
+    const saveData = !!(navigator.connection && navigator.connection.saveData);
+    if (reduced || saveData) return;
+    let onScreen = true;
+    const sync = () => (onScreen && !document.hidden ? video.play().catch(() => {}) : video.pause());
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver((entries) => {
+        onScreen = entries[0].isIntersecting;
+        sync();
+      }).observe(video);
+    } else {
+      sync();
+    }
+    document.addEventListener("visibilitychange", sync);
+  })();
+
   /* * Hero — types each slide's two-line headline, shows its lead, erases it,
      then moves on; the background picture and the dots follow the slide */
   (function () {
@@ -88,9 +110,13 @@
       const d = slides[i];
       if (started && !reduced) {
         hero.classList.add("is-shifting");
-        sweep.classList.remove("is-playing");
-        void sweep.offsetWidth; // restart the animation
-        sweep.classList.add("is-playing");
+        /* the orange sweep went with the per-slide pictures; with the one
+           globe video behind every slide it is commented out in hero.php */
+        if (sweep) {
+          sweep.classList.remove("is-playing");
+          void sweep.offsetWidth; // restart the animation
+          sweep.classList.add("is-playing");
+        }
         setTimeout(() => hero.classList.remove("is-shifting"), 520);
       }
       bgs.forEach((b, k) => b.classList.toggle("is-on", k === i));

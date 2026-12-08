@@ -215,7 +215,8 @@
 }
 
 /* ============================================================
-   * Hero — full-bleed rotating pictures, typed two-line headline
+   * Hero — the globe video behind every slide, typed two-line headline
+   (was: full-bleed rotating pictures, one per slide)
    ============================================================ */
 .hn-hero {
   position: relative;
@@ -251,8 +252,32 @@
       rgba(10, 22, 28, 0.22) 100%
     );
 }
+/* the globe video behind every slide (hero.php); the poster is its first
+   frame, so nothing jumps when it starts. The globe sits on the right of
+   the frame: keep it in view as the hero gets narrower and taller. */
+.hn-hero-media {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: #021c28; /* the video's own background, while it loads */
+}
+.hn-hero-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 100% center;
+}
+.hn-hero-video::-webkit-media-controls,
+.hn-hero-video::-webkit-media-controls-start-playback-button {
+  display: none !important;
+  -webkit-appearance: none;
+}
 /* covers the image generator's badge in the bottom-right corner */
+/* no badge in the globe video, so the cover is off */
 .hn-hero::after {
+  display: none;
   content: "";
   position: absolute;
   z-index: 2;
@@ -550,14 +575,16 @@
   transform: rotate(-28deg);
 }
 .hn-page .hn-work-head h2 {
-  color: #0b285d;
+  /* color: #0b285d; */
+  /* the page's standard dark heading colour, as in the other sections (tester feedback) */
+  color: var(--hn-ink);
   font-size: var(--hn-h2);
   line-height: 1.15;
   letter-spacing: -0.04em;
 }
 .hn-work-head h2 span {
   color: var(--hn-orange);
-  text-transform: uppercase;
+  /* text-transform: uppercase; — Title Case like the other headings' accent words */
 }
 .hn-work-grid {
   display: grid;
@@ -592,7 +619,8 @@
   padding: 14px 2px 0;
 }
 .hn-page .hn-work-caption h3 {
-  color: #0b285d;
+  /* color: #0b285d; */
+  color: var(--hn-ink);
   font-size: 27px;
   line-height: 1.2;
   letter-spacing: -0.02em;
@@ -611,7 +639,8 @@
   place-items: center;
   border: 1px solid rgba(25, 43, 51, 0.2);
   border-radius: 50%;
-  color: #0b285d;
+  /* color: #0b285d; */
+  color: var(--hn-ink);
   font-size: 16px;
   transition: 0.25s ease;
 }
@@ -624,7 +653,11 @@
 .hn-work-cta {
   display: flex;
   justify-content: center;
-  margin-top: 36px;
+  /* margin-top: 36px; */
+  /* the same space above the button as the section leaves below it
+     (padding-bottom: var(--hn-band)), so it sits centred between the
+     projects and the dark band: 64px desktop, 24px tablet/phone */
+  margin-top: var(--hn-band);
 }
 .hn-page .hn-work-more {
   min-height: 52px;
@@ -1055,6 +1088,8 @@
   gap: 14px;
 }
 .hn-avatar {
+  /* never squeezed by a long name or job title beside it (tester's mobile list #2) */
+  flex: 0 0 48px;
   width: 48px;
   height: 48px;
   display: grid;
@@ -1382,9 +1417,9 @@ img.hn-avatar {
   .hn-work-grid {
     gap: 32px 24px;
   }
-  .hn-work-cta {
+  /* .hn-work-cta {
     margin-top: 28px;
-  }
+  } — now follows --hn-band (24px here), matching the space below */
   /* services: the picture gets its own 16:9 slot at the top of the panel,
      with the list (two columns) on solid white below it. Stretched behind
      the whole tall list, the wide picture was zoomed in ~4x on phones and
@@ -1397,7 +1432,11 @@ img.hn-avatar {
   }
   .hn-service-bg {
     bottom: auto;
-    aspect-ratio: 1672 / 941;
+    /* aspect-ratio: 1672 / 941; */
+    /* the pictures keep their subject on the right and leave the left
+       white (made to sit beside the list on desktop): a narrower slot,
+       anchored right (object-position above), crops the white off */
+    aspect-ratio: 3 / 2;
   }
   .hn-service-menu {
     display: grid;
@@ -1422,7 +1461,8 @@ img.hn-avatar {
     /* min-height: 440px; */
     order: -1;
     min-height: 0;
-    aspect-ratio: 1672 / 941;
+    /* aspect-ratio: 1672 / 941; */
+    aspect-ratio: 3 / 2; /* same slot as .hn-service-bg */
   }
   /* .hn-service-bg::after {
     background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.7) 42%, rgba(255, 255, 255, 0.14) 100%);
@@ -1461,6 +1501,11 @@ img.hn-avatar {
     background-position: 66% center;
     transform: scale(1.09);
   }
+  /* the video is wider than this hero: bring the globe back behind the copy
+     (at 100% only its right edge and the extended strip would show) */
+  .hn-hero-video {
+    object-position: 76% center;
+  }
   .hn-hero-bg.is-on {
     transform: scale(1.15);
   }
@@ -1482,6 +1527,9 @@ img.hn-avatar {
   }
   .hn-proof strong {
     font-size: 22px;
+    /* "★★★★★" is wider than the old "5★": keep each figure on one line
+       ("End-to-End" was breaking after the hyphen) */
+    white-space: nowrap;
   }
   .hn-work-grid {
     grid-template-columns: 1fr;
@@ -1576,11 +1624,27 @@ img.hn-avatar {
     margin-left: 10px;
   }
   /* three stats share one row: keep "End-to-end" to two lines */
-  .hn-proof {
+  /* .hn-proof {
     gap: 12px;
   }
   .hn-proof strong {
     font-size: 20px;
+  } */
+  /* "★★★★★" is wider than the old "5★" and the figures no longer wrap,
+     so the row scales down with the screen to still fit at 320px */
+  .hn-proof {
+    gap: clamp(8px, 3vw, 12px);
+    font-size: clamp(13px, 4.1vw, 16px);
+  }
+  .hn-proof strong {
+    font-size: clamp(17px, 5.5vw, 20px);
+  }
+  /* services picture: narrower again on phones, so the subject (the right
+     ~70% of each picture) fills the slot instead of an empty white left
+     (tester's mobile list #1) */
+  .hn-service-bg,
+  .hn-service-stage {
+    aspect-ratio: 5 / 4;
   }
 }
 

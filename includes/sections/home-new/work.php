@@ -9,7 +9,8 @@ $hnCaseBase = (require dirname(__DIR__, 3) . '/data/portfolio/work.php')['case_s
     <div class="hn-work-wrap">
         <div class="hn-work-head">
             <span class="hn-work-eyebrow">Our portfolio</span>
-            <h2 id="hn-work-title">Explore our <span>recent</span> projects</h2>
+            <!-- <h2 id="hn-work-title">Explore our <span>recent</span> projects</h2> -->
+            <h2 id="hn-work-title">Explore Our <span>Recent</span> Projects</h2>
         </div>
         <div class="hn-work-grid" aria-label="Selected projects">
             <?php foreach ($hn['work'] as $hnProject):
