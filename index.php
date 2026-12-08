@@ -3,6 +3,89 @@ $page_title       = 'Best Mobile App & Website Development service in Australia'
 $page_description = 'Media Clock scopes, designs and develops mobile apps, web apps, websites and bespoke software for Australian businesses. Book a free consultation.';
 $page_css         = 'home';
 $page_js          = 'home';
+// The one official URL for the homepage, so /index.php, ?utm=… and spam
+// query-string links (e.g. /?shop/items/…) all count as this page in Google
+$page_canonical   = 'https://mediaclock.com.au/';
+
+// * Structured data (schema.org) — who Media Clock is, for Google and the
+// Schema validator. Contact details come from data/shared/contact.php, the
+// same place the footer reads them, so they never drift apart.
+require_once __DIR__ . '/includes/img.php';
+$siteUrl  = 'https://mediaclock.com.au';
+$intlTel  = fn(string $which) => '+61' . ltrim(mc_contact()[$which]['tel'], '0');
+$page_schema = [
+    '@context' => 'https://schema.org',
+    '@graph'   => [
+        [
+            '@type'        => 'ProfessionalService',
+            '@id'          => $siteUrl . '/#organization',
+            'name'         => 'Media Clock',
+            'legalName'    => 'Media Clock Pty Ltd',
+            'url'          => $siteUrl . '/',
+            // Google needs a logo of at least 112x112, so the square clock
+            // icon (192x192) is the logo; the wide wordmark goes in image
+            'logo'         => $siteUrl . '/assets/images/favicon-192.webp',
+            'image'        => $siteUrl . '/assets/images/logo-dark.png',
+            'description'  => $page_description,
+            'foundingDate' => '2017',
+            'taxID'        => '65 617 380 006', // ABN
+            'email'        => mc_contact()['email'],
+            'telephone'    => $intlTel('dialer'),
+            'address'      => [
+                '@type'           => 'PostalAddress',
+                // written as on contact-us.php, so the address reads the same everywhere
+                'streetAddress'   => '392 A St Kilda Road',
+                'addressLocality' => 'St Kilda',
+                'addressRegion'   => 'VIC',
+                'postalCode'      => '3182',
+                'addressCountry'  => 'AU',
+            ],
+            'contactPoint' => [
+                '@type'             => 'ContactPoint',
+                'contactType'       => 'sales',
+                'telephone'         => $intlTel('dialer'),
+                'email'             => mc_contact()['email'],
+                'areaServed'        => 'AU',
+                'availableLanguage' => 'English',
+            ],
+            'areaServed'   => ['@type' => 'Country', 'name' => 'Australia'],
+            'knowsAbout'   => [
+                'Mobile app development',
+                'Web application development',
+                'Website development',
+                'UI/UX design',
+                'Ecommerce website design',
+                'Custom software development',
+                'Digital marketing',
+            ],
+            'sameAs'       => [
+                'https://www.facebook.com/mediaclock.com.au/',
+                'https://www.linkedin.com/company/mediaclock/',
+                'https://www.instagram.com/media_clock_/',
+            ],
+        ],
+        [
+            '@type'      => 'WebSite',
+            '@id'        => $siteUrl . '/#website',
+            'url'        => $siteUrl . '/',
+            'name'       => 'Media Clock',
+            'inLanguage' => 'en-AU',
+            'publisher'  => ['@id' => $siteUrl . '/#organization'],
+        ],
+        [
+            '@type'       => 'WebPage',
+            '@id'         => $page_canonical . '#webpage',
+            'url'         => $page_canonical,
+            'name'        => $page_title,
+            'description' => $page_description,
+            'inLanguage'  => 'en-AU',
+            'isPartOf'    => ['@id' => $siteUrl . '/#website'],
+            'about'       => ['@id' => $siteUrl . '/#organization'],
+        ],
+    ],
+];
+unset($siteUrl, $intlTel);
+
 include 'includes/layout/header.php';
 
 // * Hero : three rotating slides (one-off, homepage only)

@@ -7,6 +7,7 @@ $recaptcha_site_key = $recaptcha_site_key ?? '';
      $page_description = '...';
      $page_canonical = 'https://mediaclock.com.au/slug/';   // optional <link rel="canonical">
      $page_robots    = 'noindex, follow';                   // optional <meta name="robots">
+     $page_schema    = ['@context' => 'https://schema.org', …]; // optional JSON-LD structured data
      $page_css = 'service';             // -> assets/css/service.css
      $page_css = ['service', 'about'];  // several files, in order
      $page_js  = 'about';               // -> assets/js/about.js (used by footer.php)
@@ -55,6 +56,10 @@ unset($navItems, $navSlug);
     <?php endif; ?>
     <?php if ($page_robots): ?>
     <meta name="robots" content="<?= $e($page_robots) ?>" />
+    <?php endif; ?>
+    <?php if (!empty($page_schema)): ?>
+    <!-- * Structured data (schema.org JSON-LD), set by the page as $page_schema -->
+    <script type="application/ld+json"><?= json_encode($page_schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) ?></script>
     <?php endif; ?>
     <?php if (!empty($page_og_title)): ?>
     <meta property="og:title" content="<?= $e($page_og_title) ?>" />
