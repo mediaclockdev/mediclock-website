@@ -296,47 +296,97 @@
     view.addEventListener("pointerup", end);
     view.addEventListener("pointercancel", end);
 
+    // previous autoplay (setInterval, paused while the mouse was over the card), kept for reference:
+    // const every = Number(box.dataset.autoplay) || 0;
+    // if (!every || reduced) return;
+    // let held = false,
+    //   seen = false,
+    //   timer = null;
+    // const tick = () => {
+    //   if (!held && seen && !document.hidden && startX === null) go(current + 1);
+    // };
+    // const restart = () => {
+    //   clearInterval(timer);
+    //   timer = setInterval(tick, every);
+    // };
+    // /* hover holds it only when the mouse really moves over the card: the
+    //    page scrolling under a resting cursor also fires pointerenter, which
+    //    used to pause it on arrival until the mouse was moved off */
+    // // box.addEventListener("pointerenter", (e) => e.pointerType === "mouse" && (held = true));
+    // let scrolledAt = 0;
+    // window.addEventListener("scroll", () => (scrolledAt = performance.now()), { passive: true });
+    // box.addEventListener("pointermove", (e) => {
+    //   if (e.pointerType === "mouse" && !held && performance.now() - scrolledAt > 300) held = true;
+    // });
+    // box.addEventListener("pointerleave", () => ((held = false), restart()));
+    // /* only keyboard focus holds it: a clicked arrow keeps focus, and
+    //    autoplay shouldn't stop for good after one click */
+    // box.addEventListener("focusin", (e) => (held = e.target.matches(":focus-visible")));
+    // box.addEventListener("focusout", () => ((held = false), restart()));
+    // // any press or swipe starts the wait again, so it doesn't jump straight on
+    // box.addEventListener("pointerdown", restart);
+    // box.addEventListener("click", restart);
+    // // new IntersectionObserver((entries) => (seen = entries[0].isIntersecting), { threshold: 0.4 }).observe(box);
+    // /* the countdown starts when the reviews come into view, so the first
+    //    move always comes a full interval after they appear */
+    // new IntersectionObserver(
+    //   (entries) => {
+    //     const now = entries[0].isIntersecting;
+    //     if (now && !seen) restart();
+    //     seen = now;
+    //   },
+    //   { threshold: 0.4 }
+    // ).observe(box);
+    // restart();
+    /* autoplay, the same way as the site's other carousels (landing-us.js):
+       the first move comes 1.5s after the reviews are on screen, so it is
+       clear they move; then every data-autoplay ms. After an arrow, dot or
+       swipe it waits twice as long. It holds (checking again every half
+       second) while the reviews are mostly off screen, the tab is hidden, a
+       finger is on it or keyboard focus is in it, and never runs for
+       reduced motion. It does not stop for the mouse: the card fills the
+       width, so a resting cursor kept it paused for good. */
     const every = Number(box.dataset.autoplay) || 0;
     if (!every || reduced) return;
-    let held = false,
-      seen = false,
-      timer = null;
-    const tick = () => {
-      if (!held && seen && !document.hidden && startX === null) go(current + 1);
+    const firstDelay = Math.min(every, 1500),
+      recheck = 500;
+    let timer = 0,
+      wait = firstDelay,
+      onScreen = false,
+      keyboard = false;
+    const schedule = (ms) => {
+      clearTimeout(timer);
+      if (onScreen) timer = setTimeout(tick, ms || wait);
     };
-    const restart = () => {
-      clearInterval(timer);
-      timer = setInterval(tick, every);
+    const blocked = () => document.hidden || startX !== null || (keyboard && box.contains(document.activeElement));
+    function tick() {
+      if (blocked()) return schedule(recheck);
+      wait = every;
+      go(current + 1);
+      schedule();
+    }
+    // the visitor took over: give them longer before it moves again
+    const handled = () => {
+      wait = every * 2;
+      schedule();
     };
-    /* hover holds it only when the mouse really moves over the card: the
-       page scrolling under a resting cursor also fires pointerenter, which
-       used to pause it on arrival until the mouse was moved off */
-    // box.addEventListener("pointerenter", (e) => e.pointerType === "mouse" && (held = true));
-    let scrolledAt = 0;
-    window.addEventListener("scroll", () => (scrolledAt = performance.now()), { passive: true });
-    box.addEventListener("pointermove", (e) => {
-      if (e.pointerType === "mouse" && !held && performance.now() - scrolledAt > 300) held = true;
-    });
-    box.addEventListener("pointerleave", () => ((held = false), restart()));
-    /* only keyboard focus holds it: a clicked arrow keeps focus, and
-       autoplay shouldn't stop for good after one click */
-    box.addEventListener("focusin", (e) => (held = e.target.matches(":focus-visible")));
-    box.addEventListener("focusout", () => ((held = false), restart()));
-    // any press or swipe starts the wait again, so it doesn't jump straight on
-    box.addEventListener("pointerdown", restart);
-    box.addEventListener("click", restart);
-    // new IntersectionObserver((entries) => (seen = entries[0].isIntersecting), { threshold: 0.4 }).observe(box);
-    /* the countdown starts when the reviews come into view, so the first
-       move always comes a full interval after they appear */
+    box.addEventListener("click", (e) => e.target.closest("button") && handled());
+    view.addEventListener("pointerup", handled);
+    track.addEventListener("keydown", (e) => (e.key === "ArrowRight" || e.key === "ArrowLeft") && handled());
+    // only keyboard focus holds it: a clicked arrow keeps focus too
+    box.addEventListener("focusin", (e) => (keyboard = e.target.matches(":focus-visible")));
+    box.addEventListener("focusout", () => (keyboard = false));
     new IntersectionObserver(
       (entries) => {
-        const now = entries[0].isIntersecting;
-        if (now && !seen) restart();
-        seen = now;
+        // the share showing, not isIntersecting, which some browsers set as soon as any shows
+        const now = entries[entries.length - 1].intersectionRatio >= 0.29;
+        if (now === onScreen) return;
+        onScreen = now;
+        if (now) wait = firstDelay;
+        schedule();
       },
-      { threshold: 0.4 }
+      { threshold: 0.3 }
     ).observe(box);
-    restart();
   })();
 
   /* * Enquiry form — sends to send-contact.php in the background, then opens

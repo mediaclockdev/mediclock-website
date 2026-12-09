@@ -19,6 +19,7 @@ return [
         ['Web Application',           'web-application'],
         ['Website Development',       'website-development'],
         ['eCommerce Website Design',  'ecommerce-website-design'],
+        ['CRM Implementation',        'crm-implementation'],
     ],
     'Design & Experience' => [
         ['UI/UX Design',              'ui-ux-design'],

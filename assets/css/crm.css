@@ -1,0 +1,417 @@
+/* ============================================================
+   crm.css — CRM Implementation & Integration (crm-implementation.php)
+   The page is built from shared sections: the hero, "Our process" and
+   the enquiry band come from home-new (home-new.css, loaded first), the
+   FAQ is the site's shared component (main.css). This file only covers
+   what no other page has: the hero's fixed title and stronger tint, the
+   Salesforce / Zoho CRM cards and the "what you get" grid. Everything
+   here is prefixed .crm-.
+
+   Breakpoints are Bootstrap's, as in home-new.css:
+     ≤991.98   site header turns into the mobile bar; one column
+     ≤767.98   phones and small tablets
+     ≤575.98   small phones
+   ============================================================ */
+
+/* ============================================================
+   * Hero — home-new's hero (.hn-hero) with a photo instead of the video
+   ============================================================ */
+/* the person and the screens are on the right: keep them in view */
+.crm-hero {
+  --hn-hero-pos: 70% center;
+}
+/* the copy reaches the monitors in the photo: a stronger tint behind it
+   than over the dark globe video, then clear the person on the right */
+.crm-hero::before {
+  background:
+    linear-gradient(90deg, rgba(25, 43, 51, 0.86) 0%, rgba(25, 43, 51, 0.72) 45%, rgba(25, 43, 51, 0.3) 66%, rgba(25, 43, 51, 0) 84%),
+    linear-gradient(180deg, rgba(10, 22, 28, 0.25) 0%, rgba(10, 22, 28, 0) 40%, rgba(10, 22, 28, 0.2) 100%);
+}
+/* a fixed two-line title (home-new types its slides into .hn-hero-title);
+   same size, scaled to the copy column so each line stays whole */
+.hn-page .crm-hero-title {
+  font-size: min(clamp(2.4rem, 5.4vw, 72px), 10.4cqw);
+  line-height: 1.04;
+}
+.crm-hero .hn-eyebrow {
+  margin-bottom: 20px;
+}
+
+/* (no longer needed: the enquiry band is light now, so dark / light alternate)
+.crm-platforms + .hn-cta {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+*/
+
+/* ============================================================
+   * Platforms — a card each for Salesforce and Zoho CRM
+   ============================================================ */
+.crm-paths {
+  display: grid;
+  gap: 28px;
+}
+.crm-path {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1.1fr) minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 34px;
+  min-height: 220px;
+  padding: 32px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 24px;
+  background: rgba(18, 33, 40, 0.34);
+  transition:
+    border-color 0.3s var(--hn-ease),
+    transform 0.3s var(--hn-ease);
+}
+.crm-path:hover {
+  border-color: rgba(241, 90, 38, 0.68);
+}
+.hn-js .crm-path.hn-reveal.is-in:hover {
+  transform: translateY(-3px);
+}
+.crm-path-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+  padding: 10px 30px 10px 0;
+  border-right: 1px solid rgba(255, 255, 255, 0.22);
+}
+.crm-path-logo img {
+  display: block;
+  width: 180px;
+  max-width: 100%;
+  height: auto;
+}
+.crm-path-copy {
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-right: 34px;
+  border-right: 1px solid rgba(255, 255, 255, 0.22);
+}
+.crm-path-copy h3 {
+  /* font-size: clamp(32px, 3vw, 44px); */
+  /* a card title: a step under the section heading (50px) */
+  font-size: clamp(28px, 2.4vw, 34px);
+  line-height: 1.05;
+}
+.crm-path-copy strong {
+  margin-top: 12px;
+  color: var(--hn-orange);
+  /* font: 700 20px/1.3 var(--hn-head); */
+  font: 700 18px/1.35 var(--hn-head);
+}
+.crm-path-points {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  color: #d0dbe0;
+  font-size: 18px;
+  line-height: 1.35;
+  list-style: none;
+}
+.crm-path-points li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.crm-path-points span {
+  flex: 0 0 28px;
+  color: var(--hn-orange);
+  font: 800 24px/1 var(--hn-head);
+  text-align: center;
+}
+.hn-page .crm-path-btn {
+  white-space: nowrap;
+}
+
+/* ============================================================
+   * What you get — eight deliverables in a ruled grid
+   ============================================================ */
+.crm-deliver {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--hn-line);
+  border-left: 1px solid var(--hn-line);
+  list-style: none;
+}
+.crm-deliver-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  /* tick, then the title just under it (was pushed to the foot of a
+     200px-tall card, which left a large empty gap) */
+  /* justify-content: space-between;
+  gap: 28px;
+  min-height: 200px; */
+  justify-content: flex-start;
+  gap: 18px;
+  padding: 26px 28px;
+  border-right: 1px solid var(--hn-line);
+  border-bottom: 1px solid var(--hn-line);
+  background: #fff;
+  transition: background 0.3s var(--hn-ease);
+}
+/* each item comes in just after the one before */
+.hn-js .crm-deliver-item.hn-reveal {
+  transition-delay: calc(var(--crm-i) * 60ms);
+}
+/* orange line along the top, drawn in once the item is seen */
+.crm-deliver-item::after {
+  content: "";
+  position: absolute;
+  top: -1px;
+  right: 0;
+  left: 0;
+  height: 2px;
+  background: var(--hn-orange);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.65s var(--hn-ease) 0.2s;
+}
+.crm-deliver-item.is-in::after,
+html:not(.hn-js) .crm-deliver-item::after {
+  transform: scaleX(1);
+}
+.crm-deliver-item h3 {
+  font-size: 24px;
+  line-height: 1.25;
+  transition: color 0.3s var(--hn-ease);
+}
+.crm-deliver-item:hover {
+  background: #fafbfb;
+}
+.crm-deliver-item:hover h3 {
+  color: var(--hn-orange);
+}
+.crm-tick {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 2px solid var(--hn-orange);
+  border-radius: 50%;
+  color: var(--hn-orange);
+  transition:
+    background 0.3s var(--hn-ease),
+    color 0.3s var(--hn-ease);
+}
+.crm-tick svg {
+  width: 15px;
+  height: 15px;
+}
+.crm-tick path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* the tick draws itself once its item is seen */
+.hn-js .crm-tick path {
+  stroke-dasharray: 20;
+  stroke-dashoffset: 20;
+}
+.hn-js .crm-deliver-item.is-in .crm-tick path {
+  animation: crmTick 0.5s var(--hn-ease) 0.3s forwards;
+}
+@keyframes crmTick {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.crm-deliver-item:hover .crm-tick {
+  background: var(--hn-orange);
+  color: #fff;
+}
+.crm-tools {
+  /* margin-top: 44px;
+  padding-top: 32px; */
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px solid var(--hn-line);
+  text-align: center;
+}
+.hn-page .crm-tools-label {
+  color: var(--hn-orange);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+/* the sliding strip (home-new's .hn-clients-view / .hn-clients-track);
+   only the spacing and the text look are set here */
+.crm-tools-view {
+  margin-top: 16px;
+}
+.hn-page .crm-tools-list {
+  gap: 0;
+  padding: 0;
+  color: var(--hn-muted);
+  /* font: 700 20px/1.3 var(--hn-head); */
+  font: 700 18px/1.3 var(--hn-head);
+  white-space: nowrap;
+}
+/* a small orange dot before each name, so the loop reads • Xero • MYOB … */
+.crm-tools-list li::before {
+  content: "•";
+  margin: 0 30px;
+  color: var(--hn-orange);
+  font-size: 12px;
+  vertical-align: 3px;
+}
+
+/* ============================================================
+   * Responsive
+   ============================================================ */
+@media (max-width: 1199.98px) {
+  .crm-path {
+    grid-template-columns: 180px 1fr 1fr;
+    gap: 26px;
+  }
+  .crm-path .crm-path-btn {
+    grid-column: 2 / 4;
+    justify-self: start;
+  }
+  .crm-path-logo,
+  .crm-path-copy {
+    padding-right: 22px;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .crm-hero::before {
+    /* the copy spans the monitors here: an even, stronger tint behind it */
+    background: linear-gradient(90deg, rgba(25, 43, 51, 0.88) 0%, rgba(25, 43, 51, 0.76) 60%, rgba(25, 43, 51, 0.5) 100%);
+  }
+  .crm-deliver {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  /* .crm-deliver-item {
+    min-height: 180px;
+  } */
+}
+
+@media (max-width: 820px) {
+  .crm-path {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    padding: 28px;
+    text-align: center;
+  }
+  .crm-path-logo {
+    min-height: 100px;
+    padding: 0 0 22px;
+    border-right: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+  }
+  .crm-path-logo img {
+    width: 170px;
+  }
+  .crm-path-copy {
+    padding: 0 0 22px;
+    border-right: 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+  }
+  .crm-path-points {
+    justify-self: center;
+    width: min(100%, 340px);
+    text-align: left;
+  }
+  .crm-path .crm-path-btn {
+    grid-column: auto;
+    justify-self: center;
+  }
+}
+
+@media (max-width: 767.98px) {
+  /* the person sits right of centre: keep them in the narrow hero */
+  .crm-hero {
+    --hn-hero-pos: 78% center;
+  }
+  .crm-hero::before {
+    background: linear-gradient(180deg, rgba(25, 43, 51, 0.62) 0%, rgba(25, 43, 51, 0.78) 100%);
+  }
+  .crm-deliver-item h3 {
+    font-size: 21px;
+  }
+  .crm-path-copy h3 {
+    /* font-size: 34px; (bigger than the 32px section heading here) */
+    font-size: 26px;
+  }
+  .hn-page .crm-tools-list {
+    /* font-size: 18px; */
+    font-size: 17px;
+  }
+  .crm-tools-list li::before {
+    margin: 0 20px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  /* the label stays on one line beside its rule, as on home-new */
+  .crm-hero .hn-eyebrow {
+    white-space: nowrap;
+  }
+  .crm-path {
+    padding: 24px 20px;
+    border-radius: 18px;
+  }
+  .crm-path-points {
+    /* font-size: 16px; */
+    font-size: 17px;
+  }
+  .hn-page .crm-path-btn {
+    width: 100%;
+    white-space: normal;
+  }
+  .crm-deliver {
+    grid-template-columns: 1fr;
+  }
+  .crm-deliver-item {
+    min-height: 0;
+    flex-direction: row;
+    /* (space-between is for the tall cards above; in a row it pushed a
+       one-line title away from its tick) */
+    justify-content: flex-start;
+    align-items: center;
+    gap: 16px;
+    padding: 20px;
+  }
+  .crm-tick {
+    flex: 0 0 26px;
+    width: 26px;
+    height: 26px;
+  }
+}
+
+/* the smallest phones (320px): the hero label still fits on one line */
+@media (max-width: 399.98px) {
+  .crm-hero .hn-eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.06em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crm-deliver-item::after {
+    transform: scaleX(1);
+  }
+  .hn-js .crm-tick path {
+    stroke-dashoffset: 0;
+  }
+  /* the tools hold still and wrap onto rows (home-new.css): spaced names,
+     no dots (a dot would start the next row) */
+  .hn-page .crm-tools-list {
+    gap: 12px 32px;
+  }
+  .crm-tools-list li::before {
+    display: none;
+  }
+}

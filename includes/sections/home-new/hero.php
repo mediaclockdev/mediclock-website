@@ -43,7 +43,8 @@ $hnFirst  = $hnSlides[0];
             <div class="hn-hero-actions">
                 <!-- <a class="hn-btn" href="#contact">Discuss your idea <span aria-hidden="true">↗</span></a>
                 <a class="hn-btn hn-btn-ghost" href="#work">See our work</a> -->
-                <a class="hn-btn" href="#contact">Discuss Your Idea <span aria-hidden="true">↗</span></a>
+                <!-- <a class="hn-btn" href="#contact">Discuss Your Idea <span aria-hidden="true">↗</span></a> -->
+                <a class="hn-btn" href="#contact">Discuss Your Idea</a>
                 <a class="hn-btn hn-btn-ghost" href="#work">See Our Work</a>
             </div>
             <div class="hn-proof">

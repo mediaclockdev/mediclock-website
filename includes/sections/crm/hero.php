@@ -1,0 +1,27 @@
+<?php
+/* * CRM — hero. The home-new hero (same box, label, lead, buttons and
+   home-new.css styles) with one photo in place of the globe video and a
+   fixed two-line title instead of the typed slides. The photo is a real
+   <img> so phones get the 960px file and it loads early as the main image.
+   crm.css only adds a stronger tint, as the copy sits over the monitors. */
+$crmH = $crm['hero'];
+?>
+<section class="hn-hero crm-hero" aria-labelledby="crm-hero-title">
+    <div class="hn-hero-media" aria-hidden="true">
+        <img src="<?= $e(img_src($crmH['image'])) ?>"
+            srcset="<?= $e(img_src($crmH['image_sm'])) ?> 960w, <?= $e(img_src($crmH['image'])) ?> 1920w" sizes="100vw"
+            width="1920" height="1080" alt="" fetchpriority="high" decoding="async" />
+    </div>
+    <div class="hn-shell hn-hero-grid">
+        <div class="hn-hero-copy">
+            <span class="hn-eyebrow"><?= $e($crmH['eyebrow']) ?></span>
+            <h1 class="crm-hero-title" id="crm-hero-title"><?= $e($crmH['title_a']) ?><br /><?= $e($crmH['title_b']) ?><span class="hn-accent"><?= $e($crmH['title_accent']) ?></span></h1>
+            <p class="hn-hero-lead is-shown"><?= $e($crmH['lead']) ?></p>
+            <div class="hn-hero-actions">
+                <a class="hn-btn" href="#contact"><?= $e($crmH['cta']) ?></a>
+                <a class="hn-btn hn-btn-ghost" href="#included"><?= $e($crmH['cta_2']) ?></a>
+            </div>
+        </div>
+    </div>
+</section>
+<?php unset($crmH); ?>
