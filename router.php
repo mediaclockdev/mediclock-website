@@ -28,6 +28,13 @@ if (preg_match('#^/(includes|data|backup)(/|$)#i', $path) || str_contains($path,
     exit('403 Forbidden');
 }
 
+// Spam addresses (/?shop/items/…, /items/…) -> 410 Gone (matches .htaccess)
+$query = (string) ($_SERVER['QUERY_STRING'] ?? '');
+if (preg_match('#(^|&)shop(/|%2F)items#i', $query) || preg_match('#^/items(/|$)#i', $path)) {
+    http_response_code(410);
+    exit('410 Gone');
+}
+
 // Real file (CSS, JS, images) — let the built-in server serve it as-is
 if ($path !== '/' && is_file($file)) {
     return false;

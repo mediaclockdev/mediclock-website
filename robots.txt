@@ -1,0 +1,23 @@
+User-agent: *
+Allow: /
+
+# The spam addresses (/?shop/items/..., /items/...) are deliberately NOT
+# blocked here: the server answers them with 410 Gone (see .htaccess), and
+# Google has to be able to fetch them to see that and drop them.
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://mediaclock.com.au/sitemap.xml

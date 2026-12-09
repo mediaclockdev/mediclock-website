@@ -25,6 +25,17 @@ DirectoryIndex index.php
     # Let Let's Encrypt / SSL renewal through untouched
     RewriteRule ^\.well-known/ - [L]
 
+    # --- Spam URLs -> 410 Gone ------------------------------------------
+    # Spam sites have linked millions of made-up addresses here, such as
+    # /?shop/items/D226244006 and /items/.... The homepage ignores the
+    # ?query, so each one used to answer 200 with a copy of the homepage
+    # and Google counted every one as a page. 410 tells Google they are
+    # gone for good, so it drops them and stops coming back.
+    # robots.txt must NOT block these addresses, or Google never sees the 410.
+    RewriteCond %{QUERY_STRING} (^|&)shop(/|%2F)items [NC]
+    RewriteRule ^ - [G,L]
+    RewriteRule ^items(/|$) - [G,L,NC]
+
     # Form processing scripts: pass through directly with no rewrites or redirects
     RewriteRule ^/?send-[^/]+\.php$ - [L]
 
@@ -44,6 +55,9 @@ DirectoryIndex index.php
     # /index.php -> ./              (canonical home URL)
     RewriteCond %{THE_REQUEST} \s[^\s?]*/index\.php[\s?] [NC]
     RewriteRule ^index\.php$ ./ [R=301,L]
+
+    # Old blog addresses (the old sitemap and backlinks use them) -> /blog/<slug>/
+    RewriteRule ^/?(why-media-clock-is-a-leading-app-designer-melbourne-for-modern-businesses|why-media-clock-is-among-the-best-app-developers-in-melbourne|average-cost-to-develop-a-custom-mobile-application-in-australia|top-mobile-app-development-companies-in-australia|choosing-the-best-website-design-agency-a-simple-guide-for-aussie-businesses|marketing-strategies-for-the-attention-scarce-generation)/?$ /blog/$1/ [R=301,L,NC]
 
     # Never redirect POST requests (prevents browsers from dropping POST payload and converting to GET)
     # Never redirect form processing/API scripts (send-*.php)

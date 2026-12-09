@@ -308,7 +308,15 @@
       clearInterval(timer);
       timer = setInterval(tick, every);
     };
-    box.addEventListener("pointerenter", (e) => e.pointerType === "mouse" && (held = true));
+    /* hover holds it only when the mouse really moves over the card: the
+       page scrolling under a resting cursor also fires pointerenter, which
+       used to pause it on arrival until the mouse was moved off */
+    // box.addEventListener("pointerenter", (e) => e.pointerType === "mouse" && (held = true));
+    let scrolledAt = 0;
+    window.addEventListener("scroll", () => (scrolledAt = performance.now()), { passive: true });
+    box.addEventListener("pointermove", (e) => {
+      if (e.pointerType === "mouse" && !held && performance.now() - scrolledAt > 300) held = true;
+    });
     box.addEventListener("pointerleave", () => ((held = false), restart()));
     /* only keyboard focus holds it: a clicked arrow keeps focus, and
        autoplay shouldn't stop for good after one click */
@@ -317,7 +325,17 @@
     // any press or swipe starts the wait again, so it doesn't jump straight on
     box.addEventListener("pointerdown", restart);
     box.addEventListener("click", restart);
-    new IntersectionObserver((entries) => (seen = entries[0].isIntersecting), { threshold: 0.4 }).observe(box);
+    // new IntersectionObserver((entries) => (seen = entries[0].isIntersecting), { threshold: 0.4 }).observe(box);
+    /* the countdown starts when the reviews come into view, so the first
+       move always comes a full interval after they appear */
+    new IntersectionObserver(
+      (entries) => {
+        const now = entries[0].isIntersecting;
+        if (now && !seen) restart();
+        seen = now;
+      },
+      { threshold: 0.4 }
+    ).observe(box);
     restart();
   })();
 
