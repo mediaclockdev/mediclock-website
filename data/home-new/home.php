@@ -16,18 +16,23 @@ return [
        near-source quality (x264 CRF 18). The source cuts the globe's right
        edge, so the frame is 160px wider (1440x720) and that strip rebuilds
        the edge and its glow from the globe's matching left side, mirrored. */
-    // 'hero_video' => [
-    //     'src'    => 'assets/videos/home-hero-globe.mp4',
-    //     'poster' => 'pages/home-new/hero/globe-poster.webp', // its first frame
-    // ],
-    /* for now: the orange globe (media clock orange globe.mp4), handled the
+    /* back to the blue globe (mediaclockherosection.mp4, as asked on 10 Dec) */
+    'hero_video' => [
+        // 'src'    => 'assets/videos/home-hero-globe.mp4', // 1440 wide, 6.6 MB: most of the page's weight
+        // same video re-encoded for speed (x264 CRF 30/31, faststart): looks the same behind the tint
+        'src'       => 'assets/videos/home-hero-globe-1280.mp4', // 0.57 MB, tablets and up
+        'src_small' => 'assets/videos/home-hero-globe-854.mp4',  // 0.24 MB, phones
+        'poster' => 'pages/home-new/hero/globe-poster.webp', // its first frame
+    ],
+    /* the orange globe (media clock orange globe.mp4), handled the
        same way — forward then backward (its own loop jumps), no sound,
        x264 CRF 18. Its globe sits inside the frame, so no widening needed.
-       To go back to the blue globe, swap this for the entry above. */
+       To use it again, swap this for the entry above.
     'hero_video' => [
         'src'    => 'assets/videos/home-hero-globe-orange.mp4',
         'poster' => 'pages/home-new/hero/globe-orange-poster.webp', // its first frame
     ],
+    */
 
     'hero' => [
         /* order: mobile apps, CRM, websites (digital marketing slide removed) */
@@ -191,7 +196,82 @@ return [
     ],
 
     /* * What we do : hovering (or tapping / focusing) a service swaps the
-       picture behind the panel. */
+       picture on the right, with "01 / TITLE" and its 'text' over the top
+       of it (design from 10 Dec). */
+    'services' => [
+        [
+            'title' => 'Mobile App Development',
+            'text'  => 'Build high-performance native and cross-platform iOS and Android apps tailored to your users. From intuitive interfaces to scalable backends, we deliver mobile experiences that boost engagement and drive retention.',
+            'image' => 'pages/home-new/services/mobile-app.webp',
+            'alt'   => 'Property services mobile app shown on two phones and a tablet',
+        ],
+        [
+            'title' => 'CRM Implementation & Integration',
+            'text'  => 'Centralize customer data, streamline sales pipelines, and connect your existing tools into one unified platform. We configure, migrate, and customize CRMs so your team closes deals faster without manual busywork.',
+            // 'image' => 'pages/home-new/services/crm.webp',
+            // 'alt'   => 'CRM hub with contacts, activity and performance, connected to email, calendar, chat and video tools',
+            'image' => 'pages/home-new/services/crm-hub.webp',
+            'position' => '90% center', // subject on the right, white space on the left
+            'alt'   => 'CRM hub with a contact, activity feed and sales analytics, synced with WhatsApp, Gmail, Google Calendar, Microsoft Teams, Zoho and Salesforce',
+        ],
+        [
+            'title' => 'Custom Software Development',
+            'text'  => 'Engineer secure, scalable software built around your exact operational needs rather than off-the-shelf workarounds. From internal portals to full SaaS platforms, we deliver reliable architecture that grows with your business.',
+            // 'image' => 'pages/home-new/services/custom-software.webp',
+            // 'alt'   => 'Richards Aluminium production board software shown on a screen in a fabrication workshop',
+            'image' => 'pages/home-new/services/systems-synced.webp',
+            'position' => '90% center', // subject on the right, white space on the left
+            'alt'   => 'Custom software core connecting CRM, ERP, cloud, APIs and helpdesk, with all systems synced',
+        ],
+        [
+            'title' => 'AI Automation',
+            'text'  => 'Deploy intelligent workflows, custom AI agents, and automated data processing to cut response times and unlock new insights. We integrate practical AI directly into your stack to automate complex tasks and customer interactions.',
+            // 'image' => 'pages/home-new/services/ai-automation.webp',
+            // 'alt'   => 'AI agent running automated workflows, with a smart agent, an auto-workflow and completed tasks',
+            'image' => 'pages/home-new/services/ai-agents-control.webp',
+            'position' => '90% center', // subject on the right, white space on the left
+            'alt'   => 'Three layers: human control on top, AI agents in the middle and your business tools below',
+        ],
+        [
+            // was 'Business Automation'
+            'title' => 'Business Process Automation',
+            'text'  => 'Eliminate repetitive manual tasks by connecting your apps, approvals, and reporting into seamless end-to-end workflows. Save hours every week, reduce human error, and let your team focus on high-impact work.',
+            // 'image' => 'pages/home-new/services/business-automation.webp',
+            // 'alt'   => 'Automated workflow linking invoicing and finance, HR and onboarding, and operations, saving 18+ hours a week',
+            'image' => 'pages/home-new/services/business-workflow.webp',
+            'position' => '90% center', // subject on the right, white space on the left
+            'alt'   => 'Business workflow running automatically, linking lead capture, invoice processing, smart approvals and live reports',
+        ],
+        [
+            'title' => 'Website Design & Build',
+            'text'  => 'Launch fast, responsive, conversion-focused websites that elevate your brand and turn visitors into customers. We handle everything from visual design and clean development to CMS setup and speed optimization.',
+            // 'image' => 'pages/home-new/services/website-build.webp',
+            // 'alt'   => 'Home builder website design shown in desktop and mobile layouts',
+            'image' => 'pages/home-new/services/website-showcase.webp',
+            'position' => '85% center', // screens on the right, blurred room on the left
+            'alt'   => 'Northline Homes website shown as a desktop home page, a project page and a mobile layout',
+        ],
+        [
+            // was 'SEO Marketing'
+            'title' => 'Digital Marketing',
+            'text'  => 'Increase organic visibility and attract high-intent traffic with data-backed technical, on-page, and content SEO. We optimize your site structure and search strategy to win top rankings and deliver measurable ROI.',
+            // 'image' => 'pages/home-new/services/seo-marketing.webp',
+            // 'alt'   => 'Local search results for a dental implant clinic, with consultation enquiries, phone calls and map visibility',
+            'image' => 'pages/home-new/services/search-ranking.webp',
+            'position' => '90% center', // subject on the right, white space on the left
+            'alt'   => 'Magnifying glass over a #1 ranking, with Google ranking, AI answers and local search',
+        ],
+        [
+            'title' => 'Product & UI/UX Design',
+            'text'  => 'Turn complex ideas into intuitive, high-converting digital products grounded in real user research. From wireframes and interactive prototypes to complete design systems, we craft interfaces people love using.',
+            // 'image' => 'pages/home-new/services/product-design.webp',
+            'image' => 'pages/home-new/services/inspection-platform.webp',
+            'position' => '80% center', // devices centre-right, wireframes on the left
+            'alt'   => 'Property inspections product design shown on a desktop screen, a tablet and phones, with wireframes and UI components behind',
+        ],
+    ],
+
+    /* was: the same eight, titles and pictures only
     'services' => [
         ['title' => 'Mobile App Development',           'image' => 'pages/home-new/services/mobile-app.webp',          'alt' => 'Property services mobile app shown on two phones and a tablet'],
         ['title' => 'CRM Implementation & Integration', 'image' => 'pages/home-new/services/crm.webp',                 'alt' => 'CRM hub with contacts, activity and performance, connected to email, calendar, chat and video tools'],
@@ -202,6 +282,7 @@ return [
         ['title' => 'SEO Marketing',                    'image' => 'pages/home-new/services/seo-marketing.webp',       'alt' => 'Local search results for a dental implant clinic, with consultation enquiries, phone calls and map visibility'],
         ['title' => 'Product & UI/UX Design',           'image' => 'pages/home-new/services/product-design.webp',      'alt' => 'Property inspections product design shown on a desktop screen, a tablet and phones'],
     ],
+    */
 
     /* was: six services (their pictures are still in pages/home-new/services/)
     'services' => [

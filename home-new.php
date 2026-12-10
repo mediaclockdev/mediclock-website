@@ -28,6 +28,8 @@ $hn = require __DIR__ . '/data/home-new/home.php';
     <!-- scroll progress bar along the top of the window -->
     <div class="hn-progress" aria-hidden="true"></div>
     <?php
+?>
+<main id="main"><?php // the page's main landmark (accessibility: screen readers jump here)
 include 'includes/sections/home-new/hero.php';
 include 'includes/sections/home-new/clients.php';   // client logos sliding past (as on the US ad page)
 include 'includes/sections/home-new/work.php';
@@ -36,6 +38,7 @@ include 'includes/sections/home-new/services.php';
 include 'includes/sections/home-new/process.php';
 include 'includes/sections/home-new/testimonial.php';
 include 'includes/sections/home-new/contact.php';
+?></main><?php
 
 // * Quote popup — the header's "Get a Quote" (and any .contactBtn) opens it in place
 $quote_context = 'our homepage';

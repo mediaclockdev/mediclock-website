@@ -46,6 +46,9 @@
               data-preview="<?= $e($us['form_preview']) ?>"
               data-thank-you="<?= $e(page_url('thank-you')) ?>"
               data-lead-event="<?= $e($us['lead_event']) ?>">
+            <!-- anti-spam: signed time token (honeypot below), checked in send-contact.php -->
+            <?php require_once dirname(__DIR__, 2) . '/form-guard.php'; ?>
+            <?= mc_form_guard_fields(false) ?>
           <input type="hidden" name="form_type" value="landing">
           <input type="hidden" name="source" value="<?= $e($us['lead_source']) ?>">
           <input type="hidden" name="service" value="<?= $e($us['lead_service']) ?>">

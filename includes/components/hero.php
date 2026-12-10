@@ -95,6 +95,9 @@ require_once dirname(__DIR__) . '/img.php';
             <div class="col-12 col-lg-4 rfp-card">
                 <h2 class="rfp-title">Request For Proposal</h2>
                 <form class="rfp-form d-flex flex-column" id="rfpForm" action="<?= $h(asset_url('send-contact.php')) ?>" method="POST" novalidate>
+                    <!-- anti-spam: honeypot + signed time token, checked in send-contact.php -->
+                    <?php require_once dirname(__DIR__) . '/form-guard.php'; ?>
+                    <?= mc_form_guard_fields() ?>
                     <input type="hidden" name="form_type" value="rfp" />
                     <!-- The card is placeholder-only by design, but a placeholder is not an
                          accessible name: it disappears the moment someone types and screen

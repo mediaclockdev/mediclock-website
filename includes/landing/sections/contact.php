@@ -40,6 +40,9 @@ $lpC = mc_contact();
             <h2><?= $e($lp['form_title']) ?></h2>
             <p class="lp-form-lead"><?= $e($lp['form_lead']) ?></p>
             <form id="lpQuoteForm" action="<?= $e(asset_url('send-contact.php')) ?>" method="POST" novalidate>
+                <!-- anti-spam: honeypot + signed time token, checked in send-contact.php -->
+                <?php require_once dirname(__DIR__, 2) . '/form-guard.php'; ?>
+                <?= mc_form_guard_fields() ?>
                 <input type="hidden" name="form_type" value="landing" />
                 <label class="visually-hidden" for="lpName">Your name</label>
                 <input type="text" id="lpName" name="lp_name" placeholder="Your Name*" autocomplete="name" required />

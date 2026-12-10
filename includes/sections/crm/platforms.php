@@ -5,7 +5,8 @@
    there are no separate platform pages yet. */
 $crmP = $crm['platforms'];
 ?>
-<section class="crm-platforms hn-section hn-dark" id="platforms" aria-labelledby="crm-platforms-title">
+<!-- <section class="crm-platforms hn-section hn-dark" id="platforms" aria-labelledby="crm-platforms-title"> -->
+<section class="crm-platforms hn-section hn-light" id="platforms" aria-labelledby="crm-platforms-title">
     <div class="hn-shell">
         <div class="hn-section-head">
             <div>

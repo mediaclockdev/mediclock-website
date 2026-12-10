@@ -90,6 +90,9 @@ $csReq = '<span class="req" aria-hidden="true">*</span>';
 
             <div class="form col-12 col-lg-6">
                 <form id="form" method="POST" action="<?= asset_url('send-contact.php') ?>" novalidate>
+                    <!-- anti-spam: honeypot + signed time token, checked in send-contact.php -->
+                    <?php require_once dirname(__DIR__) . '/form-guard.php'; ?>
+                    <?= mc_form_guard_fields() ?>
                     <input type="hidden" name="form_type" value="<?= $h($contact_form_type) ?>" />
                     <!-- * Contact : one form for both variants — the panel adds
                          Website and "Interested In", everything else matches -->

@@ -19,7 +19,7 @@ return [
         ['Web Application',           'web-application'],
         ['Website Development',       'website-development'],
         ['eCommerce Website Design',  'ecommerce-website-design'],
-        ['CRM Implementation',        'crm-implementation'],
+        // ['CRM Implementation',        'crm-implementation'], (now under 'CRM & Integration')
     ],
     'Design & Experience' => [
         ['UI/UX Design',              'ui-ux-design'],
@@ -28,5 +28,10 @@ return [
         ['Digital Marketing',         'digital-marketing'],
         ['SEO Packages',              'package'],
         ['Business Digitisation',     'business-digitisation'],
+    ],
+    // CRM work has its own group; the Zoho CRM and Salesforce pages go here
+    // once they exist, e.g. ['Zoho CRM', 'zoho-crm'], ['Salesforce', 'salesforce']
+    'CRM & Integration' => [
+        ['CRM Implementation',        'crm-implementation'],
     ],
 ];

@@ -84,6 +84,9 @@ $csdPoster = dirname(__DIR__, 3) . '/assets/images/csd/hero-poster.jpg';
                 <p><?= $e($csd['form_lead']) ?></p>
             </div>
             <form id="csdQuoteForm" action="<?= $e(asset_url('send-contact.php')) ?>" method="POST" novalidate>
+                <!-- anti-spam: honeypot + signed time token, checked in send-contact.php -->
+                <?php require_once dirname(__DIR__, 2) . '/form-guard.php'; ?>
+                <?= mc_form_guard_fields() ?>
                 <input type="hidden" name="form_type" value="csd" />
                 <div>
                     <label for="csdName">Name*</label>

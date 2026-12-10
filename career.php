@@ -86,6 +86,9 @@ include 'includes/components/service-strip.php';
 
             <div class="form col-12 col-lg-6">
                 <form id="applyForm" action="<?= $e(asset_url('send-contact.php')) ?>" method="POST" enctype="multipart/form-data" novalidate>
+                    <!-- anti-spam: honeypot + signed time token, checked in send-contact.php -->
+                    <?php require_once __DIR__ . '/includes/form-guard.php'; ?>
+                    <?= mc_form_guard_fields() ?>
                     <input type="hidden" name="form_type" value="career" />
                     <div class="row gx-4 gy-5">
                         <div class="field col-12 col-sm-6">

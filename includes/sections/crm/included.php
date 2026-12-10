@@ -1,6 +1,6 @@
 <?php
-/* * CRM — "Everything you need": eight deliverables in a ruled grid, then
-   the tools it connects with (no other page has this section). Heading
+/* * CRM — "Everything you need": eight deliverables in a ruled grid
+   (no other page has this section). Heading
    uses home-new's .hn-section-head. The ticks draw in once each is seen. */
 $crmD = $crm['included'];
 ?>
@@ -20,13 +20,9 @@ $crmD = $crm['included'];
             </li>
             <?php endforeach; ?>
         </ul>
+        <?php /* the tools are their own strip now: includes/sections/crm/tools.php
         <div class="crm-tools hn-reveal">
             <p class="crm-tools-label"><?= $e($crmD['tools_label']) ?></p>
-            <?php /* <ul class="crm-tools-list">
-                <?php foreach ($crmD['tools'] as $crmTool): ?>
-                <li><?= $e($crmTool) ?></li>
-                <?php endforeach; ?>
-            </ul> */ ?>
             <!-- the names slide past, using home-new's client-logo slider
                  (.hn-clients-view / .hn-clients-track in home-new.css): the
                  list is printed twice so the loop is seamless, the copy is
@@ -44,6 +40,7 @@ $crmD = $crm['included'];
                 </div>
             </div>
         </div>
+        */ ?>
     </div>
 </section>
 <?php unset($crmD, $crmI, $crmItem, $crmTool, $crmCopy); ?>

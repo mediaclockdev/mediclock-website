@@ -24,7 +24,19 @@ $hnCaseBase = (require dirname(__DIR__, 3) . '/data/portfolio/work.php')['case_s
                 $hnHref = page_url('portfolio'); ?>
             <article class="hn-work-item">
                 <div class="hn-work-visual">
+                    <?php /* <img src="<?= $e(img_src($hnProject['image'])) ?>" alt="<?= $e($hnProject['alt']) ?>"
+                        width="1774" height="887" loading="lazy" decoding="async" /> */ ?>
+                    <?php
+                    // Speed: phones get a 900px copy (name-900.webp, ~30 KB instead of ~90 KB)
+                    // when one exists; bigger screens keep the full picture
+                    $hnWorkSmall = preg_replace('/\.webp$/', '-900.webp', $hnProject['image']);
+                    $hnWorkHasSmall = is_file(dirname(__DIR__, 3) . '/assets/images/' . $hnWorkSmall);
+                    ?>
                     <img src="<?= $e(img_src($hnProject['image'])) ?>" alt="<?= $e($hnProject['alt']) ?>"
+                        <?php if ($hnWorkHasSmall): ?>
+                        srcset="<?= $e(img_src($hnWorkSmall)) ?> 900w, <?= $e(img_src($hnProject['image'])) ?> 1774w"
+                        sizes="(max-width: 767.98px) 100vw, 50vw"
+                        <?php endif; ?>
                         width="1774" height="887" loading="lazy" decoding="async" />
                 </div>
                 <div class="hn-work-caption">

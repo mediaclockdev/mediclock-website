@@ -51,6 +51,9 @@ $hnC = ($hn_contact ?? []) + [
              field), as on every other form, instead of the browser's own pop-ups -->
         <!-- <form class="hn-form hn-reveal hn-delay-1" id="hnContactForm" method="POST" action="<?= $e(asset_url('send-contact.php')) ?>"> -->
         <form class="hn-form hn-reveal hn-delay-1" id="hnContactForm" method="POST" action="<?= $e(asset_url('send-contact.php')) ?>" novalidate>
+            <!-- anti-spam: signed time token (honeypot below), checked in send-contact.php -->
+            <?php require_once dirname(__DIR__, 2) . '/form-guard.php'; ?>
+            <?= mc_form_guard_fields(false) ?>
             <input type="hidden" name="form_type" value="contact" />
             <!-- <input type="hidden" name="interest" value="Free consultation" /> -->
             <input type="hidden" name="interest" value="<?= $e($hnC['interest']) ?>" />

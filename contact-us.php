@@ -84,6 +84,9 @@ include 'includes/components/contact.php';
         <h2 id="subscribe-title">Subscribe To Our Blog</h2>
         <p>Stay updated with latest technology trends.</p>
         <form class="subscribe-form" id="subscribeForm" action="<?= asset_url('send-contact.php') ?>" method="POST" novalidate>
+            <!-- anti-spam: honeypot + signed time token, checked in send-contact.php -->
+            <?php require_once __DIR__ . '/includes/form-guard.php'; ?>
+            <?= mc_form_guard_fields() ?>
             <input type="hidden" name="form_type" value="subscribe" />
             <label for="subEmail" class="visually-hidden">Email address</label>
             <input id="subEmail" name="email" type="email" required placeholder="Enter your Email here" autocomplete="email" />

@@ -23,6 +23,9 @@
 
         <div class="lp-modal-body">
             <form id="lpModalQuoteForm" action="<?= $e(asset_url('send-contact.php')) ?>" method="POST" novalidate>
+                <!-- anti-spam: honeypot + signed time token, checked in send-contact.php -->
+                <?php require_once dirname(__DIR__) . '/form-guard.php'; ?>
+                <?= mc_form_guard_fields() ?>
                 <input type="hidden" name="form_type" value="landing" />
 
                 <div class="lp-form-group">

@@ -57,15 +57,22 @@
   gap: 34px;
   min-height: 220px;
   padding: 32px;
-  border: 1px solid rgba(255, 255, 255, 0.24);
+  /* (dark band) border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(18, 33, 40, 0.34); */
+  /* on the light band: soft grey card, hairline border, as the form card */
+  border: 1px solid var(--hn-line);
   border-radius: 24px;
-  background: rgba(18, 33, 40, 0.34);
+  background: #f8fafb;
   transition:
     border-color 0.3s var(--hn-ease),
+    background 0.3s var(--hn-ease),
+    box-shadow 0.3s var(--hn-ease),
     transform 0.3s var(--hn-ease);
 }
 .crm-path:hover {
   border-color: rgba(241, 90, 38, 0.68);
+  background: #fff;
+  box-shadow: 0 24px 50px rgba(25, 43, 51, 0.08);
 }
 .hn-js .crm-path.hn-reveal.is-in:hover {
   transform: translateY(-3px);
@@ -76,7 +83,8 @@
   justify-content: center;
   align-self: stretch;
   padding: 10px 30px 10px 0;
-  border-right: 1px solid rgba(255, 255, 255, 0.22);
+  /* border-right: 1px solid rgba(255, 255, 255, 0.22); */
+  border-right: 1px solid var(--hn-line);
 }
 .crm-path-logo img {
   display: block;
@@ -90,7 +98,8 @@
   flex-direction: column;
   justify-content: center;
   padding-right: 34px;
-  border-right: 1px solid rgba(255, 255, 255, 0.22);
+  /* border-right: 1px solid rgba(255, 255, 255, 0.22); */
+  border-right: 1px solid var(--hn-line);
 }
 .crm-path-copy h3 {
   /* font-size: clamp(32px, 3vw, 44px); */
@@ -109,7 +118,8 @@
   gap: 16px;
   margin: 0;
   padding: 0;
-  color: #d0dbe0;
+  /* color: #d0dbe0; */
+  color: var(--hn-muted);
   font-size: 18px;
   line-height: 1.35;
   list-style: none;
@@ -230,18 +240,26 @@ html:not(.hn-js) .crm-deliver-item::after {
   background: var(--hn-orange);
   color: #fff;
 }
-.crm-tools {
-  /* margin-top: 44px;
-  padding-top: 32px; */
+/* ============================================================
+   * Tools strip — home-new's client-logo band (.hn-clients: dark, 32px
+   padding, hairline on top) at the foot of the hero, with names
+   ============================================================ */
+/* .crm-tools {
   margin-top: 28px;
   padding-top: 24px;
   border-top: 1px solid var(--hn-line);
   text-align: center;
+} */
+.crm-tools {
+  text-align: center;
 }
 .hn-page .crm-tools-label {
+  margin: 0;
   color: var(--hn-orange);
+  font-family: inherit;
   font-size: 14px;
   font-weight: 800;
+  line-height: 1.4;
   letter-spacing: 0.15em;
   text-transform: uppercase;
 }
@@ -253,7 +271,8 @@ html:not(.hn-js) .crm-deliver-item::after {
 .hn-page .crm-tools-list {
   gap: 0;
   padding: 0;
-  color: var(--hn-muted);
+  /* color: var(--hn-muted); (on the white band) */
+  color: #d7e0e3;
   /* font: 700 20px/1.3 var(--hn-head); */
   font: 700 18px/1.3 var(--hn-head);
   white-space: nowrap;
@@ -309,7 +328,8 @@ html:not(.hn-js) .crm-deliver-item::after {
     min-height: 100px;
     padding: 0 0 22px;
     border-right: 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+    /* border-bottom: 1px solid rgba(255, 255, 255, 0.18); */
+    border-bottom: 1px solid var(--hn-line);
   }
   .crm-path-logo img {
     width: 170px;
@@ -317,7 +337,8 @@ html:not(.hn-js) .crm-deliver-item::after {
   .crm-path-copy {
     padding: 0 0 22px;
     border-right: 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.18);
+    /* border-bottom: 1px solid rgba(255, 255, 255, 0.18); */
+    border-bottom: 1px solid var(--hn-line);
   }
   .crm-path-points {
     justify-self: center;

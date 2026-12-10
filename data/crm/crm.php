@@ -89,8 +89,16 @@ return [
             'Hypercare Through Go-Live',
             'Ongoing Support and Optimisation',
         ],
-        'tools_label' => 'Connects with the tools you already use',
-        'tools'  => ['Xero', 'MYOB', 'Google Workspace', 'Microsoft 365', 'Shopify', 'Mailchimp'],
+        // (the tools are their own strip now, under 'tools' below)
+        // 'tools_label' => 'Connects with the tools you already use',
+        // 'tools'  => ['Xero', 'MYOB', 'Google Workspace', 'Microsoft 365', 'Shopify', 'Mailchimp'],
+    ],
+
+    // * Tools strip — slim dark band at the foot of the hero, the names
+    //   sliding past (as home-new's client logos), includes/sections/crm/tools.php
+    'tools' => [
+        'label' => 'Connects with the tools you already use',
+        'items' => ['Xero', 'MYOB', 'Google Workspace', 'Microsoft 365', 'Shopify', 'Mailchimp'],
     ],
 
     // * FAQ -> the site's FAQ component (also sent to Google as FAQPage data)

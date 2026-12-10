@@ -4,6 +4,9 @@
 /images/
 # SMTP passwords (template: data/private/smtp.example.php)
 /data/private/smtp.php
+# Spam guard: signing secret (made automatically) and blocked-attempt log / rate counts
+/data/private/form-guard-secret.php
+/data/private/form-guard/
 # Server PHP error logs
 error_log
 # Designer source renders: too large for GitHub (100 MB per-file limit).

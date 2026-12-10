@@ -20,6 +20,10 @@ $hnFirst  = $hnSlides[0];
     <div class="hn-hero-media" aria-hidden="true">
         <video class="hn-hero-video" muted loop playsinline preload="none"
             poster="<?= $e(img_src($hn['hero_video']['poster'])) ?>">
+            <?php /* <source src="<?= $e(asset_url($hn['hero_video']['src'])) ?>" type="video/mp4"> */ ?>
+            <?php if (!empty($hn['hero_video']['src_small'])): ?>
+            <source src="<?= $e(asset_url($hn['hero_video']['src_small'])) ?>" type="video/mp4" media="(max-width: 767.98px)">
+            <?php endif; ?>
             <source src="<?= $e(asset_url($hn['hero_video']['src'])) ?>" type="video/mp4">
         </video>
     </div>

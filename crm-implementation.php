@@ -83,12 +83,14 @@ include 'includes/layout/header.php';
     <div class="hn-progress" aria-hidden="true"></div>
     <?php
 include 'includes/sections/crm/hero.php';          // home-new hero, with a photo
+include 'includes/sections/crm/tools.php';         // tools strip at the foot of the hero (as home-new's client logos)
 include 'includes/sections/crm/included.php';      // CRM only: what you get
 
 // * How we deliver — home-new "Our process"
 $hn_process = $crm['process'];
 include 'includes/sections/home-new/process.php';
 
+/* (FAQ used to come before the platforms; it now follows them)
 // * FAQ — the site's shared FAQ component
 $faq_id      = 'faq';
 $faq_eyebrow = $crm['faq']['eyebrow'];
@@ -96,8 +98,21 @@ $faq_title   = $crm['faq']['title'];
 $faq_lead    = $crm['faq']['lead'];
 $faq_items   = $crm['faq']['items'];
 include 'includes/components/faq.php';
+*/
 
+// Bands alternate dark / light: hero + tools strip (dark), what you get
+// (light), our process (dark), platforms (light), FAQ (dark), enquiry
+// (light), footer (dark)
 include 'includes/sections/crm/platforms.php';     // CRM only: Salesforce / Zoho CRM
+
+// * FAQ — the site's shared FAQ component, dark here
+$faq_id      = 'faq';
+$faq_eyebrow = $crm['faq']['eyebrow'];
+$faq_title   = $crm['faq']['title'];
+$faq_lead    = $crm['faq']['lead'];
+$faq_items   = $crm['faq']['items'];
+$faq_theme   = 'dark';
+include 'includes/components/faq.php';
 
 // * Start a conversation — home-new enquiry band
 $hn_contact = $crm['contact'];

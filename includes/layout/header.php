@@ -89,11 +89,19 @@ unset($navItems, $navSlug);
     <!-- * Header : brand fonts (Poppins nav, Open Sans dropdown) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
+    <?php /* <link
         href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Open+Sans:wght@400;600&display=swap"
-        rel="stylesheet" />
+        rel="stylesheet" /> */ ?>
+    <?php /* Speed: the font stylesheets load without holding up the first
+             paint (text shows in the fallback font for a moment, as
+             display=swap already allowed); <noscript> keeps them without JS */ ?>
+    <link rel="preload" as="style" onload="this.onload=null;this.rel='stylesheet'"
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Open+Sans:wght@400;600&display=swap" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Open+Sans:wght@400;600&display=swap" /></noscript>
     <?php if (!empty($page_fonts)): ?>
-    <link href="<?= $e($page_fonts) ?>" rel="stylesheet" />
+    <!-- <link href="<?= $e($page_fonts) ?>" rel="stylesheet" /> -->
+    <link rel="preload" as="style" onload="this.onload=null;this.rel='stylesheet'" href="<?= $e($page_fonts) ?>" />
+    <noscript><link rel="stylesheet" href="<?= $e($page_fonts) ?>" /></noscript>
     <?php endif; ?>
     <!-- * Styles : Bootstrap first, then our own so brand rules win the cascade -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" />

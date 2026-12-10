@@ -60,7 +60,16 @@
     const saveData = !!(navigator.connection && navigator.connection.saveData);
     if (reduced || saveData) return;
     let onScreen = true;
-    const sync = () => (onScreen && !document.hidden ? video.play().catch(() => {}) : video.pause());
+    /* Speed: start the video only after the page has finished loading, so it
+       never competes with the text, styles and pictures people see first */
+    let ready = document.readyState === "complete";
+    const sync = () => (ready && onScreen && !document.hidden ? video.play().catch(() => {}) : video.pause());
+    if (!ready) {
+      window.addEventListener("load", () => {
+        ready = true;
+        setTimeout(sync, 300);
+      }, { once: true });
+    }
     if ("IntersectionObserver" in window) {
       new IntersectionObserver((entries) => {
         onScreen = entries[0].isIntersecting;
@@ -134,18 +143,30 @@
       return;
     }
 
-    lead.classList.remove("is-shown");
+    // lead.classList.remove("is-shown");
+    /* Speed: the first slide arrives finished in the HTML and stays as it is
+       (no wiping and re-typing on load), so the page counts as loaded as soon
+       as it paints. Re-typing it pushed Lighthouse's LCP past 10s. Typing
+       starts with the second slide. */
+    let first = true;
     (async function loop() {
       for (let i = 0; ; i = (i + 1) % slides.length) {
-        setSlide(i);
         const d = slides[i],
           len = d.a.length + d.b.length;
+        if (first) {
+          first = false;
+          started = true; // the HTML already shows slide 1
+          render(d, len);
+        } else {
+        setSlide(i);
+        lead.classList.remove("is-shown");
         /* slowed to match the US ad page: typing 40 -> 55ms a letter,
            erasing 20 -> 28ms, and the finished line stays 4s (was 2.5s) */
         for (let c = 1; c <= len; c++) {
           render(d, c);
           // await wait(40);
           await wait(55);
+        }
         }
         lead.classList.add("is-shown");
         // await wait(2500);
@@ -184,6 +205,32 @@
       c.addEventListener("focus", () => activate(i));
       c.addEventListener("click", () => activate(i));
     });
+
+    /* every description band as tall as the longest one (--hn-service-band
+       in home-new.css), so each picture starts at the same height and
+       nothing jumps when switching. Measured again when the width changes
+       and once the web fonts have loaded (they change the line breaks). */
+    const spot = root.querySelector(".hn-spotlight"),
+      infos = [...root.querySelectorAll(".hn-service-info")];
+    if (!spot || !infos.length) return;
+    let lastWidth = 0;
+    const fit = () => {
+      spot.style.removeProperty("--hn-service-band");
+      const tallest = Math.max(...infos.map((el) => el.offsetHeight));
+      if (tallest) spot.style.setProperty("--hn-service-band", tallest + "px");
+    };
+    fit();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    if ("ResizeObserver" in window) {
+      new ResizeObserver((entries) => {
+        const w = Math.round(entries[0].contentRect.width);
+        if (w === lastWidth) return; // only width changes the line breaks
+        lastWidth = w;
+        fit();
+      }).observe(spot);
+    } else {
+      addEventListener("resize", fit);
+    }
   })();
 
   /* * Our process — the orange route draws itself as the roadmap scrolls by;

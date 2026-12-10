@@ -133,6 +133,9 @@ ErrorDocument 404 /404.php
     ExpiresByType image/png                 "access plus 1 year"
     ExpiresByType image/jpeg                "access plus 1 year"
     ExpiresByType image/svg+xml             "access plus 1 year"
+    # hero videos and web fonts (file names change when they change)
+    ExpiresByType video/mp4                 "access plus 1 year"
+    ExpiresByType font/woff2                "access plus 1 year"
     ExpiresByType font/woff2                "access plus 1 year"
     ExpiresByType video/mp4                 "access plus 1 year"
 </IfModule>

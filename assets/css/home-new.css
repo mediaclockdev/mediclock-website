@@ -194,6 +194,14 @@
   line-height: 1.65;
   color: var(--hn-muted);
 }
+/* the dark FAQ (faq_theme 'dark'): light text, as the other dark bands */
+.hn-page .faq-section.faq-dark {
+  background: var(--hn-navy);
+}
+.hn-page .faq-section.faq-dark .head p,
+.hn-page .faq-section.faq-dark .answer p {
+  color: var(--hn-on-dark);
+}
 @media (max-width: 767.98px) {
   .hn-page .faq-section > .container {
     width: calc(100% - 28px);
@@ -847,39 +855,54 @@
   pointer-events: none;
   opacity: 0;
   visibility: hidden;
-  transform: scale(1.035);
+  /* transform: scale(1.035); — now on the picture only, so the text doesn't zoom */
+  /* the description in a dark band on top, the picture filling the rest
+     (design from 10 Dec): the text never sits on a busy picture */
+  display: flex;
+  flex-direction: column;
+  background: var(--hn-service-ink);
   /* the outgoing picture stays visible until it has faded, so the two cross-fade */
-  transition:
+  /* transition:
     opacity 0.45s var(--hn-ease),
     transform 0.55s var(--hn-ease),
+    visibility 0s linear 0.45s; */
+  /* the outgoing panel stays fully opaque underneath while the new one
+     fades in on top, then goes. When both faded at once, the card's light
+     background showed through and the dark band flashed grey. */
+  transition:
+    opacity 0s linear 0.45s,
     visibility 0s linear 0.45s;
 }
 .hn-service-bg.is-active {
   z-index: 1;
   opacity: 1;
   visibility: visible;
-  transform: scale(1);
+  /* transform: scale(1); */
   transition:
     opacity 0.45s var(--hn-ease),
-    transform 0.55s var(--hn-ease),
     visibility 0s;
 }
 .hn-service-bg img {
-  position: absolute;
-  inset: 0;
+  /* position: absolute;
+  inset: 0; */
+  position: relative;
   z-index: 0;
   display: block;
   width: 100%;
-  height: 100%;
+  /* height: 100%; */
+  flex: 1 1 0;
+  min-height: 0;
   max-width: none;
   object-fit: cover;
+  transform: scale(1.035);
+  transition: transform 0.55s var(--hn-ease);
   /* object-position: center; */
   /* the pictures were made to sit behind the list, so their subject is on
      the right; in the right-hand column alone, centring cut it off */
   object-position: right center;
 }
-.hn-service-bg::after {
-  display: none; /* the list no longer sits on the picture, so no white fade */
+/* .hn-service-bg::after {
+  display: none; — the list no longer sits on the picture, so no white fade
   content: "";
   position: absolute;
   inset: 0;
@@ -903,6 +926,143 @@
     rgba(255, 255, 255, 0.12) 68%,
     rgba(255, 255, 255, 0.02) 100%
   );
+} */
+.hn-service-bg.is-active img {
+  transform: scale(1);
+}
+/* "01 / TITLE" and the description, white on the dark band; its colour
+   fades down over the top of the picture, so the two run together */
+.hn-spotlight {
+  /* --hn-service-ink: #1c262b; — too dark (feedback 10 Dec) */
+  --hn-service-ink: #3a454b;
+  --hn-service-ink-0: rgba(58, 69, 75, 0);
+}
+.hn-service-info {
+  position: relative;
+  z-index: 2;
+  flex: none;
+  order: -1; /* after the picture in the HTML, above it on screen */
+  /* every service's band is as tall as the longest description
+     (home-new.js sets --hn-service-band), so the pictures all start at the
+     same height and don't jump up or down when switching */
+  min-height: var(--hn-service-band, 0);
+  padding: 36px 40px 22px;
+  color: #fff;
+  /* solid, so nothing behind it shows through: the incoming picture starts
+     zoomed in, and its white top used to show as a line under the text */
+  background: var(--hn-service-ink);
+}
+.hn-service-info::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  /* height: 120px; */
+  height: 56px;
+  pointer-events: none;
+  /* background: linear-gradient(
+    180deg,
+    var(--hn-service-ink) 0%,
+    rgba(28, 38, 43, 0.72) 30%,
+    rgba(28, 38, 43, 0.25) 65%,
+    rgba(28, 38, 43, 0) 100%
+  ); */
+  /* a short, light fade, so the band runs into the picture without
+     darkening it */
+  background: linear-gradient(180deg, rgba(58, 69, 75, 0.55) 0%, var(--hn-service-ink-0) 100%);
+}
+.hn-page .hn-service-info h3 {
+  font: 700 clamp(15px, 1.35vw, 19px) / 1.3 var(--hn-head);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.hn-service-info p {
+  max-width: 640px;
+  margin-top: 12px;
+  font-size: clamp(15px, 1.3vw, 18px);
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.9);
+}
+/* desktop (design from 10 Dec, second pass): the picture fills the whole
+   right-hand panel and "01 / TITLE" + the description sit over its top on
+   a dark fade that runs down into the picture, rather than in a solid band
+   above it. Tablets and phones keep the band above the picture (below):
+   there the panel is narrow and the text would cover the subject. */
+@media (min-width: 992px) {
+  .hn-service-bg img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    flex: none;
+    /* the current pictures have their subject in the middle; anchored right,
+       a narrower panel cut the left of it off (CRM hub at 1024) */
+    object-position: center;
+  }
+  .hn-service-info {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    min-height: 0;
+    /* padding: 38px 44px 120px;
+    background: linear-gradient(
+      180deg,
+      rgba(42, 52, 58, 0.9) 0%,
+      rgba(42, 52, 58, 0.78) 42%,
+      rgba(42, 52, 58, 0.34) 76%,
+      rgba(42, 52, 58, 0) 100%
+    ); — on the white pictures the lower lines sat on a grey half-fade */
+    /* solid dark behind every line of text, then a short fade into the
+       picture below the last line */
+    padding: 36px 44px 78px;
+    /* background: linear-gradient(
+      180deg,
+      rgba(42, 52, 58, 0.95) 0%,
+      rgba(42, 52, 58, 0.93) calc(100% - 54px),
+      rgba(42, 52, 58, 0.55) calc(100% - 28px),
+      rgba(42, 52, 58, 0) 100%
+    ); — too heavy (feedback 10 Dec) */
+    /* lighter tint that thins out down the text and fades away a little
+       below it; a soft text shadow keeps the white lines readable on the
+       white pictures */
+    background: linear-gradient(
+      180deg,
+      rgba(42, 52, 58, 0.74) 0%,
+      rgba(42, 52, 58, 0.6) calc(100% - 66px),
+      rgba(42, 52, 58, 0.26) calc(100% - 30px),
+      rgba(42, 52, 58, 0) 100%
+    );
+    /* text-shadow: 0 1px 10px rgba(25, 32, 36, 0.45); */
+    /* a tight shadow sharpens the letter edges, the wide one lifts them
+       off the light parts of the pictures without darkening the panel */
+    text-shadow:
+      0 1px 2px rgba(20, 27, 31, 0.55),
+      0 2px 14px rgba(20, 27, 31, 0.5);
+  }
+  .hn-service-info::after {
+    display: none;
+  }
+  /* across the panel, as in the design: three lines, not four, so the
+     text stays above the subject of the picture */
+  .hn-service-info p {
+    max-width: none;
+    margin-top: 10px;
+    /* the design's size relative to the panel (~16px at 1440) */
+    /* font-size: clamp(14.5px, 1.12vw, 16.5px);
+    line-height: 1.55; */
+    /* pure white, a touch bigger and heavier, for reading over pictures */
+    font-size: clamp(15px, 1.18vw, 17px);
+    line-height: 1.6;
+    font-weight: 500;
+    color: #fff;
+    -webkit-font-smoothing: antialiased;
+  }
+  .hn-page .hn-service-info h3 {
+    font-size: clamp(15px, 1.2vw, 17px);
+    font-weight: 800;
+  }
 }
 .hn-service-menu {
   position: relative;
@@ -1534,15 +1694,29 @@ img.hn-avatar {
      with the list (two columns) on solid white below it. Stretched behind
      the whole tall list, the wide picture was zoomed in ~4x on phones and
      washed out by the white fade, so only a blurry patch showed. */
-  .hn-spotlight {
-    /* display: block; */
+  /* .hn-spotlight {
     display: flex;
     flex-direction: column;
     gap: 0;
+  } */
+  /* the panels (description + picture) all share the first grid cell, so
+     the slot is as tall as the longest description and never jumps */
+  .hn-spotlight {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
   }
   .hn-service-bg {
-    bottom: auto;
-    /* aspect-ratio: 1672 / 941; */
+    /* bottom: auto;
+    aspect-ratio: 3 / 2; */
+    position: relative;
+    inset: auto;
+    grid-column: 1;
+    grid-row: 1;
+  }
+  .hn-service-bg img {
+    flex: none;
+    height: auto;
     /* the pictures keep their subject on the right and leave the left
        white (made to sit beside the list on desktop): a narrower slot,
        anchored right (object-position above), crops the white off */
@@ -1567,12 +1741,19 @@ img.hn-avatar {
   .hn-service-choice:nth-last-child(2):nth-child(odd) {
     border-bottom: 0;
   }
-  .hn-service-stage {
-    /* min-height: 440px; */
+  /* .hn-service-stage {
     order: -1;
     min-height: 0;
-    /* aspect-ratio: 1672 / 941; */
-    aspect-ratio: 3 / 2; /* same slot as .hn-service-bg */
+    aspect-ratio: 3 / 2;
+  } — the panels set the height themselves now */
+  .hn-service-menu {
+    grid-row: 2;
+  }
+  .hn-service-stage {
+    display: none;
+  }
+  .hn-service-info {
+    padding: 28px 30px 18px;
   }
   /* .hn-service-bg::after {
     background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.7) 42%, rgba(255, 255, 255, 0.14) 100%);
@@ -1752,9 +1933,24 @@ img.hn-avatar {
   /* services picture: narrower again on phones, so the subject (the right
      ~70% of each picture) fills the slot instead of an empty white left
      (tester's mobile list #1) */
-  .hn-service-bg,
+  /* .hn-service-bg,
   .hn-service-stage {
     aspect-ratio: 5 / 4;
+  } */
+  /* the same layout as tablets (description band, then the picture), in
+     a narrower slot so the subject fills it */
+  .hn-service-bg img {
+    aspect-ratio: 5 / 4;
+  }
+  .hn-service-info {
+    padding: 20px 20px 16px;
+  }
+  .hn-service-info::after {
+    height: 40px;
+  }
+  .hn-service-info p {
+    margin-top: 8px;
+    font-size: 15px;
   }
 }
 

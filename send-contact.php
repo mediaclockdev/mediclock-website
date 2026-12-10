@@ -17,6 +17,7 @@ require_once __DIR__ . '/PHPMailer/src/PHPMailer.php';
 require_once __DIR__ . '/PHPMailer/src/SMTP.php';
 require_once __DIR__ . '/includes/img.php';
 require_once __DIR__ . '/includes/mail/confirmation.php';
+require_once __DIR__ . '/includes/form-guard.php'; // anti-spam checks (see section 4b)
 
 // ---------------------------------------------------------
 // 1. SETTINGS & RECIPIENTS
@@ -45,9 +46,10 @@ $requestMethod = strtoupper($_SERVER['REQUEST_METHOD'] ?? '');
 
 if ($requestMethod === 'OPTIONS') {
     http_response_code(204);
-    header('Access-Control-Allow-Origin: *');
-    header('Access-Control-Allow-Methods: POST, OPTIONS');
-    header('Access-Control-Allow-Headers: Content-Type, X-Requested-With, Accept');
+    // Every form is on this site, so no other website needs to post here.
+    // header('Access-Control-Allow-Origin: *');
+    // header('Access-Control-Allow-Methods: POST, OPTIONS');
+    // header('Access-Control-Allow-Headers: Content-Type, X-Requested-With, Accept');
     exit;
 }
 
@@ -139,11 +141,12 @@ function sendResponse(bool $success, string $message, int $statusCode = 200, str
     exit;
 }
 
-// Honeypot check (anti-bot)
-$honeypot = trim($_POST['website_check'] ?? '');
-if ($honeypot !== '') {
-    sendResponse(true, 'Your request has been received.');
-}
+// Honeypot check (anti-bot) - now part of the spam guard in section 4b,
+// so the attempt is logged too
+// $honeypot = trim($_POST['website_check'] ?? '');
+// if ($honeypot !== '') {
+//     sendResponse(true, 'Your request has been received.');
+// }
 
 // ---------------------------------------------------------
 // 4. IDENTIFY FORM TYPE & EXTRACT FIELDS
@@ -221,6 +224,37 @@ $budget    = cleanText($_POST['budget'] ?? '');
 $pageContext = cleanText($_POST['page_context'] ?? '');
 
 // ---------------------------------------------------------
+// 4b. SPAM GUARD (includes/form-guard.php)
+//     Bots get the normal "thank you" and no email is sent. Real people
+//     only ever see a message in the two timing cases, so they can resend.
+//     Every blocked attempt is logged to data/private/form-guard/blocked.log.
+// ---------------------------------------------------------
+$guardLead = [
+    'form_type' => $formType,
+    'name'      => $name,
+    'email'     => $email,
+    'phone'     => $phone,
+    'company'   => $company,
+    'message'   => $message,
+    'page'      => cleanText($_POST['page_url'] ?? $_SERVER['HTTP_REFERER'] ?? ''),
+];
+$guardReason = trim((string) ($_POST[MC_GUARD_HONEYPOT] ?? '')) !== '' ? 'honeypot' : null;
+$guardReason = $guardReason
+    ?? mc_guard_check_origin()
+    ?? mc_guard_check_token($_POST[MC_GUARD_FIELD] ?? '')
+    ?? mc_guard_check_content($guardLead);
+if ($guardReason !== null) {
+    mc_guard_log($guardReason, $guardLead);
+    if ($guardReason === 'too_fast') {
+        sendResponse(false, 'That was quick! Please wait a few seconds, then press send again.', 400);
+    }
+    if ($guardReason === 'expired') {
+        sendResponse(false, 'This page has been open for a long time. Please refresh the page and send your message again.', 400);
+    }
+    sendResponse(true, 'Thank you. Your request has been received.');
+}
+
+// ---------------------------------------------------------
 // 5. BASIC VALIDATION
 // ---------------------------------------------------------
 
@@ -266,6 +300,13 @@ if ($recaptchaSecret !== '') {
     if (empty($captchaData['success'])) {
         sendResponse(false, 'reCAPTCHA verification failed. Please try again.', 400);
     }
+}
+
+// Rate limit per visitor IP (spam guard, section 4b). Checked last, so a
+// submission with a typo that gets bounced back doesn't use up a send.
+if (mc_guard_rate_limited($_SERVER['REMOTE_ADDR'] ?? '')) {
+    mc_guard_log('rate_limit', $guardLead);
+    sendResponse(false, 'We have already received a few requests from you. Please give us a call, or try again a little later.', 429);
 }
 
 // ---------------------------------------------------------
