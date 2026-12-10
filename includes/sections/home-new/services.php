@@ -19,6 +19,10 @@
                      panel crops the empty side, not the subject -->
                 <img src="<?= $e(img_src($hnService['image'])) ?>" alt="<?= $e($hnService['alt']) ?>"
                     width="1672" height="941" loading="lazy" decoding="async"<?= !empty($hnService['position']) ? ' style="object-position:' . $e($hnService['position']) . '"' : '' ?> />
+                <!-- desktop: the same picture, blurred, fills the panel above the
+                     uncropped one (same file, so no second download) -->
+                <img class="hn-service-backdrop" src="<?= $e(img_src($hnService['image'])) ?>" alt=""
+                    width="1672" height="941" loading="lazy" decoding="async" aria-hidden="true" />
                 <?php if (!empty($hnService['text'])): ?>
                 <div class="hn-service-info">
                     <h3><?= str_pad((string) ($hnI + 1), 2, '0', STR_PAD_LEFT) ?> / <?= $e($hnService['title']) ?></h3>

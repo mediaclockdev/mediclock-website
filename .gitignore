@@ -13,3 +13,6 @@ error_log
 # The site uses the trimmed .webp made from them.
 # Static HTML copies (e.g. us-app-development.html): kept locally, not in git
 *.html
+
+# unused pictures and videos, kept locally (not uploaded)
+/_unused-assets/

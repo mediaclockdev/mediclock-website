@@ -930,6 +930,10 @@
 .hn-service-bg.is-active img {
   transform: scale(1);
 }
+/* the blurred copy behind the picture is for the desktop panel only */
+.hn-service-bg .hn-service-backdrop {
+  display: none;
+}
 /* "01 / TITLE" and the description, white on the dark band; its colour
    fades down over the top of the picture, so the two run together */
 .hn-spotlight {
@@ -990,15 +994,45 @@
    above it. Tablets and phones keep the band above the picture (below):
    there the panel is narrow and the text would cover the subject. */
 @media (min-width: 992px) {
-  .hn-service-bg img {
+  /* .hn-service-bg img {
     position: absolute;
     inset: 0;
     width: 100%;
     height: 100%;
     flex: none;
-    /* the current pictures have their subject in the middle; anchored right,
-       a narrower panel cut the left of it off (CRM hub at 1024) */
     object-position: center;
+  } — covering the whole panel (~1.2:1) cut a third off the 16:9 pictures */
+  /* the whole picture, uncropped: full panel width at its own 16:9 shape,
+     sitting on the bottom of the panel, its top edge fading out */
+  .hn-service-bg img:not(.hn-service-backdrop) {
+    position: absolute;
+    top: auto;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1672 / 941;
+    flex: none;
+    object-fit: cover;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 16%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 16%);
+  }
+  /* above it, the same picture blurred and enlarged fills the panel, so the
+     space under the text reads as the picture's own room, with no seam */
+  .hn-service-bg .hn-service-backdrop {
+    display: block;
+    position: absolute;
+    inset: -40px;
+    z-index: 0;
+    width: calc(100% + 80px);
+    height: calc(100% + 80px);
+    flex: none;
+    max-width: none;
+    object-fit: cover;
+    object-position: center top;
+    filter: blur(26px) saturate(0.9);
   }
   .hn-service-info {
     position: absolute;
@@ -1720,7 +1754,9 @@ img.hn-avatar {
     /* the pictures keep their subject on the right and leave the left
        white (made to sit beside the list on desktop): a narrower slot,
        anchored right (object-position above), crops the white off */
-    aspect-ratio: 3 / 2;
+    /* aspect-ratio: 3 / 2; */
+    /* the whole picture, uncropped (feedback 10 Dec: pictures were cut) */
+    aspect-ratio: 1672 / 941;
   }
   .hn-service-menu {
     display: grid;
@@ -1939,9 +1975,9 @@ img.hn-avatar {
   } */
   /* the same layout as tablets (description band, then the picture), in
      a narrower slot so the subject fills it */
-  .hn-service-bg img {
+  /* .hn-service-bg img {
     aspect-ratio: 5 / 4;
-  }
+  } — cut the sides off; the whole 16:9 picture shows now (tablet rule) */
   .hn-service-info {
     padding: 20px 20px 16px;
   }
