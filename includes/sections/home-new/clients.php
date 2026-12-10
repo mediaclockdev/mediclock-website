@@ -13,7 +13,9 @@
                 <ul<?= $hnCopy ? ' aria-hidden="true"' : '' ?>>
                     <?php foreach ($hn['clients'] as [$hnFile, $hnW, $hnH, $hnName]): ?>
                     <li><img src="<?= $e(img_src('landing-us/clients/' . $hnFile)) ?>" alt="<?= $hnCopy ? '' : $e($hnName) ?>"
-                            width="<?= (int) $hnW ?>" height="<?= (int) $hnH ?>" decoding="async"></li>
+                            width="<?= (int) $hnW ?>" height="<?= (int) $hnH ?>" loading="lazy" decoding="async"></li>
+                    <?php /* speed: loading="lazy" added, so the 24 logos no longer
+                             compete with the hero picture for the first connections */ ?>
                     <?php endforeach; ?>
                 </ul>
                 <?php endforeach; ?>

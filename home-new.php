@@ -16,9 +16,11 @@ $page_robots      = 'noindex, nofollow';
 $page_css         = ['home-new', 'quote-modal'];
 $page_js          = 'home-new';
 $page_fonts       = 'https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap';
+/* speed: tracking tags wait for the first scroll/tap (see layout/header.php) */
+$page_delay_tags  = true;
 include 'includes/layout/header.php';
 
-$hn = require __DIR__ . '/data/home-new/home.php';
+$hn =require __DIR__ . '/data/home-new/home.php';
 ?>
 <div class="hn-page">
     <!-- reveal-on-scroll only hides content once JS is known to be running -->

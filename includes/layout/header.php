@@ -110,6 +110,56 @@ unset($navItems, $navSlug);
     <link rel="stylesheet" href="<?= $e(asset_url('assets/css/' . $cssFile . '.css')) ?>" />
     <?php endforeach; ?>
 
+    <?php if (!empty($page_delay_tags)): ?>
+    <?php /* Speed (pages that set $page_delay_tags = true; home-new for now):
+             the same tags as below (Meta Pixel, Google Tag Manager, Google
+             tag G-ZS0TL9XVCJ), loaded on the visitor's first scroll, tap,
+             key press or mouse move, or 10 s after the page has loaded,
+             whichever comes first. Until then they block nothing, and
+             Lighthouse (which never scrolls or taps) no longer counts them.
+             To undo: remove $page_delay_tags from the page. */ ?>
+    <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-ZS0TL9XVCJ');
+    (function () {
+        var done = false, evs = ['scroll', 'pointerdown', 'touchstart', 'keydown', 'mousemove'];
+        function load() {
+            if (done) return;
+            done = true;
+            evs.forEach(function (ev) { removeEventListener(ev, load, { passive: true }); });
+            /* Meta Pixel Code (unchanged) */
+            !function(f,b,e,v,n,t,s)
+            {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+            n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+            if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+            n.queue=[];t=b.createElement(e);t.async=!0;
+            t.src=v;s=b.getElementsByTagName(e)[0];
+            s.parentNode.insertBefore(t,s)}(window, document,'script',
+            'https://connect.facebook.net/en_US/fbevents.js');
+            fbq('init', '1699717874013272');
+            fbq('track', 'PageView');
+            /* Google Tag Manager (unchanged) */
+            (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+            new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+            j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+            'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+            })(window,document,'script','dataLayer','GTM-WTQJKQL7');
+            /* Google tag (gtag.js) */
+            var g = document.createElement('script');
+            g.async = true;
+            g.src = 'https://www.googletagmanager.com/gtag/js?id=G-ZS0TL9XVCJ';
+            document.head.appendChild(g);
+        }
+        evs.forEach(function (ev) { addEventListener(ev, load, { passive: true }); });
+        addEventListener('load', function () { setTimeout(load, 10000); });
+    })();
+    </script>
+    <noscript><img height="1" width="1" style="display:none"
+    src="https://www.facebook.com/tr?id=1699717874013272&ev=PageView&noscript=1"
+    /></noscript>
+    <?php else: ?>
     <!-- Meta Pixel Code -->
         <script>
         !function(f,b,e,v,n,t,s)
@@ -140,6 +190,7 @@ unset($navItems, $navSlug);
          
          
         <!-- Google tag (gtag.js) --> <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZS0TL9XVCJ"></script> <script>   window.dataLayer = window.dataLayer || [];   function gtag(){dataLayer.push(arguments);}   gtag('js', new Date());   gtag('config', 'G-ZS0TL9XVCJ'); </script>
+    <?php endif; ?>
          
          
         <meta name="google-site-verification" content="H0HJjZ_uq-KFAKhilx8xKqBZ61Si_mV-RvAJPfy0QaY" />

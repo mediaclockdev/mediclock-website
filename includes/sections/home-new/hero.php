@@ -18,6 +18,13 @@ $hnFirst  = $hnSlides[0];
              home-new.js starts it, so readers who ask for less motion or save
              data never download it and keep the poster (its first frame). */ ?>
     <div class="hn-hero-media" aria-hidden="true">
+        <?php /* Speed: the first frame as a real picture, fetched first (it is
+                 the largest thing on screen). The video keeps the same file
+                 as its poster (one download), so its first frame never counts
+                 as a new, later "largest paint". It plays over the picture
+                 once the page has loaded. */ ?>
+        <img class="hn-hero-poster" src="<?= $e(img_src($hn['hero_video']['poster'])) ?>"
+            width="1280" height="640" alt="" fetchpriority="high" />
         <video class="hn-hero-video" muted loop playsinline preload="none"
             poster="<?= $e(img_src($hn['hero_video']['poster'])) ?>">
             <?php /* <source src="<?= $e(asset_url($hn['hero_video']['src'])) ?>" type="video/mp4"> */ ?>

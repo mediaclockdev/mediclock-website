@@ -22,7 +22,8 @@ return [
         // same video re-encoded for speed (x264 CRF 30/31, faststart): looks the same behind the tint
         'src'       => 'assets/videos/home-hero-globe-1280.mp4', // 0.57 MB, tablets and up
         'src_small' => 'assets/videos/home-hero-globe-854.mp4',  // 0.24 MB, phones
-        'poster' => 'pages/home-new/hero/globe-poster.webp', // its first frame
+        // 'poster' => 'pages/home-new/hero/globe-poster.webp', // its first frame (1440 wide, 66 KB)
+        'poster' => 'pages/home-new/hero/globe-poster-1280.webp', // the same frame, 1280 wide, 20 KB
     ],
     /* the orange globe (media clock orange globe.mp4), handled the
        same way — forward then backward (its own loop jumps), no sound,

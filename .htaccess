@@ -136,8 +136,20 @@ ErrorDocument 404 /404.php
     # hero videos and web fonts (file names change when they change)
     ExpiresByType video/mp4                 "access plus 1 year"
     ExpiresByType font/woff2                "access plus 1 year"
-    ExpiresByType font/woff2                "access plus 1 year"
-    ExpiresByType video/mp4                 "access plus 1 year"
+    # ExpiresByType font/woff2                "access plus 1 year"  (duplicate)
+    # ExpiresByType video/mp4                 "access plus 1 year"  (duplicate)
+    # the server sends JS as text/javascript, so the line above never matched it
+    ExpiresByType text/javascript           "access plus 1 month"
+</IfModule>
+# videos and JS came back with no cache header on the live server (10 Dec):
+# set it directly as well
+<IfModule mod_headers.c>
+    <FilesMatch "\.(mp4|woff2)$">
+        Header set Cache-Control "public, max-age=31536000"
+    </FilesMatch>
+    <FilesMatch "\.js$">
+        Header set Cache-Control "public, max-age=2592000"
+    </FilesMatch>
 </IfModule>
 
 # ------------------------------------------------------------

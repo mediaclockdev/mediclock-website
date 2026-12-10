@@ -361,6 +361,17 @@
   object-fit: cover;
   object-position: var(--hn-hero-pos, center);
 }
+/* the first frame as a picture under the video (speed: it loads first);
+   placed exactly like the video, which plays over it */
+.hn-hero-media > img.hn-hero-poster {
+  position: absolute;
+  inset: 0;
+  object-position: 100% center;
+}
+.hn-hero-media .hn-hero-video {
+  position: relative;
+  z-index: 1;
+}
 .hn-hero-video::-webkit-media-controls,
 .hn-hero-video::-webkit-media-controls-start-playback-button {
   display: none !important;
@@ -1830,7 +1841,8 @@ img.hn-avatar {
   }
   /* the video is wider than this hero: bring the globe back behind the copy
      (at 100% only its right edge and the extended strip would show) */
-  .hn-hero-video {
+  .hn-hero-video,
+  .hn-hero-media > img.hn-hero-poster {
     object-position: 76% center;
   }
   .hn-hero-bg.is-on {
