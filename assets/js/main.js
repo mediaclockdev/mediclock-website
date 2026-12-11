@@ -584,6 +584,89 @@ window.mcThankYou = mcThankYou;
   });
 })();
 
+/* * Open or close an item smoothly and keep it in view (the FAQ, and the
+   homepage's "What we do" on phones, home-new.js).
+   mcSmoothToggle(button, item, opening, apply, undo, root)
+     apply() / undo(): make / take back the class changes (open this one,
+     close the others); root: the element around them all.
+   1. Before anything moves, the end state is laid out with animations off
+      and measured, then put back: so it knows exactly where things finish.
+   2. While it slides, the button glides on screen from where it was to
+      where it should end, on the slide's own 0.4 s "ease" curve:
+      - it stays put if everything fits, even while an item above closes;
+      - if the opened content would end below the screen, it rises just
+        enough to show it all, but never under the fixed header.
+   (11 Dec: the first version only scrolled once the growing content hit
+   the bottom of the screen, so it started suddenly: not smooth.)
+   The visitor scrolling themselves takes over at once. */
+window.mcSmoothToggle = (function () {
+  let frame = 0;
+  const stop = () => cancelAnimationFrame(frame);
+  ["wheel", "touchstart", "keydown"].forEach((t) => addEventListener(t, stop, { passive: true }));
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+  // CSS "ease" = cubic-bezier(0.25, 0.1, 0.25, 1), as the slide uses
+  const ease = (x) => {
+    let lo = 0, hi = 1, t = x;
+    for (let i = 0; i < 18; i++) {
+      t = (lo + hi) / 2;
+      const bx = 3 * t * (1 - t) * (1 - t) * 0.25 + 3 * t * t * (1 - t) * 0.25 + t * t * t;
+      if (bx < x) lo = t; else hi = t;
+    }
+    return 3 * t * (1 - t) * (1 - t) * 0.1 + 3 * t * t * (1 - t) * 1 + t * t * t;
+  };
+  return function (btn, item, opening, apply, undo, root) {
+    cancelAnimationFrame(frame);
+    const startTop = btn.getBoundingClientRect().top;
+    // 1. the end state, measured with animations off, then put back
+    root.classList.add("mc-no-anim");
+    apply();
+    const endTop = btn.getBoundingClientRect().top,
+      endSize = item.getBoundingClientRect().bottom - endTop; // button + its content
+    undo();
+    void root.offsetHeight;
+    root.classList.remove("mc-no-anim");
+    void root.offsetHeight;
+    apply(); // now it animates, from where it was
+    // 2. where the button should end up on screen
+    let want = startTop;
+    if (opening) {
+      const pad = 16,
+        header = document.querySelector(".site-header"),
+        headerBottom = header ? Math.max(0, header.getBoundingClientRect().bottom) : 0;
+      want = Math.min(startTop, Math.max(headerBottom + pad, innerHeight - pad - endSize));
+    }
+    // nothing moves on screen: no scrolling needed
+    if (Math.abs(endTop - startTop) < 1 && Math.abs(want - startTop) < 1) return;
+    if (reduce.matches) return window.scrollBy({ top: endTop - want, behavior: "instant" });
+    /* each frame: read where the button really is (with the slides as they
+       are in that frame) and scroll it to its place on one smooth curve
+       from where it was to where it ends. So an answer closing above it
+       can't nudge it, and the page never scrolls in a sudden burst. */
+    const slide = root.getAnimations
+      ? root.getAnimations({ subtree: true }).find((a) => a.transitionProperty === "grid-template-rows")
+      : null;
+    const start = performance.now(),
+      duration = 400;
+    const progress = (now) => {
+      if (slide) {
+        if (slide.playState === "finished") return 1;
+        const t = slide.currentTime,
+          d = slide.effect && slide.effect.getComputedTiming().duration;
+        if (t != null && d) return Math.min(1, t / d);
+      }
+      return Math.min(1, (now - start) / duration);
+    };
+    (function step(now) {
+      const p = progress(now),
+        place = startTop + (want - startTop) * ease(p),
+        move = btn.getBoundingClientRect().top - place;
+      if (Math.abs(move) > 0.25) window.scrollBy({ top: move, behavior: "instant" });
+      // the cap: never keep going past ~1 s, whatever the slide reports
+      if (p < 1 && now - start < 1000) frame = requestAnimationFrame(step);
+    })(start);
+  };
+})();
+
 /* * FAQ Accordion — shared component */
 (function () {
   const faqItems = document.querySelectorAll(".faqitem");
@@ -592,19 +675,24 @@ window.mcThankYou = mcThankYou;
     b.addEventListener("click", () => {
       const currentItem = b.closest(".faqitem");
       const isAlreadyOpen = currentItem.classList.contains("open");
+      const wasOpen = [...faqItems].map((item) => item.classList.contains("open"));
 
-      // Close all other FAQ items so multiple cannot be open simultaneously
-      faqItems.forEach((item) => {
-        if (item !== currentItem) {
-          item.classList.remove("open");
-          const btn = item.querySelector(".faqbtn");
-          if (btn) btn.setAttribute("aria-expanded", "false");
-        }
-      });
-
-      // Toggle clicked item
-      currentItem.classList.toggle("open", !isAlreadyOpen);
-      b.setAttribute("aria-expanded", !isAlreadyOpen ? "true" : "false");
+      const apply = () => {
+        // Close all other FAQ items so multiple cannot be open simultaneously
+        faqItems.forEach((item) => {
+          if (item !== currentItem) {
+            item.classList.remove("open");
+            const btn = item.querySelector(".faqbtn");
+            if (btn) btn.setAttribute("aria-expanded", "false");
+          }
+        });
+        // Toggle clicked item
+        currentItem.classList.toggle("open", !isAlreadyOpen);
+        b.setAttribute("aria-expanded", !isAlreadyOpen ? "true" : "false");
+      };
+      const undo = () => faqItems.forEach((item, i) => item.classList.toggle("open", wasOpen[i]));
+      // opens smoothly and in view, even near the bottom of the screen
+      window.mcSmoothToggle(b, currentItem, !isAlreadyOpen, apply, undo, b.closest(".faq") || document.body);
     }),
   );
 })();

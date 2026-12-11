@@ -2340,3 +2340,10 @@ textarea.is-invalid,
   font-weight: 700;
   text-align: center;
 }
+
+/* main.js (mcSmoothToggle) lays out an accordion's end state with this on,
+   for a moment, to measure where things will finish */
+.mc-no-anim,
+.mc-no-anim * {
+  transition: none !important;
+}

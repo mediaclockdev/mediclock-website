@@ -210,9 +210,15 @@
     let holding = 0;
     const tap = (i) => {
       const btn = choices[i],
-        startTop = btn.getBoundingClientRect().top,
+        opening = current !== i;
+      /* the same as the FAQ (main.js): opens smoothly and in view, even near
+         the bottom of the screen */
+      const before = current;
+      if (window.mcSmoothToggle)
+        return window.mcSmoothToggle(btn, bgs[i], opening, () => activate(opening ? i : -1), () => activate(before), root);
+      activate(opening ? i : -1);
+      const startTop = btn.getBoundingClientRect().top,
         until = performance.now() + 480;
-      activate(current === i ? -1 : i);
       cancelAnimationFrame(holding);
       (function hold() {
         const drift = btn.getBoundingClientRect().top - startTop;
