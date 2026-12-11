@@ -1244,9 +1244,25 @@ p {
 .faqitem.open .faq-icon svg {
   transform: rotate(45deg);
 }
-.answer {
+/* .answer {
   display: none;
   padding: 0 44px 26px 28px;
+} — opened instantly; now it slides open (tester: add a delay) */
+.answer {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.4s ease;
+}
+.answer-inner {
+  min-height: 0;
+  overflow: hidden;
+  padding: 0 44px 0 28px;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    padding-bottom 0.4s ease,
+    opacity 0.3s ease,
+    visibility 0s linear 0.4s;
 }
 .answer p {
   font-size: 15px;
@@ -1258,8 +1274,27 @@ p {
 .answer p + p {
   margin-top: 12px;
 }
-.faqitem.open .answer {
+/* .faqitem.open .answer {
   display: block;
+} */
+.faqitem.open .answer {
+  grid-template-rows: 1fr;
+}
+.faqitem.open .answer-inner {
+  padding-bottom: 26px;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    padding-bottom 0.4s ease,
+    opacity 0.35s ease 0.1s,
+    visibility 0s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .answer,
+  .answer-inner,
+  .faqitem.open .answer-inner {
+    transition: none;
+  }
 }
 
 /* Optional Dark Theme variant for FAQ */
@@ -1317,8 +1352,14 @@ p {
     width: 12px;
     height: 12px;
   }
-  .answer {
+  /* .answer {
     padding: 0 18px 18px;
+  } */
+  .answer-inner {
+    padding: 0 18px;
+  }
+  .faqitem.open .answer-inner {
+    padding-bottom: 18px;
   }
   .answer p {
     font-size: 14px;

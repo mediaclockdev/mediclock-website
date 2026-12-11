@@ -20,9 +20,19 @@ $page_og_title    = 'CRM Implementation & Integration | Media Clock';
 $page_og_desc     = $page_description;
 $page_og_image    = 'https://mediaclock.com.au/assets/images/pages/crm/hero.webp';
 $page_og_type     = 'website';
-$page_css         = ['home-new', 'crm', 'quote-modal'];
+// $page_css         = ['home-new', 'crm', 'quote-modal'];
+$page_css         = ['home-new', 'crm'];
+$page_css_late    = ['quote-modal']; // speed: the popup's styles load after first paint
+$page_css_inline  = true;            // speed: main + page CSS written into the page (layout/header.php)
+$page_preload_image = [ // speed: hero picture starts loading first (same sizes as the <img>)
+    'src'    => $crm['hero']['image'],
+    'srcset' => [[$crm['hero']['image_sm'], 960], [$crm['hero']['image'], 1920]],
+    'sizes'  => '100vw',
+];
 $page_js          = ['home-new', 'crm'];
 $page_fonts       = 'https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap';
+/* speed: tracking tags wait for the first scroll/tap (see layout/header.php), as on the homepage */
+$page_delay_tags  = true;
 
 /* * Structured data: the service, its FAQ and the breadcrumb trail */
 $crmFaqSchema = [];

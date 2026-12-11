@@ -1,8 +1,22 @@
 <?php
 $page_title       = 'Best Mobile App & Website Development service in Australia';
 $page_description = 'Media Clock scopes, designs and develops mobile apps, web apps, websites and bespoke software for Australian businesses. Book a free consultation.';
-$page_css         = 'home';
-$page_js          = 'home';
+// $page_css         = 'home';
+// $page_js          = 'home';
+/* the new design (was /home-new/, live from 11 Dec 2026). The old homepage
+   is in backup/home-original/ (and git tag home-v1-backup).
+   /home-new/ stays as the place to try changes first (noindex there).
+   Title, description, canonical and schema are the old homepage's, kept
+   as they were so Google sees the same page details. */
+// $page_css         = ['home-new', 'quote-modal'];
+$page_css         = ['home-new'];
+$page_css_late    = ['quote-modal']; // speed: the popup's styles load after first paint
+$page_css_inline  = true;            // speed: main + page CSS written into the page (layout/header.php)
+$page_preload_image = 'pages/home-new/hero/globe-poster-1280.webp'; // speed: hero picture starts loading first
+$page_js          = 'home-new';
+$page_fonts       = 'https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap';
+/* speed: tracking tags wait for the first scroll/tap (see layout/header.php) */
+$page_delay_tags  = true;
 // The one official URL for the homepage, so /index.php, ?utm=… and spam
 // query-string links (e.g. /?shop/items/…) all count as this page in Google
 $page_canonical   = 'https://mediaclock.com.au/';
@@ -88,6 +102,38 @@ unset($siteUrl, $intlTel);
 
 include 'includes/layout/header.php';
 
+$hn = require __DIR__ . '/data/home-new/home.php';
+?>
+<div class="hn-page">
+    <!-- reveal-on-scroll only hides content once JS is known to be running -->
+    <script>
+    document.documentElement.classList.add('hn-js');
+    </script>
+    <!-- scroll progress bar along the top of the window -->
+    <div class="hn-progress" aria-hidden="true"></div>
+<main id="main"><?php // the page's main landmark (accessibility: screen readers jump here)
+include 'includes/sections/home-new/hero.php';
+include 'includes/sections/home-new/clients.php';   // client logos sliding past (as on the US ad page)
+include 'includes/sections/home-new/work.php';
+include 'includes/sections/home-new/about.php';
+include 'includes/sections/home-new/services.php';
+include 'includes/sections/home-new/process.php';
+include 'includes/sections/home-new/testimonial.php';
+include 'includes/sections/home-new/contact.php';
+?></main><?php
+
+// * Quote popup — the header's "Get a Quote" (and any .contactBtn) opens it in place
+$quote_context = 'our homepage';
+$quote_title   = 'Tell Us About Your Project';
+include 'includes/components/quote-modal.php';
+?>
+</div>
+<?php
+include 'includes/layout/footer.php';
+
+/* ---- the old homepage body, kept for reference (the full backup is in
+   backup/home-original/) ----
+
 // * Hero : three rotating slides (one-off, homepage only)
 include 'includes/sections/home/hero.php';
 
@@ -164,4 +210,5 @@ $logos_items = [
 ];
 include 'includes/components/logo-slider.php';
 
-include 'includes/layout/footer.php';
+// include 'includes/layout/footer.php';
+*/

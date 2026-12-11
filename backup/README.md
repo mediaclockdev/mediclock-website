@@ -50,3 +50,23 @@ It also borrows the original ad page's header, footer, contact form and
 before it was rebuilt from the PHP page (`/mobile-app-development-usa/`) on
 2 Dec 2026. It still has the five FAQ answers taken off the page (see the
 `faq` comment in `data/landing-us/common.php`).
+
+## `home-original/` — the original homepage
+`/` as it ran before the new design (home-new) went live, 11 Dec 2026
+(git tag `home-v1-backup`).
+
+- The page: `index.php`
+- Its own sections, styles, script and pictures: `includes/sections/home/`,
+  `assets/css/home.css`, `assets/js/home.js`, `assets/images/home/`,
+  `assets/images/partners/`
+- Shared parts it also loads, for reference: `includes/components/`
+  (logo-slider, intro, why-us, testimonials, contact),
+  `data/shared/clients.php`, `data/shared/testimonials.php`
+
+**To bring the old homepage back:** its sections, CSS, JS and pictures are
+still on the site, so copy `backup/home-original/index.php` over the live
+`index.php`. That is all, unless the files above have changed since; then
+copy those back too (not the shared components or data without checking:
+other pages use them).
+
+Git has the same state: `git checkout home-v1-backup -- index.php`.

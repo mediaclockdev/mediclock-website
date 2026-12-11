@@ -659,7 +659,8 @@
 .hn-work-eyebrow {
   display: flex;
   align-items: center;
-  gap: 9px;
+  /* gap: 9px; */
+  gap: 10px; /* same as .hn-eyebrow */
   margin-bottom: 8px;
   color: var(--hn-orange);
   font-size: 15px;
@@ -667,7 +668,7 @@
   letter-spacing: 0.12em;
   text-transform: uppercase;
 }
-/* a small hand-drawn style ring */
+/* a small hand-drawn style ring
 .hn-work-eyebrow::before {
   content: "";
   display: block;
@@ -676,6 +677,14 @@
   border: 2px solid var(--hn-orange);
   border-radius: 50% 50% 45% 55%;
   transform: rotate(-28deg);
+} */
+/* the short orange line, as on every other section label (.hn-eyebrow) */
+.hn-work-eyebrow::before {
+  content: "";
+  display: block;
+  width: 28px;
+  height: 2px;
+  background: var(--hn-orange);
 }
 .hn-page .hn-work-head h2 {
   /* color: #0b285d; */
@@ -940,6 +949,10 @@
 } */
 .hn-service-bg.is-active img {
   transform: scale(1);
+}
+/* the panel's inner wrapper only does something in the phone accordion */
+.hn-service-body {
+  display: contents;
 }
 /* the blurred copy behind the picture is for the desktop panel only */
 .hn-service-bg .hn-service-backdrop {
@@ -1232,6 +1245,7 @@
   font-size: 18px;
   line-height: 1.6;
 }
+/* (was: the SVG route and dots at fixed percentages; replaced 11 Dec, see process.php)
 .hn-roadmap {
   position: relative;
   padding-left: 92px;
@@ -1295,6 +1309,92 @@
 .hn-road-point.is-done::after {
   background: rgba(241, 90, 38, 0.45);
 }
+*/
+/* The route. --road-x: where the line runs (from the roadmap's left edge);
+   --road-pad: the room left of the steps. home-new.js sets the track's top
+   and height (first dot to last) and the orange line's height (to where the
+   reader is), every frame while scrolling: no CSS transition, so it never lags. */
+.hn-roadmap {
+  --road-x: 24px;
+  --road-pad: 92px;
+  position: relative;
+  padding-left: var(--road-pad);
+}
+.hn-road {
+  position: absolute;
+  top: 0;
+  left: var(--road-x);
+  width: 6px;
+  height: 0;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.12);
+  transform: translateX(-50%);
+}
+.hn-road-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 0;
+  border-radius: 6px;
+  background: var(--hn-orange);
+  box-shadow: 0 0 12px rgba(241, 90, 38, 0.6);
+}
+/* the bright head of the line, where the reader is */
+.hn-road-fill::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ff8a5c;
+  box-shadow: 0 0 14px 3px rgba(241, 90, 38, 0.8);
+  transform: translate(-50%, 50%);
+}
+.hn-road-fill.is-empty::after {
+  opacity: 0;
+}
+/* each step's dot sits beside its title, on the line */
+.hn-road-point {
+  position: absolute;
+  top: calc(28px + 16px);
+  left: calc(var(--road-x) - var(--road-pad));
+  z-index: 3;
+  width: 18px;
+  height: 18px;
+  border: 3px solid rgba(255, 255, 255, 0.28);
+  border-radius: 50%;
+  background: var(--hn-navy);
+  transform: translate(-50%, -50%);
+  transition:
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+.hn-road-point::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  transition: background 0.3s ease;
+}
+.hn-road-point.is-active {
+  border-color: var(--hn-orange);
+  box-shadow:
+    0 0 0 8px rgba(241, 90, 38, 0.12),
+    0 0 22px rgba(241, 90, 38, 0.75);
+}
+.hn-road-point.is-active::after {
+  background: var(--hn-orange);
+}
+.hn-road-point.is-done {
+  border-color: var(--hn-orange);
+}
+.hn-road-point.is-done::after {
+  background: var(--hn-orange);
+}
 .hn-steps {
   list-style: none;
   margin: 0;
@@ -1302,23 +1402,43 @@
   border-top: 1px solid var(--hn-line-dark);
 }
 .hn-step {
+  position: relative; /* for its dot */
   display: grid;
   grid-template-columns: 58px 1fr;
   gap: 22px;
   min-height: 170px;
   padding: 28px 0;
   border-bottom: 1px solid var(--hn-line-dark);
+  /* opacity: 0.42;
+  transform: translateX(10px);
+  transition:
+    opacity 0.5s var(--hn-ease),
+    transform 0.5s var(--hn-ease); — now on the step's content (below), so
+     its dot stays bright and exactly on the line */
+}
+/* .hn-step.is-active {
+  opacity: 1;
+  transform: none;
+}
+.hn-step.is-done {
+  opacity: 0.62;
+  transform: none;
+} */
+.hn-step > b,
+.hn-step > div {
   opacity: 0.42;
   transform: translateX(10px);
   transition:
     opacity 0.5s var(--hn-ease),
     transform 0.5s var(--hn-ease);
 }
-.hn-step.is-active {
+.hn-step.is-active > b,
+.hn-step.is-active > div {
   opacity: 1;
   transform: none;
 }
-.hn-step.is-done {
+.hn-step.is-done > b,
+.hn-step.is-done > div {
   opacity: 0.62;
   transform: none;
 }
@@ -1809,6 +1929,9 @@ img.hn-avatar {
     min-height: 150px;
     padding: 24px 0;
   }
+  .hn-road-point {
+    top: calc(24px + 16px); /* beside the title, with the smaller step padding */
+  }
   .hn-cta {
     padding: 48px 0;
   }
@@ -1907,7 +2030,7 @@ img.hn-avatar {
   /* .hn-service-stage {
     min-height: 360px;
   } */
-  .hn-roadmap {
+  /* .hn-roadmap {
     padding-left: 58px;
   }
   .hn-road-svg {
@@ -1915,6 +2038,10 @@ img.hn-avatar {
   }
   .hn-road-point {
     left: 16px;
+  } */
+  .hn-roadmap {
+    --road-x: 16px;
+    --road-pad: 58px;
   }
   .hn-step {
     grid-template-columns: 42px 1fr;
@@ -1999,6 +2126,169 @@ img.hn-avatar {
   .hn-service-info p {
     margin-top: 8px;
     font-size: 15px;
+  }
+}
+
+/* ============================================================
+   * What we do — tablets and phones (feedback 11 Dec)
+   ============================================================ */
+/* the band behind the description was still too dark: a light band (the
+   active button's colour) with dark text, the picture underneath */
+@media (max-width: 991.98px) {
+  .hn-service-bg,
+  .hn-service-info {
+    background: var(--hn-mist);
+  }
+  .hn-service-info {
+    color: var(--hn-navy);
+  }
+  .hn-page .hn-service-info h3 {
+    color: var(--hn-navy);
+  }
+  .hn-service-info p {
+    color: #3d4f57;
+  }
+  .hn-service-info::after {
+    background: linear-gradient(180deg, rgba(243, 246, 247, 0.85) 0%, rgba(243, 246, 247, 0) 100%);
+  }
+}
+/* phones: an accordion, like the FAQ. Each service's description and
+   picture slide open right under its button, one at a time (tap again to
+   close). The list is unwrapped (display: contents), so buttons and panels
+   share one column, placed by --hn-row (services.php). */
+@media (max-width: 767.98px) {
+  .hn-service-menu {
+    display: contents;
+  }
+  .hn-service-choice {
+    grid-row: var(--hn-row);
+    grid-column: 1;
+  }
+  .hn-service-bg {
+    grid-row: var(--hn-row);
+    grid-column: 1;
+    z-index: auto;
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 1;
+    visibility: hidden;
+    transition:
+      grid-template-rows 0.4s ease,
+      visibility 0s linear 0.4s;
+  }
+  .hn-service-bg.is-active {
+    grid-template-rows: 1fr;
+    visibility: visible;
+    transition:
+      grid-template-rows 0.4s ease,
+      visibility 0s;
+  }
+  .hn-service-body {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: hidden;
+    /* the same timing as the FAQ (main.css .answer-inner), so both feel
+       alike (feedback 11 Dec): the content fades out as it closes, and
+       fades in a moment after the panel starts to open */
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  .hn-service-bg.is-active .hn-service-body {
+    opacity: 1;
+    transition: opacity 0.35s ease 0.1s;
+  }
+  /* the line under an open panel: inside it, so a closed one leaves none */
+  .hn-service-body::after {
+    content: "";
+    flex: none;
+    height: 1px;
+    background: rgba(25, 43, 51, 0.1);
+  }
+  .hn-service-bg:has(+ .hn-service-menu) .hn-service-body::after { /* the last one */
+    display: none;
+  }
+  .hn-service-info {
+    min-height: 0; /* no shared height: each panel is as tall as its own text */
+    padding: 2px 18px 14px;
+  }
+  .hn-service-info::after {
+    display: none;
+  }
+  /* the button right above already shows the title */
+  .hn-page .hn-service-info h3 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+  .hn-service-info p {
+    margin-top: 0;
+  }
+  /* .hn-service-bg img:not(.hn-service-backdrop) {
+    width: calc(100% - 36px);
+    margin: 0 18px 18px;
+    border-radius: 14px;
+  } — small, and unlike the desktop panel (feedback 11 Dec) */
+  /* built like the desktop panel, kept light: the same picture blurred
+     fills the panel behind the text, and the whole picture runs edge to
+     edge underneath, its top fading into the blur, so there is no seam */
+  .hn-service-body {
+    position: relative;
+    isolation: isolate;
+  }
+  .hn-service-bg .hn-service-backdrop {
+    display: block;
+    position: absolute;
+    inset: -30px;
+    z-index: -2;
+    width: calc(100% + 60px);
+    height: calc(100% + 60px);
+    max-width: none;
+    object-fit: cover;
+    object-position: center top;
+    filter: blur(22px) saturate(0.9);
+    transform: none;
+  }
+  /* a light wash over the blur keeps the dark text easy to read */
+  .hn-service-body::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(180deg, rgba(243, 246, 247, 0.82) 0%, rgba(243, 246, 247, 0.55) 60%, rgba(243, 246, 247, 0.2) 100%);
+    pointer-events: none;
+  }
+  .hn-service-info {
+    background: transparent; /* the blur shows through (the panel stays mist under it) */
+  }
+  .hn-service-info {
+    padding: 4px 18px 0;
+  }
+  .hn-service-info p {
+    color: #2c3d45;
+  }
+  .hn-service-bg img:not(.hn-service-backdrop) {
+    width: 100%;
+    /* taller than 16:9 (feedback 11 Dec: bigger): the subjects all start
+       22%+ in from the left, so 3:2, anchored right, only trims the empty
+       left ~15% (checked on all eight) */
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    object-position: right center;
+    margin-top: -6px;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 14%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 14%);
+  }
+}
+@media (max-width: 767.98px) and (prefers-reduced-motion: reduce) {
+  .hn-service-bg,
+  .hn-service-bg.is-active,
+  .hn-service-body,
+  .hn-service-bg.is-active .hn-service-body {
+    transition: none;
   }
 }
 

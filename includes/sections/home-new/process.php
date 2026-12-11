@@ -31,6 +31,9 @@ $hnGap = count($hnP['steps']) > 1 ? 80 / (count($hnP['steps']) - 1) : 0;
             <p><?= $e($hnP['intro']) ?></p>
         </div>
         <div class="hn-roadmap">
+            <?php /* (was: an SVG line, with the dots at fixed percentages down it, so
+                     they drifted away from their steps; the line and the lit dot
+                     also followed two different rules — tester: not in step)
             <svg class="hn-road-svg" viewBox="0 0 66 1000" preserveAspectRatio="none" aria-hidden="true">
                 <path class="hn-road-base" d="M24 0 L24 1000"></path>
                 <path class="hn-road-glow" d="M24 0 L24 1000"></path>
@@ -38,9 +41,15 @@ $hnGap = count($hnP['steps']) > 1 ? 80 / (count($hnP['steps']) - 1) : 0;
             <?php foreach ($hnP['steps'] as $hnI => $hnStep): ?>
             <i class="hn-road-point" style="top:<?= round(9 + $hnI * $hnGap, 2) ?>%" aria-hidden="true"></i>
             <?php endforeach; ?>
+            */ ?>
+            <!-- the route: a grey track from the first dot to the last, and the
+                 orange line, which ends where the reader is (home-new.js) -->
+            <div class="hn-road" aria-hidden="true"><span class="hn-road-fill"></span></div>
             <ol class="hn-steps">
                 <?php foreach ($hnP['steps'] as $hnI => $hnStep): [$hnTitle, $hnText] = $hnStep; $hnTag = $hnStep[2] ?? ''; ?>
                 <li class="hn-step">
+                    <!-- each step's own dot, beside its title, so it never drifts -->
+                    <i class="hn-road-point" aria-hidden="true"></i>
                     <b><?= str_pad((string) ($hnI + 1), 2, '0', STR_PAD_LEFT) ?></b>
                     <div>
                         <h3><?= $e($hnTitle) ?></h3>

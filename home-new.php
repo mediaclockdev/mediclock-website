@@ -1,9 +1,14 @@
 <?php
 /* ============================================================
    * Homepage (new design) — test URL /home-new/
-   Will replace index.php once approved. Until then it is noindex so it
-   never competes with / in search. To go live: move this file's contents
-   into index.php, drop $page_robots, and delete this file.
+   LIVE since 11 Dec 2026: index.php now shows this design at /.
+   This page stays as the place to try changes first (noindex, so it never
+   competes with / in search); once approved, copy them into index.php.
+   Both pages load the same sections (includes/sections/home-new/), data
+   (data/home-new/home.php), CSS and JS: an edit there shows on / at once.
+   To try a section change here only, copy the file (e.g. hero-test.php),
+   include the copy below, and swap it in on index.php when approved.
+   (was: "Will replace index.php once approved … delete this file")
 
    The site header and footer are the shared ones; only the body is new.
    Everything on the page is namespaced .hn- (assets/css/home-new.css)
@@ -13,7 +18,11 @@
 $page_title       = 'Media Clock | Bespoke Apps, Web & Digital Growth';
 $page_description = 'Media Clock designs and develops purposeful mobile apps, web platforms and digital experiences for Australian businesses.';
 $page_robots      = 'noindex, nofollow';
-$page_css         = ['home-new', 'quote-modal'];
+// $page_css         = ['home-new', 'quote-modal'];
+$page_css         = ['home-new'];
+$page_css_late    = ['quote-modal']; // speed: the popup's styles load after first paint
+$page_css_inline  = true;            // speed: main + page CSS written into the page (layout/header.php)
+$page_preload_image = 'pages/home-new/hero/globe-poster-1280.webp'; // speed: hero picture starts loading first
 $page_js          = 'home-new';
 $page_fonts       = 'https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap';
 /* speed: tracking tags wait for the first scroll/tap (see layout/header.php) */

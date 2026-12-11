@@ -104,11 +104,68 @@ unset($navItems, $navSlug);
     <noscript><link rel="stylesheet" href="<?= $e($page_fonts) ?>" /></noscript>
     <?php endif; ?>
     <!-- * Styles : Bootstrap first, then our own so brand rules win the cascade -->
+    <?php if (!empty($page_css_inline)): ?>
+    <?php /* Speed ($page_css_inline = true; homepage, home-new and CRM for now):
+             nothing outside the page holds up the first paint.
+             1. bootstrap-critical.css: the Bootstrap rules these pages use,
+                written into the page; the full Bootstrap file then loads
+                without blocking, from the same place in the cascade.
+             2. main.css and the page's own CSS, written into the page, so they
+                arrive with the HTML instead of costing another trip to the
+                server (it is far away: ~0.6 s a trip). Same files, same order;
+                they only hold data: URLs, so nothing breaks. Comments and
+                spare spaces are stripped on the way (Lighthouse: minify CSS).
+             3. $page_preload_image: the hero picture starts loading from here,
+                before the browser has read the CSS above it. */
+    $mcCssDir = dirname(__DIR__, 2) . '/assets/css/';
+    $mcMinCss = static function (string $file): string {
+        $css = (string) @file_get_contents($file);
+        $css = preg_replace('~/\*.*?\*/~s', '', $css);          // comments
+        $css = preg_replace('~\s+~', ' ', $css);                 // runs of space
+        $css = preg_replace('~\s*([{};,])\s*~', '$1', $css);     // around { } ; ,
+        return trim(str_replace(';}', '}', $css));
+    };
+    ?>
+    <?php if (!empty($page_preload_image)): ?>
+    <?php /* 'file.webp', or ['src' => …, 'srcset' => [[file, width], …], 'sizes' => …]
+             matching the <img>, so the browser fetches the same size it will use */
+    $mcPre = (array) $page_preload_image;
+    $mcPreSrc = $mcPre['src'] ?? $mcPre[0];
+    $mcPreSet = implode(', ', array_map(fn($s) => img_src($s[0]) . ' ' . (int) $s[1] . 'w', $mcPre['srcset'] ?? []));
+    ?>
+    <link rel="preload" as="image" fetchpriority="high" href="<?= $e(img_src($mcPreSrc)) ?>"<?php if ($mcPreSet): ?> imagesrcset="<?= $e($mcPreSet) ?>" imagesizes="<?= $e($mcPre['sizes'] ?? '100vw') ?>"<?php endif; ?> />
+    <?php unset($mcPre, $mcPreSrc, $mcPreSet); ?>
+    <?php endif; ?>
+    <style><?= $mcMinCss($mcCssDir . 'bootstrap-critical.css') ?></style>
+    <link rel="preload" as="style" onload="this.onload=null;this.rel='stylesheet'" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" />
+    <noscript><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" /></noscript>
+    <style><?= $mcMinCss($mcCssDir . 'main.css') ?></style>
+    <?php foreach ($page_css as $cssFile): ?>
+    <style><?= $mcMinCss($mcCssDir . basename($cssFile) . '.css') ?></style>
+    <?php endforeach; ?>
+    <?php /* the late files ($page_css_late, below) are written in too: loaded
+             late, the quote popup showed unstyled for a moment and then faded
+             out on every refresh (feedback 11 Dec). It is small (~1.5 KB). */ ?>
+    <?php foreach (array_filter((array) ($page_css_late ?? [])) as $cssFile): ?>
+    <style><?= $mcMinCss($mcCssDir . basename($cssFile) . '.css') ?></style>
+    <?php endforeach; ?>
+    <?php unset($mcCssDir, $mcMinCss); ?>
+    <?php else: ?>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" />
     <link rel="stylesheet" href="<?= $e(asset_url('assets/css/main.css')) ?>" />
     <?php foreach ($page_css as $cssFile): ?>
     <link rel="stylesheet" href="<?= $e(asset_url('assets/css/' . $cssFile . '.css')) ?>" />
     <?php endforeach; ?>
+    <?php endif; ?>
+    <?php /* Speed: $page_css_late = ['quote-modal'] — styles for things that are
+             not on screen at first (the quote popup), loaded without holding
+             up the first paint; <noscript> keeps them without JS */ ?>
+    <?php if (empty($page_css_inline)): /* (inline pages have them written in above) */ ?>
+    <?php foreach (array_filter((array) ($page_css_late ?? [])) as $cssFile): ?>
+    <link rel="preload" as="style" onload="this.onload=null;this.rel='stylesheet'" href="<?= $e(asset_url('assets/css/' . $cssFile . '.css')) ?>" />
+    <noscript><link rel="stylesheet" href="<?= $e(asset_url('assets/css/' . $cssFile . '.css')) ?>" /></noscript>
+    <?php endforeach; ?>
+    <?php endif; ?>
 
     <?php if (!empty($page_delay_tags)): ?>
     <?php /* Speed (pages that set $page_delay_tags = true; home-new for now):

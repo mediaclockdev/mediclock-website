@@ -135,6 +135,13 @@
   font: 800 24px/1 var(--hn-head);
   text-align: center;
 }
+/* the line icons that replaced the text symbols */
+.crm-path-points span svg {
+  display: block;
+  width: 24px;
+  height: 24px;
+  margin: 0 auto;
+}
 .hn-page .crm-path-btn {
   white-space: nowrap;
 }

@@ -190,7 +190,11 @@
     const choices = [...root.querySelectorAll(".hn-service-choice")],
       bgs = [...root.querySelectorAll(".hn-service-bg")];
     if (!choices.length || bgs.length !== choices.length) return;
+    // phones (home-new.css): an accordion under each button, opened by tapping only
+    const phone = matchMedia("(max-width: 767.98px)");
+    let current = 0;
     const activate = (index) => {
+      current = index;
       choices.forEach((c, i) => {
         c.classList.toggle("is-active", i === index);
         c.setAttribute("aria-pressed", i === index ? "true" : "false");
@@ -200,11 +204,39 @@
         b.setAttribute("aria-hidden", i === index ? "false" : "true");
       });
     };
+    /* phone tap: open this one and close the other (or close it if it's
+       open). While the panels slide, the tapped button is held where it was
+       on screen, so a panel closing above it doesn't pull it up and away. */
+    let holding = 0;
+    const tap = (i) => {
+      const btn = choices[i],
+        startTop = btn.getBoundingClientRect().top,
+        until = performance.now() + 480;
+      activate(current === i ? -1 : i);
+      cancelAnimationFrame(holding);
+      (function hold() {
+        const drift = btn.getBoundingClientRect().top - startTop;
+        if (Math.abs(drift) > 0.5) window.scrollBy({ top: drift, behavior: "instant" });
+        if (performance.now() < until) holding = requestAnimationFrame(hold);
+      })();
+    };
     choices.forEach((c, i) => {
-      c.addEventListener("mouseenter", () => activate(i));
-      c.addEventListener("focus", () => activate(i));
-      c.addEventListener("click", () => activate(i));
+      // c.addEventListener("mouseenter", () => activate(i));
+      // c.addEventListener("focus", () => activate(i));
+      // c.addEventListener("click", () => activate(i));
+      c.addEventListener("mouseenter", () => {
+        if (!phone.matches) activate(i);
+      });
+      c.addEventListener("focus", () => {
+        if (!phone.matches) activate(i);
+      });
+      c.addEventListener("click", () => (phone.matches ? tap(i) : activate(i)));
     });
+    // back to tablet/desktop with every panel closed: show the first again
+    const toWide = () => {
+      if (!phone.matches && current < 0) activate(0);
+    };
+    if (phone.addEventListener) phone.addEventListener("change", toWide);
 
     /* every description band as tall as the longest one (--hn-service-band
        in home-new.css), so each picture starts at the same height and
@@ -233,8 +265,73 @@
     }
   })();
 
-  /* * Our process — the orange route draws itself as the roadmap scrolls by;
-     the step nearest the middle of the screen is highlighted */
+  /* * Our process — one rule drives everything: a "reading line" 55% down the
+     screen. The orange line runs from the first dot down to that line; a dot
+     lights the moment the line reaches it, and its step becomes the current
+     one (the ones above it are done). The dots sit in their steps, so they are
+     always beside their titles. Updated every frame while scrolling, with no
+     CSS easing on the line, so it never lags behind the page. */
+  (function () {
+    const map = page.querySelector(".hn-roadmap"),
+      road = map && map.querySelector(".hn-road"),
+      fill = road && road.querySelector(".hn-road-fill");
+    if (!fill) return;
+    const steps = [...map.querySelectorAll(".hn-step")],
+      points = steps.map((step) => step.querySelector(".hn-road-point"));
+    if (!steps.length || points.includes(null)) return;
+    let dots = [], // each dot's centre, from the top of the roadmap
+      first = 0,
+      length = 0,
+      current = -2,
+      queued = false;
+    // where the dots are: only changes when the layout does
+    function measure() {
+      dots = points.map((pt, i) => steps[i].offsetTop + pt.offsetTop);
+      first = dots[0];
+      length = dots[dots.length - 1] - first;
+      road.style.top = first + "px";
+      road.style.height = length + "px";
+    }
+    function update() {
+      queued = false;
+      const reading = innerHeight * 0.55 - map.getBoundingClientRect().top; // the reading line, in roadmap terms
+      const drawn = Math.max(0, Math.min(length, reading - first));
+      fill.style.height = drawn + "px";
+      fill.classList.toggle("is-empty", drawn <= 0);
+      // the current step: the last dot the line has reached
+      let active = -1;
+      dots.forEach((y, i) => {
+        if (reading >= y - 1) active = i;
+      });
+      if (active === current) return;
+      current = active;
+      steps.forEach((step, i) => {
+        step.classList.toggle("is-active", i === active);
+        step.classList.toggle("is-done", i < active);
+        points[i].classList.toggle("is-active", i === active);
+        points[i].classList.toggle("is-done", i < active);
+      });
+    }
+    const queue = () => {
+      if (!queued) {
+        queued = true;
+        requestAnimationFrame(update);
+      }
+    };
+    const relayout = () => {
+      measure();
+      update();
+    };
+    measure();
+    update();
+    addEventListener("scroll", queue, { passive: true });
+    addEventListener("resize", relayout);
+    addEventListener("load", relayout); // fonts and pictures above can move things
+    if ("ResizeObserver" in window) new ResizeObserver(relayout).observe(map);
+  })();
+
+  /* (was, until 11 Dec: the line and the lit dot followed two different rules,
+     and the dots sat at fixed percentages, so they drifted from their steps)
   (function () {
     const map = page.querySelector(".hn-roadmap"),
       glow = map && map.querySelector(".hn-road-glow");
@@ -281,6 +378,8 @@
     addEventListener("resize", queue);
     update();
   })();
+
+  */
 
   /* * Client perspective — review carousel. The row slides by a CSS
      transform (--hn-i = the card in view), so every move takes the same

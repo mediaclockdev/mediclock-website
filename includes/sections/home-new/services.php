@@ -14,14 +14,33 @@
         <div class="hn-spotlight hn-reveal">
             <?php foreach ($hn['services'] as $hnI => $hnService): ?>
             <!-- the picture, with "01 / TITLE" and the description over its top -->
-            <div class="hn-service-bg<?= $hnI === 0 ? ' is-active' : '' ?>" id="hnService<?= $hnI ?>" data-service-bg="<?= $hnI ?>" aria-hidden="<?= $hnI === 0 ? 'false' : 'true' ?>">
+            <?php /* <div class="hn-service-bg<?= $hnI === 0 ? ' is-active' : '' ?>" id="hnService<?= $hnI ?>" data-service-bg="<?= $hnI ?>" aria-hidden="<?= $hnI === 0 ? 'false' : 'true' ?>"> */ ?>
+            <!-- --hn-row: on phones the list becomes an accordion, and each panel
+                 opens right under its own button (button = row 2i+1, panel = 2i+2) -->
+            <div class="hn-service-bg<?= $hnI === 0 ? ' is-active' : '' ?>" id="hnService<?= $hnI ?>" data-service-bg="<?= $hnI ?>" aria-hidden="<?= $hnI === 0 ? 'false' : 'true' ?>" style="--hn-row:<?= 2 * $hnI + 2 ?>">
+                <!-- wrapper for the phone accordion's slide (it has no box elsewhere) -->
+                <div class="hn-service-body">
                 <!-- 'position' (optional): where the picture's subject is, so a narrow
                      panel crops the empty side, not the subject -->
+                <?php
+                // speed: an 800px copy (name-800.webp, ~15 KB instead of ~50 KB) for
+                // phones and tablets, and for the blurred backdrop, when one exists
+                $hnSvcSmall = preg_replace('/\.webp$/', '-800.webp', $hnService['image']);
+                $hnSvcHasSmall = is_file(dirname(__DIR__, 3) . '/assets/images/' . $hnSvcSmall);
+                ?>
+                <?php /* <img src="<?= $e(img_src($hnService['image'])) ?>" alt="<?= $e($hnService['alt']) ?>"
+                    width="1672" height="941" loading="lazy" decoding="async"<?= !empty($hnService['position']) ? ' style="object-position:' . $e($hnService['position']) . '"' : '' ?> /> */ ?>
                 <img src="<?= $e(img_src($hnService['image'])) ?>" alt="<?= $e($hnService['alt']) ?>"
+                    <?php if ($hnSvcHasSmall): ?>
+                    srcset="<?= $e(img_src($hnSvcSmall)) ?> 800w, <?= $e(img_src($hnService['image'])) ?> 1672w"
+                    sizes="(max-width: 991.98px) 100vw, 60vw"
+                    <?php endif; ?>
                     width="1672" height="941" loading="lazy" decoding="async"<?= !empty($hnService['position']) ? ' style="object-position:' . $e($hnService['position']) . '"' : '' ?> />
                 <!-- desktop: the same picture, blurred, fills the panel above the
-                     uncropped one (same file, so no second download) -->
-                <img class="hn-service-backdrop" src="<?= $e(img_src($hnService['image'])) ?>" alt=""
+                     uncropped one (the small copy: the blur hides the detail) -->
+                <?php /* <img class="hn-service-backdrop" src="<?= $e(img_src($hnService['image'])) ?>" alt=""
+                    width="1672" height="941" loading="lazy" decoding="async" aria-hidden="true" /> */ ?>
+                <img class="hn-service-backdrop" src="<?= $e(img_src($hnSvcHasSmall ? $hnSvcSmall : $hnService['image'])) ?>" alt=""
                     width="1672" height="941" loading="lazy" decoding="async" aria-hidden="true" />
                 <?php if (!empty($hnService['text'])): ?>
                 <div class="hn-service-info">
@@ -29,12 +48,13 @@
                     <p><?= $e($hnService['text']) ?></p>
                 </div>
                 <?php endif; ?>
+                </div>
             </div>
             <?php endforeach; ?>
             <div class="hn-service-menu" role="group" aria-label="Services">
                 <?php foreach ($hn['services'] as $hnI => $hnService): ?>
                 <button type="button" class="hn-service-choice<?= $hnI === 0 ? ' is-active' : '' ?>" data-service="<?= $hnI ?>"
-                    aria-pressed="<?= $hnI === 0 ? 'true' : 'false' ?>" aria-controls="hnService<?= $hnI ?>">
+                    aria-pressed="<?= $hnI === 0 ? 'true' : 'false' ?>" aria-controls="hnService<?= $hnI ?>" style="--hn-row:<?= 2 * $hnI + 1 ?>">
                     <span class="hn-choice-num"><?= str_pad((string) ($hnI + 1), 2, '0', STR_PAD_LEFT) ?></span>
                     <span class="hn-choice-title"><?= $e($hnService['title']) ?></span>
                     <span class="hn-choice-arrow" aria-hidden="true">↗</span>
@@ -46,4 +66,4 @@
         </div>
     </div>
 </section>
-<?php unset($hnI, $hnService); ?>
+<?php unset($hnI, $hnService, $hnSvcSmall, $hnSvcHasSmall); ?>

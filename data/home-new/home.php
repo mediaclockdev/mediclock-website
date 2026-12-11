@@ -20,8 +20,16 @@ return [
     'hero_video' => [
         // 'src'    => 'assets/videos/home-hero-globe.mp4', // 1440 wide, 6.6 MB: most of the page's weight
         // same video re-encoded for speed (x264 CRF 30/31, faststart): looks the same behind the tint
-        'src'       => 'assets/videos/home-hero-globe-1280.mp4', // 0.57 MB, tablets and up
-        'src_small' => 'assets/videos/home-hero-globe-854.mp4',  // 0.24 MB, phones
+        // 'src'       => 'assets/videos/home-hero-globe-1280.mp4', // 0.57 MB, tablets and up
+        // 'src_small' => 'assets/videos/home-hero-globe-854.mp4',  // 0.24 MB, phones
+        /* too blurry (feedback 11 Dec): both now full 1440 size, at much
+           higher quality (x264 veryslow, CRF 26 / 28). The video only starts
+           downloading once the page has loaded (home-new.js), so its size
+           doesn't count against the speed score. Phones show the same
+           pixels (a narrow slice of the frame), so they need the full size
+           too, just a little more compressed. */
+        'src'       => 'assets/videos/home-hero-globe-1440.mp4',       // 1.6 MB, tablets and up
+        'src_small' => 'assets/videos/home-hero-globe-1440-phone.mp4', // 1.1 MB, phones
         // 'poster' => 'pages/home-new/hero/globe-poster.webp', // its first frame (1440 wide, 66 KB)
         'poster' => 'pages/home-new/hero/globe-poster-1280.webp', // the same frame, 1280 wide, 20 KB
     ],

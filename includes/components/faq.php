@@ -60,6 +60,8 @@ $h = fn($s) => htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
                     </span>
                 </button>
                 <div class="answer">
+                    <?php /* inner wrapper: lets the answer slide open (main.css) */ ?>
+                    <div class="answer-inner">
                     <?php if (is_array($item['answer'])): ?>
                         <?php foreach ($item['answer'] as $para): ?>
                             <p><?= $para ?></p>
@@ -67,6 +69,7 @@ $h = fn($s) => htmlspecialchars($s, ENT_QUOTES, 'UTF-8');
                     <?php else: ?>
                         <p><?= $item['answer'] ?></p>
                     <?php endif; ?>
+                    </div>
                 </div>
             </div>
             <?php endforeach; ?>
