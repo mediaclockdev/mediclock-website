@@ -1,6 +1,7 @@
 <?php
 $page_title       = 'Web Application – Media Clock';
 $page_description = 'Custom web application development for Australian businesses: bespoke systems that replace manual, paper-based processes. Book a free consultation.';
+$page_canonical   = 'https://mediaclock.com.au/web-application/';
 $page_css         = ['service', 'web-application'];
 include 'includes/layout/header.php';
 

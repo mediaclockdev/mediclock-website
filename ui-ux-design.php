@@ -1,6 +1,7 @@
 <?php
 $page_title       = 'UI/UX Design – Media Clock';
 $page_description = 'UI/UX design for websites, web and mobile apps: process flows, personas, wireframes and high-fidelity designs, at a fixed cost with unlimited revisions.';
+$page_canonical   = 'https://mediaclock.com.au/ui-ux-design/';
 $page_css         = ['service', 'ui-ux-design'];
 include 'includes/layout/header.php';
 

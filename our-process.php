@@ -1,6 +1,7 @@
 <?php
 $page_title       = 'Our Process – Media Clock';
 $page_description = 'How Media Clock delivers web and mobile apps: initial planning and analysis, proof of concept, then full software development.';
+$page_canonical   = 'https://mediaclock.com.au/our-process/';
 $page_css         = ['service', 'our-process'];
 include 'includes/layout/header.php';
 

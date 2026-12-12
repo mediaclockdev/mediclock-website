@@ -1,130 +1,148 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<?xml-stylesheet type="text/css" href="https://www.xml-sitemaps.com/css/sitemap.css"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<!--
+  Media Clock sitemap: every page Google should index, nothing else.
+  lastmod = the date that page's own content last changed (from git).
+  When a page changes, update its date here; when a page is added, add it.
 
+  Left out on purpose (each one is noindex, so it must not be listed):
+  /home-new/ (copy of the homepage), /portfolio-new/ and its case studies,
+  /thank-you/, the ad landing pages (/mobile-app-development-melbourne/,
+  -perth/, -usa/, -uk/, /custom-software-development-melbourne/, -perth/,
+  /mobile-adv-test/), and /us-app-development.html.
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+
+  <!-- Home -->
   <url>
-       <loc>https://mediaclock.com.au/</loc>
-       <lastmod>2026-09-16T08:16:14+00:00</lastmod>
-       <priority>1.0000</priority>
+    <loc>https://mediaclock.com.au/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>1.0</priority>
+  </url>
+
+  <!-- Services -->
+  <url>
+    <loc>https://mediaclock.com.au/mobile-app-development/</loc>
+    <lastmod>2026-09-23</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
-       <loc>https://mediaclock.com.au/about-us/</loc>
-       <lastmod>2026-09-16T08:16:14+00:00</lastmod>
-       <priority>0.4000</priority>
+    <loc>https://mediaclock.com.au/ios-development/</loc>
+    <lastmod>2026-09-23</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
-       <loc>https://mediaclock.com.au/mobile-app-development/</loc>
-       <lastmod>2026-09-16T08:16:14+00:00</lastmod>
-       <priority>0.8000</priority>
+    <loc>https://mediaclock.com.au/web-application/</loc>
+    <lastmod>2026-09-23</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
-       <loc>https://mediaclock.com.au/web-application/</loc>
-       <lastmod>2026-09-16T08:16:14+00:00</lastmod>
-       <priority>0.8000</priority>
+    <loc>https://mediaclock.com.au/website-development/</loc>
+    <lastmod>2026-09-23</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
-       <loc>https://mediaclock.com.au/ui-ux-design/</loc>
-       <lastmod>2026-09-16T08:16:14+00:00</lastmod>
-       <priority>0.8000</priority>
+    <loc>https://mediaclock.com.au/ecommerce-website-design/</loc>
+    <lastmod>2026-09-23</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
-       <loc>https://mediaclock.com.au/website-development/</loc>
-       <lastmod>2026-09-16T08:16:14+00:00</lastmod>
-       <priority>0.8000</priority>
+    <loc>https://mediaclock.com.au/ui-ux-design/</loc>
+    <lastmod>2026-09-23</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
-       <loc>https://mediaclock.com.au/ecommerce-website-design/</loc>
-       <lastmod>2026-09-16T08:16:14+00:00</lastmod>
-       <priority>0.8000</priority>
+    <loc>https://mediaclock.com.au/digital-marketing/</loc>
+    <lastmod>2026-09-23</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
-       <loc>https://mediaclock.com.au/digital-marketing/</loc>
-       <lastmod>2026-09-16T08:16:14+00:00</lastmod>
-       <priority>0.8000</priority>
+    <loc>https://mediaclock.com.au/business-digitisation/</loc>
+    <lastmod>2026-09-23</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
-       <loc>https://mediaclock.com.au/business-digitisation/</loc>
-       <lastmod>2026-09-16T08:16:14+00:00</lastmod>
-       <priority>0.8000</priority>
+    <loc>https://mediaclock.com.au/crm-implementation/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <priority>0.8</priority>
   </url>
   <url>
-       <loc>https://mediaclock.com.au/ios-development/</loc>
-       <lastmod>2026-12-09T00:00:00+00:00</lastmod>
-       <priority>0.8000</priority>
+    <loc>https://mediaclock.com.au/package/</loc>
+    <lastmod>2026-10-26</lastmod>
+    <priority>0.6</priority>
+  </url>
+
+  <!-- Company -->
+  <url>
+    <loc>https://mediaclock.com.au/portfolio/</loc>
+    <lastmod>2026-10-09</lastmod>
+    <priority>0.6</priority>
   </url>
   <url>
-       <loc>https://mediaclock.com.au/package/</loc>
-       <lastmod>2026-12-09T00:00:00+00:00</lastmod>
-       <priority>0.6000</priority>
+    <loc>https://mediaclock.com.au/contact-us/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.6</priority>
   </url>
   <url>
-       <loc>https://mediaclock.com.au/crm-implementation/</loc>
-       <lastmod>2026-12-09T00:00:00+00:00</lastmod>
-       <priority>0.8000</priority>
+    <loc>https://mediaclock.com.au/about-us/</loc>
+    <lastmod>2026-09-23</lastmod>
+    <priority>0.4</priority>
   </url>
   <url>
-       <loc>https://mediaclock.com.au/our-process/</loc>
-       <lastmod>2026-09-16T08:16:14+00:00</lastmod>
-       <priority>0.4000</priority>
+    <loc>https://mediaclock.com.au/our-process/</loc>
+    <lastmod>2026-09-23</lastmod>
+    <priority>0.4</priority>
   </url>
   <url>
-       <loc>https://mediaclock.com.au/blog/</loc>
-       <lastmod>2026-09-16T08:16:14+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://mediaclock.com.au/career/</loc>
+    <lastmod>2026-12-10</lastmod>
+    <priority>0.4</priority>
   </url>
   <url>
-       <loc>https://mediaclock.com.au/portfolio/</loc>
-       <lastmod>2026-09-16T08:16:14+00:00</lastmod>
-       <priority>0.6000</priority>
+    <loc>https://mediaclock.com.au/privacy-policy/</loc>
+    <lastmod>2026-09-23</lastmod>
+    <priority>0.2</priority>
+  </url>
+
+  <!-- Blog (newest first) -->
+  <url>
+    <loc>https://mediaclock.com.au/blog/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <priority>0.6</priority>
   </url>
   <url>
-       <loc>https://mediaclock.com.au/contact-us/</loc>
-       <lastmod>2026-09-16T08:16:14+00:00</lastmod>
-       <priority>0.6000</priority>
+    <loc>https://mediaclock.com.au/blog/native-vs-cross-platform-app-melbourne/</loc>
+    <lastmod>2026-10-09</lastmod>
+    <priority>0.6</priority>
   </url>
   <url>
-       <loc>https://mediaclock.com.au/career/</loc>
-       <lastmod>2026-09-16T08:16:14+00:00</lastmod>
-       <priority>0.4000</priority>
+    <loc>https://mediaclock.com.au/blog/why-media-clock-is-a-leading-app-designer-melbourne-for-modern-businesses/</loc>
+    <lastmod>2026-09-16</lastmod>
+    <priority>0.6</priority>
   </url>
   <url>
-       <loc>https://mediaclock.com.au/privacy-policy/</loc>
-       <lastmod>2026-09-16T08:16:14+00:00</lastmod>
-       <priority>0.2000</priority>
+    <loc>https://mediaclock.com.au/blog/why-media-clock-is-among-the-best-app-developers-in-melbourne/</loc>
+    <lastmod>2026-09-16</lastmod>
+    <priority>0.6</priority>
   </url>
   <url>
-       <loc>https://mediaclock.com.au/blog/why-media-clock-is-a-leading-app-designer-melbourne-for-modern-businesses/</loc>
-       <lastmod>2026-12-09T00:00:00+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://mediaclock.com.au/blog/average-cost-to-develop-a-custom-mobile-application-in-australia/</loc>
+    <lastmod>2026-09-16</lastmod>
+    <priority>0.6</priority>
   </url>
   <url>
-       <loc>https://mediaclock.com.au/blog/why-media-clock-is-among-the-best-app-developers-in-melbourne/</loc>
-       <lastmod>2026-12-09T00:00:00+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://mediaclock.com.au/blog/top-mobile-app-development-companies-in-australia/</loc>
+    <lastmod>2026-09-16</lastmod>
+    <priority>0.6</priority>
   </url>
   <url>
-       <loc>https://mediaclock.com.au/blog/average-cost-to-develop-a-custom-mobile-application-in-australia/</loc>
-       <lastmod>2026-12-09T00:00:00+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://mediaclock.com.au/blog/choosing-the-best-website-design-agency-a-simple-guide-for-aussie-businesses/</loc>
+    <lastmod>2026-09-16</lastmod>
+    <priority>0.6</priority>
   </url>
   <url>
-       <loc>https://mediaclock.com.au/blog/top-mobile-app-development-companies-in-australia/</loc>
-       <lastmod>2026-12-09T00:00:00+00:00</lastmod>
-       <priority>0.6400</priority>
+    <loc>https://mediaclock.com.au/blog/marketing-strategies-for-the-attention-scarce-generation/</loc>
+    <lastmod>2026-09-16</lastmod>
+    <priority>0.6</priority>
   </url>
-  <url>
-       <loc>https://mediaclock.com.au/blog/choosing-the-best-website-design-agency-a-simple-guide-for-aussie-businesses/</loc>
-       <lastmod>2026-12-09T00:00:00+00:00</lastmod>
-       <priority>0.6400</priority>
-  </url>
-  <url>
-       <loc>https://mediaclock.com.au/blog/marketing-strategies-for-the-attention-scarce-generation/</loc>
-       <lastmod>2026-12-09T00:00:00+00:00</lastmod>
-       <priority>0.6400</priority>
-  </url>
-  <url>
-       <loc>https://mediaclock.com.au/blog/native-vs-cross-platform-app-melbourne/</loc>
-       <lastmod>2026-12-09T00:00:00+00:00</lastmod>
-       <priority>0.6400</priority>
-  </url>
+
 </urlset>

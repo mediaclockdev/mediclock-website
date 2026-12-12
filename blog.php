@@ -1,6 +1,7 @@
 <?php
 $page_title       = 'Blogs – Media Clock';
 $page_description = 'Guides on mobile apps, websites and digital growth for Australian businesses, from the Media Clock team.';
+$page_canonical   = 'https://mediaclock.com.au/blog/';
 $page_css         = ['service', 'blog'];
 $page_js          = 'blog';
 include 'includes/layout/header.php';

@@ -1,6 +1,7 @@
 <?php
 $page_title       = 'SEO Packages Australia | Basic, Standard, Pro & Premium | Media Clock';
 $page_description = 'Compare Media Clock SEO packages for Australian businesses, including technical SEO, local SEO, content, off-page optimisation, social optimisation and reporting.';
+$page_canonical   = 'https://mediaclock.com.au/package/';
 $page_css         = 'package';
 include 'includes/layout/header.php';
 

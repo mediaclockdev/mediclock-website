@@ -1,6 +1,7 @@
 <?php
 $page_title       = 'Website Development – Media Clock';
 $page_description = 'Website development for Australian businesses: informative, responsive, lead generation, brand awareness and NDIS websites that work on every device.';
+$page_canonical   = 'https://mediaclock.com.au/website-development/';
 $page_css         = ['service', 'website-development'];
 include 'includes/layout/header.php';
 

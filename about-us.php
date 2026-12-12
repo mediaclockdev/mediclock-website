@@ -1,6 +1,7 @@
 <?php
 $page_title       = 'About us – Media Clock';
 $page_description = 'Media Clock crafts tailored software, web and mobile apps for Australian businesses, built on innovation, quality and collaboration.';
+$page_canonical   = 'https://mediaclock.com.au/about-us/';
 $page_css         = ['service', 'about-us'];
 include 'includes/layout/header.php';
 

@@ -1,6 +1,7 @@
 <?php
 $page_title       = 'Get In Touch – Media Clock';
 $page_description = 'Contact Media Clock: call 03 9016 4442 or 0410 576 590, email info@mediaclock.com.au, or book a free consultation with our Melbourne, Sydney, Brisbane or Hobart team.';
+$page_canonical   = 'https://mediaclock.com.au/contact-us/';
 $page_css         = ['service', 'contact-us'];
 $page_js          = 'contact-us';
 include 'includes/layout/header.php';
