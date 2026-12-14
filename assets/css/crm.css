@@ -33,6 +33,18 @@
   font-size: min(clamp(2.4rem, 5.4vw, 72px), 10.4cqw);
   line-height: 1.04;
 }
+/* the Zoho page's title ("Zoho Built to Connect") is a little wider than
+   the CRM one: 4% smaller keeps each line whole */
+.hn-page.zoho-page .crm-hero-title {
+  font-size: min(clamp(2.4rem, 5.4vw, 72px), 9.9cqw);
+}
+/* …and on desktop its copy column is 650px instead of 620px, so the title
+   comes out the same size as the CRM page's (about 64px at 1440) */
+@media (min-width: 992px) {
+  .hn-page.zoho-page .hn-hero-grid {
+    grid-template-columns: minmax(0, 650px) 1fr;
+  }
+}
 .crm-hero .hn-eyebrow {
   margin-bottom: 20px;
 }

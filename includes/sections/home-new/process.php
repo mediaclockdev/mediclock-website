@@ -9,6 +9,7 @@
          'accent'  => 'Ongoing Support.',       // orange part
          'intro'   => '…',
          'steps'   => [ ['Title', 'Text', 'Tag (optional)'], … ],
+         'theme'   => 'light',   // optional: the band's colour (default dark)
      ];
 */
 $hnP = ($hn_process ?? []) + [
@@ -17,11 +18,13 @@ $hnP = ($hn_process ?? []) + [
     'accent'  => 'Idea to Impact.',
     'intro'   => 'Follow the orange route. Each milestone becomes clear as the journey reaches it, then settles back as the next stage takes focus.',
     'steps'   => $hn['process'] ?? [],
+    'theme'   => 'dark',
 ];
 // one point per step, spread down the route (9% … 89%, as for the homepage's five)
 $hnGap = count($hnP['steps']) > 1 ? 80 / (count($hnP['steps']) - 1) : 0;
 ?>
-<section class="hn-section hn-dark hn-process" id="process" aria-labelledby="hn-process-title">
+<!-- <section class="hn-section hn-dark hn-process" id="process" aria-labelledby="hn-process-title"> -->
+<section class="hn-section <?= $hnP['theme'] === 'light' ? 'hn-light' : 'hn-dark' ?> hn-process" id="process" aria-labelledby="hn-process-title">
     <div class="hn-shell hn-process-grid">
         <div class="hn-process-sticky hn-reveal">
             <span class="hn-eyebrow"><?= $e($hnP['eyebrow']) ?></span>

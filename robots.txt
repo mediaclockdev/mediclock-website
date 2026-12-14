@@ -1,23 +1,60 @@
+# One shared block for every crawler. A bot with its own User-agent section
+# ignores the * rules, so the AI crawlers are listed here too: they are still
+# welcome everywhere, but now skip the spam addresses like everyone else.
 User-agent: *
-Allow: /
-
-# The spam addresses (/?shop/items/..., /items/...) are deliberately NOT
-# blocked here: the server answers them with 410 Gone (see .htaccess), and
-# Google has to be able to fetch them to see that and drop them.
-
 User-agent: GPTBot
-Allow: /
-
 User-agent: OAI-SearchBot
-Allow: /
-
 User-agent: ClaudeBot
-Allow: /
-
 User-agent: PerplexityBot
-Allow: /
-
 User-agent: Google-Extended
 Allow: /
+
+# Old note, kept for reference (spam was left unblocked so Google could see the 410):
+# # The spam addresses (/?shop/items/..., /items/...) are deliberately NOT
+# # blocked here: the server answers them with 410 Gone (see .htaccess), and
+# # Google has to be able to fetch them to see that and drop them.
+
+# Spam addresses (/items/..., /?shop/items/...) are now blocked so Google
+# stops spending crawls on them. The server still answers 410 Gone (see .htaccess).
+Disallow: /items/
+Disallow: /items
+Disallow: /*?shop
+Disallow: /*&shop
+
+# Any other ?query copy of a page (spam such as /?pw//, tracking tags such
+# as ?utm_ / ?gclid). The site has no real pages that need a ?query, and the
+# clean address of every page is in the sitemap, so Google loses nothing.
+# (Google Ads checks landing pages with its own AdsBot, which ignores this.)
+Disallow: /*?
+
+# Extra-slash copies of real pages (//ios-development/, /about-us//)
+Disallow: //
+Disallow: /*//
+
+# Other websites hosted in the same account sit in public_html/website_xxxx/
+# and could be reached as mediaclock.com.au/website_xxxx/ (their errors and
+# pages then counted against this site). Each of those sites has its own
+# domain and its own robots.txt, so this rule only affects mediaclock.com.au.
+Disallow: /website_
+
+# Images, CSS and JS carry ?v= for cache-busting: keep them crawlable so
+# Google can still render the pages
+Allow: /assets/
+
+# Old separate AI-crawler sections, now part of the shared block above:
+# User-agent: GPTBot
+# Allow: /
+#
+# User-agent: OAI-SearchBot
+# Allow: /
+#
+# User-agent: ClaudeBot
+# Allow: /
+#
+# User-agent: PerplexityBot
+# Allow: /
+#
+# User-agent: Google-Extended
+# Allow: /
 
 Sitemap: https://mediaclock.com.au/sitemap.xml

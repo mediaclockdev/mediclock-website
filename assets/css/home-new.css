@@ -172,7 +172,9 @@
   font-size: var(--hn-h2);
   font-weight: 700;
   line-height: 1.15;
-  letter-spacing: normal;
+  /* letter-spacing: normal; */
+  /* the same tight spacing as every other heading on the page (.hn-page h2) */
+  letter-spacing: -0.04em;
 }
 .hn-page .faq-section .head p {
   max-width: 560px;
@@ -811,6 +813,10 @@
   font-size: var(--hn-h2);
   line-height: 1.15;
 }
+/* the optional label above the heading (Zoho's "Why Zoho"): same 12px gap as the other section heads */
+.hn-about-copy > .hn-eyebrow + h2 {
+  margin-top: 12px;
+}
 .hn-page .hn-about-copy > p {
   max-width: 650px;
   font-size: 18px;
@@ -837,6 +843,271 @@
   color: var(--hn-on-dark);
   font-size: 17px;
   line-height: 1.5;
+}
+/* the about band on a light band (the Zoho page's "Why Zoho", so the
+   bands keep alternating dark / light), as the enquiry band's light one */
+.hn-page .hn-about.hn-light .hn-about-copy > p,
+.hn-about.hn-light .hn-pillar span {
+  color: var(--hn-muted);
+}
+.hn-about.hn-light .hn-pillar {
+  border-top-color: var(--hn-line);
+}
+
+/* ============================================================
+   * Overview — heading, intro and numbered points beside a framed
+   picture (includes/sections/home-new/overview.php; the Zoho page).
+   Same type as the other sections: --hn-h2 heading, 18px intro, the
+   process steps' orange numbers, the pillars' thin dividers.
+   ============================================================ */
+.hn-overview-grid {
+  display: grid;
+  /* the copy a little wider, so the heading keeps to two lines */
+  grid-template-columns: 1.12fr 0.88fr;
+  gap: 64px;
+  align-items: center;
+}
+.hn-overview-copy h2 {
+  margin: 12px 0 16px;
+  font-size: var(--hn-h2);
+  line-height: 1.15;
+}
+.hn-page .hn-overview-copy > p {
+  max-width: 560px;
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--hn-muted);
+}
+.hn-page .hn-overview.hn-dark .hn-overview-copy > p {
+  color: var(--hn-on-dark);
+}
+.hn-overview-points {
+  list-style: none;
+  margin: 28px 0 0;
+  padding: 0;
+}
+.hn-overview-points li {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 16px;
+  padding: 18px 0;
+  border-top: 1px solid var(--hn-line);
+}
+.hn-overview-points li:last-child {
+  border-bottom: 1px solid var(--hn-line);
+}
+.hn-overview.hn-dark .hn-overview-points li {
+  border-color: var(--hn-line-dark);
+}
+.hn-overview-points b {
+  font: 800 18px/1.6 var(--hn-head);
+  color: var(--hn-orange);
+}
+.hn-overview-points span {
+  font-size: 18px;
+  line-height: 1.6;
+}
+.hn-overview-media {
+  margin: 0;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--hn-radius);
+  overflow: hidden;
+  box-shadow: var(--hn-shadow);
+}
+.hn-overview-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+@media (max-width: 991.98px) {
+  .hn-overview-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .hn-page .hn-overview-copy > p {
+    max-width: none;
+  }
+}
+@media (max-width: 767.98px) {
+  .hn-overview-points li {
+    grid-template-columns: 36px 1fr;
+    gap: 12px;
+    padding: 16px 0;
+  }
+  .hn-overview-media {
+    border-radius: 22px;
+  }
+}
+
+/* ============================================================
+   * Ecosystem — a featured suite card beside the apps as rows
+   (includes/sections/home-new/ecosystem.php; the Zoho page).
+   Heading row is .hn-section-head; the app codes use the step tags'
+   orange outline; names are the services list's 23px titles.
+   ============================================================ */
+/* "Zoho Apps" / "We Work With." on two lines, as in the design */
+.hn-ecosystem .hn-section-head h2 .hn-accent {
+  display: block;
+}
+.hn-eco-grid {
+  display: grid;
+  grid-template-columns: 0.36fr 0.64fr;
+  gap: 24px;
+  align-items: stretch;
+}
+.hn-eco-suite,
+.hn-eco-app {
+  border: 1px solid var(--hn-line-dark);
+  background: rgba(255, 255, 255, 0.03);
+}
+.hn-eco-suite {
+  display: flex;
+  flex-direction: column;
+  padding: 30px 28px 28px;
+  border-radius: 22px;
+}
+.hn-eco-pill {
+  align-self: flex-start;
+  padding: 6px 12px;
+  border: 1px solid rgba(241, 90, 38, 0.55);
+  border-radius: 999px;
+  background: rgba(241, 90, 38, 0.08);
+  color: var(--hn-orange);
+  font: 800 13px var(--hn-head);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.hn-page .hn-eco-suite h3 {
+  margin: 20px 0 10px;
+  font-size: clamp(28px, 2.6vw, 36px);
+}
+.hn-page .hn-eco-suite > p {
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--hn-on-dark);
+}
+/* the suite's apps as tiles, at the foot of the card */
+.hn-eco-tiles {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: auto 0 0;
+  padding: 28px 0 0;
+  list-style: none;
+}
+.hn-eco-tiles li {
+  display: grid;
+  place-items: center;
+  min-height: 64px;
+  border: 1px solid var(--hn-line-dark);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.03);
+}
+.hn-eco-tiles .hn-eco-code {
+  border: 0;
+  background: none;
+  text-decoration: none;
+  cursor: default;
+}
+.hn-eco-more {
+  text-align: center;
+  line-height: 1.2;
+}
+.hn-eco-more strong {
+  display: block;
+  font: 800 20px var(--hn-head);
+  color: var(--hn-orange);
+}
+.hn-eco-more span {
+  font-size: 13px;
+  color: var(--hn-on-dark);
+}
+/* the apps, one row each */
+.hn-eco-apps {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hn-eco-app {
+  display: grid;
+  /* the name column fits "Zoho Campaigns" on one line */
+  grid-template-columns: 52px 200px 1fr;
+  gap: 22px;
+  align-items: center;
+  padding: 18px 24px;
+  border-radius: 16px;
+  transition: border-color 0.3s ease;
+}
+.hn-eco-app:hover {
+  border-color: rgba(241, 90, 38, 0.55);
+}
+.hn-eco-code {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border: 1px solid rgba(241, 90, 38, 0.45);
+  border-radius: 12px;
+  background: rgba(241, 90, 38, 0.08);
+  color: var(--hn-orange);
+  font: 800 13px var(--hn-head);
+  letter-spacing: 0.06em;
+}
+.hn-page .hn-eco-app h3 {
+  font-size: clamp(19px, 1.6vw, 23px);
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+.hn-page .hn-eco-app p {
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--hn-on-dark);
+}
+/* on a light band */
+.hn-ecosystem.hn-light .hn-eco-suite,
+.hn-ecosystem.hn-light .hn-eco-app,
+.hn-ecosystem.hn-light .hn-eco-tiles li {
+  border-color: var(--hn-line);
+  background: var(--hn-mist);
+}
+.hn-page .hn-ecosystem.hn-light .hn-eco-suite > p,
+.hn-page .hn-ecosystem.hn-light .hn-eco-app p,
+.hn-ecosystem.hn-light .hn-eco-more span {
+  color: var(--hn-muted);
+}
+@media (max-width: 991.98px) {
+  .hn-eco-grid {
+    grid-template-columns: 1fr;
+  }
+  .hn-eco-tiles {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+@media (max-width: 767.98px) {
+  .hn-eco-suite {
+    padding: 24px 20px 20px;
+  }
+  .hn-eco-tiles {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  /* code on the left, name and text stacked beside it */
+  .hn-eco-app {
+    grid-template-columns: 44px 1fr;
+    gap: 4px 16px;
+    align-items: start;
+    padding: 16px 18px;
+  }
+  .hn-eco-app .hn-eco-code {
+    grid-row: span 2;
+    width: 44px;
+    height: 44px;
+  }
+  .hn-page .hn-eco-app p {
+    font-size: 16px;
+  }
 }
 
 /* ============================================================
@@ -1467,6 +1738,76 @@
 .hn-step.is-active .hn-step-tag {
   border-color: rgba(241, 90, 38, 0.55);
   background: rgba(241, 90, 38, 0.08);
+}
+/* "Our process" on a light band ($hn_process['theme'] = 'light', Zoho page):
+   the same route and dots, with the grey parts drawn in ink instead of white */
+.hn-page .hn-process.hn-light .hn-process-sticky p,
+.hn-page .hn-process.hn-light .hn-step p {
+  color: var(--hn-muted);
+}
+.hn-process.hn-light .hn-road {
+  background: rgba(21, 38, 46, 0.1);
+}
+.hn-process.hn-light .hn-road-fill {
+  box-shadow: 0 0 10px rgba(241, 90, 38, 0.35);
+}
+.hn-process.hn-light .hn-road-point {
+  border-color: rgba(21, 38, 46, 0.22);
+  background: var(--hn-paper);
+}
+.hn-process.hn-light .hn-road-point::after {
+  background: rgba(21, 38, 46, 0.12);
+}
+.hn-process.hn-light .hn-road-point.is-active {
+  border-color: var(--hn-orange);
+  box-shadow:
+    0 0 0 8px rgba(241, 90, 38, 0.1),
+    0 0 16px rgba(241, 90, 38, 0.4);
+}
+.hn-process.hn-light .hn-road-point.is-active::after,
+.hn-process.hn-light .hn-road-point.is-done::after {
+  background: var(--hn-orange);
+}
+.hn-process.hn-light .hn-road-point.is-done {
+  border-color: var(--hn-orange);
+}
+.hn-process.hn-light .hn-steps,
+.hn-process.hn-light .hn-step,
+.hn-process.hn-light .hn-step-tag {
+  border-color: var(--hn-line);
+}
+.hn-process.hn-light .hn-step-tag {
+  color: var(--hn-muted);
+}
+.hn-process.hn-light .hn-step.is-active .hn-step-tag {
+  border-color: rgba(241, 90, 38, 0.55);
+}
+/* "What we do" on a dark band ($hn_services['theme'] = 'dark', Zoho page):
+   the card goes dark too, so a white list does not sit on the navy band.
+   .hn-page in front so these also win over the tablet/phone rules below. */
+.hn-page .hn-services.hn-dark .hn-spotlight {
+  background: var(--hn-navy-2);
+  border-color: var(--hn-line-dark);
+  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.28);
+}
+.hn-page .hn-services.hn-dark .hn-service-menu {
+  background: var(--hn-navy-2);
+  border-color: var(--hn-line-dark);
+}
+.hn-page .hn-services.hn-dark .hn-service-choice {
+  background: var(--hn-navy-2);
+  border-color: var(--hn-line-dark);
+  color: #fff;
+}
+.hn-page .hn-services.hn-dark .hn-service-choice:hover,
+.hn-page .hn-services.hn-dark .hn-service-choice.is-active {
+  background: rgba(255, 255, 255, 0.06);
+}
+.hn-page .hn-services.hn-dark .hn-choice-arrow {
+  border-color: rgba(255, 255, 255, 0.22);
+}
+.hn-page .hn-services.hn-dark .hn-service-choice.is-active .hn-choice-arrow {
+  border-color: var(--hn-orange);
 }
 
 /* ============================================================

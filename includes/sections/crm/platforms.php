@@ -48,7 +48,12 @@ $crmIcons = [
                     <li><span aria-hidden="true"><?php if (isset($crmIcons[$crmIcon])): ?><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><?= $crmIcons[$crmIcon] ?></svg><?php else: ?><?= $e($crmIcon) ?><?php endif; ?></span><?= $e($crmPoint) ?></li>
                     <?php endforeach; ?>
                 </ul>
+                <?php /* <a class="hn-btn crm-path-btn" href="#contact" data-crm-platform="<?= $e($crmItem['value']) ?>"><?= $e($crmItem['cta']) ?></a> */ ?>
+                <?php if (!empty($crmItem['page'])): // a platform with its own page (Zoho) links there ?>
+                <a class="hn-btn crm-path-btn" href="<?= $e(page_url($crmItem['page'])) ?>"><?= $e($crmItem['cta']) ?></a>
+                <?php else: // no page yet (Salesforce): the enquiry form, noting the platform ?>
                 <a class="hn-btn crm-path-btn" href="#contact" data-crm-platform="<?= $e($crmItem['value']) ?>"><?= $e($crmItem['cta']) ?></a>
+                <?php endif; ?>
             </article>
             <?php endforeach; ?>
         </div>

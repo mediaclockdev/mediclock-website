@@ -41,8 +41,8 @@ return [
     ],
 
     // * Platforms — Salesforce and Zoho CRM (CRM only, includes/sections/crm/platforms.php).
-    //   The buttons go to the enquiry form and note the platform in the
-    //   lead's "interest" (there are no separate platform pages yet).
+    //   A platform with a 'page' links to it (Zoho); the others go to the
+    //   enquiry form and note the platform in the lead's "interest".
     'platforms' => [
         'eyebrow' => 'CRM implementation',
         'title'   => 'Explore the CRM Path That Suits',
@@ -73,6 +73,7 @@ return [
                 'points'  => [['zap', 'Straightforward automation'], ['dollar', 'Practical running costs'], ['network', 'Connected business tools']],
                 'cta'     => 'Explore Zoho CRM',
                 'value'   => 'CRM implementation - Zoho CRM',
+                'page'    => 'zoho-implementation', // its own page now (/zoho-implementation/)
             ],
         ],
     ],

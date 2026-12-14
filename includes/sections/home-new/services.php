@@ -1,18 +1,43 @@
 <?php /* * Homepage (new) — "What we do": service list on the left; hovering, focusing or
    tapping one shows its picture on the right, with "01 / TITLE" and its description
-   ($hn['services'][…]['text']) over the top of the picture */ ?>
-<section class="hn-section hn-light hn-services" id="services" aria-labelledby="hn-services-title">
+   ($hn['services'][…]['text']) over the top of the picture
+
+   Shared: any page in the new design can include it. Set $hn_services before
+   including to change the copy and the services; leave it unset for the homepage's.
+
+     $hn_services = [
+         'eyebrow' => 'What we do',
+         'title'   => 'Practical Zoho Services,',   // plain part of the heading
+         'accent'  => 'Delivered End to End.',      // orange part
+         'intro'   => '…',
+         'items'   => [ ['title' => '…', 'text' => '…', 'image' => 'pages/…/x.webp',
+                         'alt' => '…', 'position' => '…' (optional)], … ],
+         'theme'   => 'dark',   // optional: the band's colour (default light)
+     ];
+   Pictures are 1672 × 941; a name-800.webp copy next to one is used for phones. */
+$hnS = ($hn_services ?? []) + [
+    'eyebrow' => 'What we do',
+    'title'   => 'One Team for the Full',
+    'accent'  => 'Digital Journey.',
+    'intro'   => 'From the first sketch to a working product and the campaigns that help people find it.',
+    'items'   => $hn['services'] ?? [],
+    'theme'   => 'light',
+];
+?>
+<!-- <section class="hn-section hn-light hn-services" id="services" aria-labelledby="hn-services-title"> -->
+<section class="hn-section <?= $hnS['theme'] === 'dark' ? 'hn-dark' : 'hn-light' ?> hn-services" id="services" aria-labelledby="hn-services-title">
     <div class="hn-shell">
         <div class="hn-section-head">
             <div>
-                <span class="hn-eyebrow">What we do</span>
+                <span class="hn-eyebrow"><?= $e($hnS['eyebrow']) ?></span>
                 <!-- <h2 class="hn-reveal" id="hn-services-title">One team for the full <span class="hn-accent">digital journey.</span></h2> -->
-                <h2 class="hn-reveal" id="hn-services-title">One Team for the Full <span class="hn-accent">Digital Journey.</span></h2>
+                <?php /* <h2 class="hn-reveal" id="hn-services-title">One Team for the Full <span class="hn-accent">Digital Journey.</span></h2> */ ?>
+                <h2 class="hn-reveal" id="hn-services-title"><?= $e($hnS['title']) ?> <span class="hn-accent"><?= $e($hnS['accent']) ?></span></h2>
             </div>
-            <p class="hn-reveal">From the first sketch to a working product and the campaigns that help people find it.</p>
+            <p class="hn-reveal"><?= $e($hnS['intro']) ?></p>
         </div>
         <div class="hn-spotlight hn-reveal">
-            <?php foreach ($hn['services'] as $hnI => $hnService): ?>
+            <?php foreach ($hnS['items'] as $hnI => $hnService): ?>
             <!-- the picture, with "01 / TITLE" and the description over its top -->
             <?php /* <div class="hn-service-bg<?= $hnI === 0 ? ' is-active' : '' ?>" id="hnService<?= $hnI ?>" data-service-bg="<?= $hnI ?>" aria-hidden="<?= $hnI === 0 ? 'false' : 'true' ?>"> */ ?>
             <!-- --hn-row: on phones the list becomes an accordion, and each panel
@@ -52,7 +77,7 @@
             </div>
             <?php endforeach; ?>
             <div class="hn-service-menu" role="group" aria-label="Services">
-                <?php foreach ($hn['services'] as $hnI => $hnService): ?>
+                <?php foreach ($hnS['items'] as $hnI => $hnService): ?>
                 <button type="button" class="hn-service-choice<?= $hnI === 0 ? ' is-active' : '' ?>" data-service="<?= $hnI ?>"
                     aria-pressed="<?= $hnI === 0 ? 'true' : 'false' ?>" aria-controls="hnService<?= $hnI ?>" style="--hn-row:<?= 2 * $hnI + 1 ?>">
                     <span class="hn-choice-num"><?= str_pad((string) ($hnI + 1), 2, '0', STR_PAD_LEFT) ?></span>
@@ -66,4 +91,4 @@
         </div>
     </div>
 </section>
-<?php unset($hnI, $hnService, $hnSvcSmall, $hnSvcHasSmall); ?>
+<?php unset($hnS, $hnI, $hnService, $hnSvcSmall, $hnSvcHasSmall); ?>

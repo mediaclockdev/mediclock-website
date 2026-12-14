@@ -1,7 +1,26 @@
 <?php
-/* * Homepage (new) — about: years since 2017 + intro copy + three pillars */
+/* * Homepage (new) — about: years since 2017 + intro copy + three pillars
+
+   Shared: any page in the new design can include it. Set $hn_about before
+   including to change the copy; leave it unset for the homepage's.
+
+     $hn_about = [
+         'id'      => 'why-zoho',                // section id (default 'about')
+         'number'  => '45+',                     // the big number
+         'label'   => 'Zoho apps under one login',
+         'eyebrow' => 'Why Zoho',                // optional, above the heading
+         'title'   => 'One Ecosystem Built',     // plain part of the heading
+         'accent'  => 'to Grow with You.',       // orange part
+         'text'    => '…',
+         'pillars' => [ ['Title', 'Text'], … ],
+         'theme'   => 'light',                   // 'dark' (default) or 'light', so the
+                                                 // page's bands keep alternating
+     ];
+*/
+$hnA = $hn_about ?? null;
 $hnYears = str_pad((string) max(1, (int) date('Y') - 2017), 2, '0', STR_PAD_LEFT);
 ?>
+<?php if ($hnA === null): ?>
 <section class="hn-section hn-dark hn-about" id="about" aria-labelledby="hn-about-title">
     <div class="hn-shell hn-about-grid">
         <div class="hn-reveal">
@@ -20,4 +39,26 @@ $hnYears = str_pad((string) max(1, (int) date('Y') - 2017), 2, '0', STR_PAD_LEFT
         </div>
     </div>
 </section>
-<?php unset($hnYears, $hnStrong, $hnText); ?>
+<?php else: ?>
+<section class="hn-section <?= ($hnA['theme'] ?? 'dark') === 'light' ? 'hn-light' : 'hn-dark' ?> hn-about" id="<?= $e($hnA['id'] ?? 'about') ?>" aria-labelledby="hn-about-title">
+    <div class="hn-shell hn-about-grid">
+        <div class="hn-reveal">
+            <div class="hn-big-number"><?= $e($hnA['number']) ?></div>
+            <p class="hn-eyebrow hn-about-eyebrow"><?= $e($hnA['label']) ?></p>
+        </div>
+        <div class="hn-about-copy hn-reveal hn-delay-1">
+            <?php if (!empty($hnA['eyebrow'])): ?>
+            <span class="hn-eyebrow"><?= $e($hnA['eyebrow']) ?></span>
+            <?php endif; ?>
+            <h2 id="hn-about-title"><?= $e($hnA['title']) ?> <span class="hn-accent"><?= $e($hnA['accent']) ?></span></h2>
+            <p><?= $e($hnA['text']) ?></p>
+            <div class="hn-pillars">
+                <?php foreach ($hnA['pillars'] as [$hnStrong, $hnText]): ?>
+                <div class="hn-pillar"><strong><?= $e($hnStrong) ?></strong><span><?= $e($hnText) ?></span></div>
+                <?php endforeach; ?>
+            </div>
+        </div>
+    </div>
+</section>
+<?php endif; ?>
+<?php unset($hnA, $hnYears, $hnStrong, $hnText); ?>

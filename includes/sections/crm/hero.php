@@ -3,7 +3,9 @@
    home-new.css styles) with one photo in place of the globe video and a
    fixed two-line title instead of the typed slides. The photo is a real
    <img> so phones get the 960px file and it loads early as the main image.
-   crm.css only adds a stronger tint, as the copy sits over the monitors. */
+   crm.css only adds a stronger tint, as the copy sits over the monitors.
+   Also the Zoho page's hero (zoho-implementation.php sets $crm to its own
+   content); 'cta_2_href' picks the second button's target (default #included). */
 $crmH = $crm['hero'];
 ?>
 <section class="hn-hero crm-hero" aria-labelledby="crm-hero-title">
@@ -19,7 +21,8 @@ $crmH = $crm['hero'];
             <p class="hn-hero-lead is-shown"><?= $e($crmH['lead']) ?></p>
             <div class="hn-hero-actions">
                 <a class="hn-btn" href="#contact"><?= $e($crmH['cta']) ?></a>
-                <a class="hn-btn hn-btn-ghost" href="#included"><?= $e($crmH['cta_2']) ?></a>
+                <?php /* <a class="hn-btn hn-btn-ghost" href="#included"><?= $e($crmH['cta_2']) ?></a> */ ?>
+                <a class="hn-btn hn-btn-ghost" href="<?= $e($crmH['cta_2_href'] ?? '#included') ?>"><?= $e($crmH['cta_2']) ?></a>
             </div>
         </div>
     </div>

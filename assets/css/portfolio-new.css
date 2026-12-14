@@ -217,7 +217,7 @@
 }
 .pf-hero h1 {
   max-width: 850px;
-  margin: 22px 0;
+  margin: 12px 0;
   font-size: clamp(42px, 5.4vw, 78px);
   letter-spacing: -0.05em;
   color: #fff;
