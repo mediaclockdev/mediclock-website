@@ -79,8 +79,11 @@ $hnC = ($hn_contact ?? []) + [
             <div class="hn-field">
                 <!-- <label for="hnPhone">Contact number</label> -->
                 <label for="hnPhone">Contact number <span class="hn-req" aria-hidden="true">*</span></label>
-                <!-- the handler needs at least 8 digits; main.js checks 8–15 before sending -->
-                <input id="hnPhone" name="phone" type="tel" placeholder="+1 555 123 4567" autocomplete="tel" inputmode="tel"
+                <!-- the handler needs at least 8 digits; main.js checks for an Australian number before sending -->
+                <!-- <input id="hnPhone" name="phone" type="tel" placeholder="+1 555 123 4567" autocomplete="tel" inputmode="tel"
+                    maxlength="20" required /> -->
+                <!-- an Australian example, as on every form on the Australian site -->
+                <input id="hnPhone" name="phone" type="tel" placeholder="0412 345 678" autocomplete="tel" inputmode="tel"
                     maxlength="20" required />
             </div>
             <div class="hn-field">

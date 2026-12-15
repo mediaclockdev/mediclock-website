@@ -122,7 +122,8 @@ return [
             'title'      => 'Zoho One',
             'text'       => 'The all-in-one operating system connecting 45+ apps under a single login.',
             'more'       => '40+',
-            'more_label' => 'more apps',
+            // 'more_label' => 'more apps',
+            'more_label' => 'More Apps',   // Title Case, as the rest of the card
         ],
         'apps'    => [
             ['CRM', 'Zoho CRM', 'Pipeline management, lead scoring, and automated sales workflows.'],

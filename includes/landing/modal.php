@@ -36,7 +36,8 @@
                 <div class="lp-modal-row">
                     <div class="lp-form-group">
                         <label class="visually-hidden" for="lpModalPhone">Phone number</label>
-                        <input type="tel" id="lpModalPhone" name="lp_phone" placeholder="Phone Number*" autocomplete="tel" required />
+                        <!-- <input type="tel" id="lpModalPhone" name="lp_phone" placeholder="Phone Number*" autocomplete="tel" required /> -->
+                        <input type="tel" id="lpModalPhone" name="lp_phone" placeholder="0412 345 678" autocomplete="tel" inputmode="tel" required />
                     </div>
                     <div class="lp-form-group">
                         <label class="visually-hidden" for="lpModalEmail">Email address</label>

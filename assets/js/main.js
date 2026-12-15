@@ -40,8 +40,13 @@
       },
       { passive: true },
     );
+    setHeaderScrolled(window.scrollY > 60);
   }
-  setHeaderScrolled(window.scrollY > 60);
+  /* setHeaderScrolled(window.scrollY > 60);
+     run for both ways, it read the scroll position while the page was still
+     being laid out, forcing an early layout (Lighthouse: ~50ms). The
+     observer reports the starting position by itself, so only the fallback
+     needs it. */
 })();
 
 /* * Header : full-screen mobile menu */
@@ -100,8 +105,12 @@
      name         letters, spaces, ' - . only, 2+ characters
      company      2+ characters
      email        name@domain.tld
-     tel          digits, spaces, + - ( ) only; 8–15 digits, or a valid
-                  Australian number when data-phone="au" (field behind +61)
+     tel          digits, spaces, + - ( ) only, and an Australian number:
+                  mobile or landline (0412 345 678, 03 9016 4442), with or
+                  without the 0 (the fields behind a +61 box), +61 / 61 in
+                  front, or 1300 / 1800. Every form main.js checks is on the
+                  Australian site (the US / UK ad pages use landing-us.js).
+                  Old rule: 8–15 digits of anything, AU only behind +61.
      website      optional; domain with or without http(s)://
      message      10+ characters
      select       an option picked
@@ -118,6 +127,7 @@
   const EMAIL =
       /^[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+(\.[A-Za-z0-9!#$%&'*+/=?^_`{|}~-]+)*@[^\s@.]+(\.[^\s@.]+)*\.[a-z]{2,}$/i,
     AU_PHONE = /^0?[2-478]\d{8}$/,
+    AU_BUSINESS = /^1[38]00\d{6}$/, // 1300 / 1800 numbers
     /* \u2019 as well as ': phones and word processors substitute a typographic
        apostrophe automatically, so O\u2019Brien would otherwise be rejected */
     PERSON = /^[\p{L}][\p{L}\s'\u2019.-]*$/u,
@@ -183,12 +193,18 @@
       case "phone": {
         if (/[^\d\s()+.-]/.test(v)) return "Phone number can only contain digits, spaces, +, - and brackets.";
         let digits = v.replace(/\D/g, "");
-        if (el.dataset.phone === "au") {
-          if (digits.length === 11 && digits.startsWith("61")) digits = digits.slice(2);
-          if (AU_PHONE.test(digits)) return "";
-          return digits.length >= 8 && digits.length <= 15 ? "" : "Please enter a valid phone number (8–15 digits).";
-        }
-        return digits.length >= 8 && digits.length <= 15 ? "" : "Please enter a valid phone number (8–15 digits).";
+        // if (el.dataset.phone === "au") {
+        //   if (digits.length === 11 && digits.startsWith("61")) digits = digits.slice(2);
+        //   if (AU_PHONE.test(digits)) return "";
+        //   return digits.length >= 8 && digits.length <= 15 ? "" : "Please enter a valid phone number (8–15 digits).";
+        // }
+        // return digits.length >= 8 && digits.length <= 15 ? "" : "Please enter a valid phone number (8–15 digits).";
+        /* +61 / 61 in front: +61 412 345 678 (11 digits) or the
+           +61 0412 345 678 people often type (12) */
+        if (digits.startsWith("61") && (digits.length === 11 || digits.length === 12)) digits = digits.slice(2);
+        return AU_PHONE.test(digits) || AU_BUSINESS.test(digits)
+          ? ""
+          : "Please enter a valid Australian phone number, e.g. 0412 345 678.";
       }
       case "person":
         if (v.length < 2) return "Name must be at least 2 characters.";

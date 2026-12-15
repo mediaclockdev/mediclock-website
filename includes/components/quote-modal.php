@@ -65,7 +65,8 @@ $qmE = fn($s) => htmlspecialchars((string) $s, ENT_QUOTES, 'UTF-8');
             <div class="mc-modal-row">
                 <div class="mc-modal-field">
                     <label class="visually-hidden" for="mcQuotePhone">Phone number</label>
-                    <input type="tel" id="mcQuotePhone" name="phone" placeholder="Phone Number*" autocomplete="tel" inputmode="tel" maxlength="16" required />
+                    <!-- <input type="tel" id="mcQuotePhone" name="phone" placeholder="Phone Number*" autocomplete="tel" inputmode="tel" maxlength="16" required /> -->
+                    <input type="tel" id="mcQuotePhone" name="phone" placeholder="0412 345 678" autocomplete="tel" inputmode="tel" maxlength="16" required />
                 </div>
                 <div class="mc-modal-field">
                     <label class="visually-hidden" for="mcQuoteEmail">Email address</label>

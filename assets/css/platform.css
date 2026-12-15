@@ -520,6 +520,44 @@
 .pf-outcome-arrow {
   color: var(--hn-orange);
 }
+/* the cards share the grid's rows (subgrid): picture, number, title and
+   the "before → after" line each sit on one row across the cards, so the
+   before → after lines line up under the tallest title (a one-line title
+   left its line higher than the card beside it). Each part has its own row,
+   so a card with no picture lines up the same way. */
+.pf-outcome {
+  display: grid;
+  grid-row: span 4;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  align-content: start;
+}
+.pf-outcome-media {
+  grid-row: 1;
+}
+.pf-outcome-num {
+  grid-row: 2;
+  align-self: start;
+}
+.pf-outcome h3 {
+  grid-row: 3;
+}
+.hn-page .pf-outcome-shift {
+  grid-row: 4;
+  align-self: start;
+}
+/* browsers without subgrid: the line goes to the foot of each card (the
+   cards in a row are the same height, so the lines still line up) */
+@supports not (grid-template-rows: subgrid) {
+  .pf-outcome {
+    display: flex;
+    flex-direction: column;
+  }
+  .hn-page .pf-outcome-shift {
+    margin-top: auto;
+    padding-top: 16px;
+  }
+}
 @media (hover: hover) {
   .hn-js .pf-outcome.hn-reveal.is-in:hover,
   .pf-outcome:hover {

@@ -106,7 +106,8 @@ require_once dirname(__DIR__) . '/img.php';
                     <label class="visually-hidden" for="rfpName">Your name</label>
                     <input type="text" id="rfpName" name="rfp_name" placeholder="Your Name" autocomplete="name" required />
                     <label class="visually-hidden" for="rfpPhone">Phone number</label>
-                    <input type="tel" id="rfpPhone" name="rfp_phone" placeholder="Phone number" autocomplete="tel" inputmode="tel" maxlength="20" required />
+                    <!-- <input type="tel" id="rfpPhone" name="rfp_phone" placeholder="Phone number" autocomplete="tel" inputmode="tel" maxlength="20" required /> -->
+                    <input type="tel" id="rfpPhone" name="rfp_phone" placeholder="0412 345 678" autocomplete="tel" inputmode="tel" maxlength="20" required />
                     <label class="visually-hidden" for="rfpEmail">Email address</label>
                     <input type="email" id="rfpEmail" name="rfp_email" placeholder="Email" autocomplete="email" required />
                     <label class="visually-hidden" for="rfpService">Service you are interested in</label>

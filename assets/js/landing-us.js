@@ -351,7 +351,10 @@ function usSlideBar(box, dots) {
      URL is what ad conversions are counted on.
      - name: letters, spaces, ' ’ . - only, at least 2 characters
      - email: name@domain.tld (v2's pattern)
-     - phone: digits, spaces, + - ( ) . only, 8–15 digits
+     - phone: digits, spaces, + - ( ) . only, and a number from the page's
+       country (data-phone-country on the form): US — 10 digits, area code
+       not starting 0 / 1, +1 / 1 in front allowed; UK — 0 then
+       10 digits (9 for a few 01 areas), +44 / 44 in front allowed. (Was: 8–15 digits of anything.)
      - app idea: optional; if filled in, at least 10 characters
      - characters a field can't hold are dropped as they're typed or pasted
        (not in the idea box)
@@ -398,8 +401,29 @@ function usSlideBar(box, dots) {
           say.errorPhoneChars ||
           "Phone number can only contain digits, spaces, +, - and brackets."
         );
-      const digits = v.replace(/\D/g, "").length;
-      return digits >= 8 && digits <= 15
+      // const digits = v.replace(/\D/g, "").length;
+      // return digits >= 8 && digits <= 15
+      //   ? ""
+      //   : say.errorPhone || "Please enter a valid phone number (8–15 digits).";
+      let d = v.replace(/\D/g, "");
+      let ok;
+      if (say.phoneCountry === "us") {
+        if (d.length === 11 && d[0] === "1") d = d.slice(1);
+        // ok = /^[2-9]\d{2}[2-9]\d{6}$/.test(d);
+        /* 10 digits, the area code not starting 0 / 1 (the middle three
+           may start with 1, so the box's own example, +1 555 123 4567,
+           is accepted) */
+        ok = /^[2-9]\d{9}$/.test(d);
+      } else if (say.phoneCountry === "uk") {
+        /* +44 7700 900123, or the +44 (0)7700 900123 people often type */
+        if (d.startsWith("44")) d = "0" + d.slice(2).replace(/^0/, "");
+        /* 0 + 10 digits; a few 01 areas have 0 + 9 (so an Australian
+           04xx xxx xxx, also 10 digits, is refused) */
+        ok = /^0(?:[1-9]\d{9}|1\d{8})$/.test(d);
+      } else {
+        ok = d.length >= 8 && d.length <= 15;
+      }
+      return ok
         ? ""
         : say.errorPhone || "Please enter a valid phone number (8–15 digits).";
     },

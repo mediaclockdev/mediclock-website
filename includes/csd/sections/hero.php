@@ -98,7 +98,8 @@ $csdPoster = dirname(__DIR__, 3) . '/assets/images/csd/hero-poster.jpg';
                 </div>
                 <div>
                     <label for="csdPhone">Phone*</label>
-                    <input id="csdPhone" name="csd_phone" type="tel" autocomplete="tel" placeholder="04XX XXX XXX"
+                    <!-- placeholder="04XX XXX XXX" — now the same example as every other form -->
+                    <input id="csdPhone" name="csd_phone" type="tel" autocomplete="tel" placeholder="0412 345 678"
                         required />
                 </div>
                 <div>

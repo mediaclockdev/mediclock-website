@@ -43,7 +43,10 @@ $hnYears = str_pad((string) max(1, (int) date('Y') - 2017), 2, '0', STR_PAD_LEFT
 <?php else: ?>
 <section class="hn-section <?= ($hnA['theme'] ?? 'dark') === 'light' ? 'hn-light' : 'hn-dark' ?> hn-about" id="<?= $e($hnA['id'] ?? 'about') ?>" aria-labelledby="hn-about-title">
     <div class="hn-shell hn-about-grid">
-        <div class="hn-reveal">
+        <?php /* <div class="hn-reveal"> */ ?>
+        <!-- hn-about-side: the big number stays in view (sticky) while the
+             copy beside it scrolls past, on desktop -->
+        <div class="hn-reveal hn-about-side">
             <div class="hn-big-number"><?= $e($hnA['number']) ?></div>
             <p class="hn-eyebrow hn-about-eyebrow"><?= $e($hnA['label']) ?></p>
         </div>
@@ -53,7 +56,10 @@ $hnYears = str_pad((string) max(1, (int) date('Y') - 2017), 2, '0', STR_PAD_LEFT
             <?php endif; ?>
             <h2 id="hn-about-title"><?= $e($hnA['title']) ?> <span class="hn-accent"><?= $e($hnA['accent']) ?></span></h2>
             <p><?= $e($hnA['text']) ?></p>
-            <div class="hn-pillars">
+            <?php /* <div class="hn-pillars"> */ ?>
+            <?php // with tags (Zoho): titles, text and tags each line up across the columns
+                  $hnHasTags = (bool) array_filter($hnA['pillars'], fn($p) => !empty($p[2])); ?>
+            <div class="hn-pillars<?= $hnHasTags ? ' hn-pillars--tags' : '' ?>">
                 <?php /* <?php foreach ($hnA['pillars'] as [$hnStrong, $hnText]): ?>
                 <div class="hn-pillar"><strong><?= $e($hnStrong) ?></strong><span><?= $e($hnText) ?></span></div> */ ?>
                 <?php // a tag line wraps only after a "·", never inside an item ("Enterprise Ready"):
@@ -66,4 +72,4 @@ $hnYears = str_pad((string) max(1, (int) date('Y') - 2017), 2, '0', STR_PAD_LEFT
     </div>
 </section>
 <?php endif; ?>
-<?php unset($hnA, $hnYears, $hnStrong, $hnText, $hnPillar, $hnTags, $hnTi, $hnTag); ?>
+<?php unset($hnA, $hnYears, $hnStrong, $hnText, $hnPillar, $hnTags, $hnTi, $hnTag, $hnHasTags); ?>

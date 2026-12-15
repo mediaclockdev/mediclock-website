@@ -28,7 +28,9 @@
     };
     addEventListener("scroll", queue, { passive: true });
     addEventListener("resize", queue);
-    update();
+    // update();
+    queue(); /* first reading on the next frame, not while the page is still
+                being laid out (Lighthouse: forced reflow, ~46ms) */
   })();
 
   /* * Reveal on scroll — fade up once, the first time each block is seen */
@@ -257,7 +259,11 @@
       const tallest = Math.max(...infos.map((el) => el.offsetHeight));
       if (tallest) spot.style.setProperty("--hn-service-band", tallest + "px");
     };
-    fit();
+    /* fit();
+       measured at once, it forced an early layout while the page was still
+       loading (Lighthouse: ~50ms). The ResizeObserver below reports the
+       starting size by itself, after the layout; without one, fit() runs
+       straight away as before. */
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
     if ("ResizeObserver" in window) {
       new ResizeObserver((entries) => {
@@ -267,6 +273,7 @@
         fit();
       }).observe(spot);
     } else {
+      fit();
       addEventListener("resize", fit);
     }
   })();
@@ -276,7 +283,13 @@
      lights the moment the line reaches it, and its step becomes the current
      one (the ones above it are done). The dots sit in their steps, so they are
      always beside their titles. Updated every frame while scrolling, with no
-     CSS easing on the line, so it never lags behind the page. */
+     CSS easing on the line, so it never lags behind the page.
+     Smooth on phones (tester: the line was not smooth on mobile):
+     - the line is stretched with a transform (scaleY) and its bright head
+       moved with one, so the phone never redoes the page layout mid-scroll
+       (it used to change the line's height every frame)
+     - the reading line uses a screen height that ignores the browser's
+       address bar sliding in and out, which made the line jump */
   (function () {
     const map = page.querySelector(".hn-roadmap"),
       road = map && map.querySelector(".hn-road"),
@@ -290,6 +303,22 @@
       length = 0,
       current = -2,
       queued = false;
+    // the line's bright head, moved on its own (was the fill's ::after)
+    const head = document.createElement("span");
+    head.className = "hn-road-head";
+    road.appendChild(head);
+    /* the screen height the reading line is measured on: kept while only
+       the height changes on a touch screen (the address bar showing or
+       hiding), updated when the width changes (turning the phone) */
+    const touch = matchMedia("(pointer: coarse)").matches;
+    let viewW = innerWidth,
+      viewH = innerHeight;
+    function view() {
+      if (!touch || innerWidth !== viewW) {
+        viewW = innerWidth;
+        viewH = innerHeight;
+      }
+    }
     // where the dots are: only changes when the layout does
     function measure() {
       dots = points.map((pt, i) => steps[i].offsetTop + pt.offsetTop);
@@ -297,13 +326,18 @@
       length = dots[dots.length - 1] - first;
       road.style.top = first + "px";
       road.style.height = length + "px";
+      fill.style.height = length + "px"; // full length, scaled down to what is drawn
     }
     function update() {
       queued = false;
-      const reading = innerHeight * 0.55 - map.getBoundingClientRect().top; // the reading line, in roadmap terms
+      // const reading = innerHeight * 0.55 - map.getBoundingClientRect().top; // the reading line, in roadmap terms
+      const reading = viewH * 0.55 - map.getBoundingClientRect().top; // the reading line, in roadmap terms
       const drawn = Math.max(0, Math.min(length, reading - first));
-      fill.style.height = drawn + "px";
-      fill.classList.toggle("is-empty", drawn <= 0);
+      // fill.style.height = drawn + "px";
+      // fill.classList.toggle("is-empty", drawn <= 0);
+      fill.style.transform = "scaleY(" + (length ? drawn / length : 0) + ")";
+      head.style.transform = "translate(-50%, " + drawn + "px) translateY(-50%)";
+      head.classList.toggle("is-empty", drawn <= 0);
       // the current step: the last dot the line has reached
       let active = -1;
       dots.forEach((y, i) => {
@@ -325,11 +359,14 @@
       }
     };
     const relayout = () => {
+      view();
       measure();
       update();
     };
-    measure();
-    update();
+    // measure();
+    // update();
+    requestAnimationFrame(relayout); /* the first measuring on the next frame,
+                                        once the page is laid out (as above) */
     addEventListener("scroll", queue, { passive: true });
     addEventListener("resize", relayout);
     addEventListener("load", relayout); // fonts and pictures above can move things
@@ -601,5 +638,36 @@
           reset();
         });
     });
+  })();
+  /* * "#contact" links land on the form itself on phones and tablets
+     (tester: on a phone, "Book a Zoho Scoping Call" stopped at the section's
+     heading, with the form a screen further down). When the section is one
+     column, the links scroll to the form, just below the site header; on
+     desktop the form sits beside the heading, so the jump is unchanged. */
+  (function () {
+    const form = document.getElementById("hnContactForm");
+    if (!form) return;
+    const stacked = matchMedia("(max-width: 991.98px)");
+    const header = document.querySelector(".site-header");
+    function toForm(smooth) {
+      const gap = (header ? header.offsetHeight : 80) + 16;
+      /* the form may still be sliding up into place (reveal-on-scroll):
+         aim for where it ends up, not where it is mid-slide */
+      const slide = new DOMMatrixReadOnly(getComputedStyle(form).transform).m42;
+      window.scrollTo({
+        top: form.getBoundingClientRect().top - slide + window.scrollY - gap,
+        behavior: smooth && !reduced ? "smooth" : "auto",
+      });
+    }
+    document.addEventListener("click", (ev) => {
+      const link = ev.target.closest && ev.target.closest('a[href="#contact"]');
+      if (!link || !stacked.matches || ev.defaultPrevented) return;
+      ev.preventDefault();
+      if (location.hash !== "#contact") history.pushState(null, "", "#contact");
+      toForm(true);
+    });
+    // arriving from another page at …/#contact
+    if (location.hash === "#contact" && stacked.matches)
+      addEventListener("load", () => setTimeout(() => toForm(false), 60));
   })();
 })();

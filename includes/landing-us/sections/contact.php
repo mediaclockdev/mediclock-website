@@ -38,6 +38,7 @@
               data-error-phone-empty="<?= $e($us['form_error_phone_empty']) ?>"
               data-error-phone-chars="<?= $e($us['form_error_phone_chars']) ?>"
               data-error-phone="<?= $e($us['form_error_phone']) ?>"
+              data-phone-country="<?= $e($us['phone_country'] ?? '') ?>"
               data-error-message="<?= $e($us['form_error_message']) ?>"
               data-error-failed="<?= $e($us['form_error_failed']) ?>"
               data-error-send="<?= $e($us['form_error_send']) ?>"
@@ -60,7 +61,9 @@
                each still has a label for screen readers, without the "*" -->
           <div class="field"><label class="sr" for="name"><?= $e(rtrim($us['form_name'], '*')) ?></label><input id="name" name="name" autocomplete="name" placeholder="<?= $e($us['form_name']) ?>" required aria-describedby="name-error"><p class="error" id="name-error"></p></div>
           <div class="pair">
-            <div class="field"><label class="sr" for="phone"><?= $e(rtrim($us['form_phone'], '*')) ?></label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="<?= $e($us['form_phone']) ?>" required aria-describedby="phone-error"><p class="error" id="phone-error"></p></div>
+            <!-- <div class="field"><label class="sr" for="phone"><?= $e(rtrim($us['form_phone'], '*')) ?></label><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="<?= $e($us['form_phone']) ?>" required aria-describedby="phone-error"><p class="error" id="phone-error"></p></div> -->
+            <!-- the box shows the country's example number; the label stays "Phone Number" -->
+            <div class="field"><label class="sr" for="phone"><?= $e(rtrim($us['form_phone'], '*')) ?></label><input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="<?= $e($us['form_phone_placeholder'] ?? $us['form_phone']) ?>" required aria-describedby="phone-error"><p class="error" id="phone-error"></p></div>
             <div class="field"><label class="sr" for="email"><?= $e(rtrim($us['form_email'], '*')) ?></label><input id="email" name="email" type="email" autocomplete="email" placeholder="<?= $e($us['form_email']) ?>" required aria-describedby="email-error"><p class="error" id="email-error"></p></div>
           </div>
           <p class="picked" id="picked" hidden><strong><?= $e($us['form_picked']) ?></strong> <span id="picked-list"></span></p>

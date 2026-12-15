@@ -249,6 +249,13 @@ return [
        'Phone number*', and the idea box took 1500 characters (now 180) */
     'form_name'         => 'Your Name*',
     'form_phone'        => 'Phone Number*',
+    // the form only takes a US number: 10 digits, +1 / 1 in front allowed;
+    // the box shows just the example number, as every form on the site does
+    // ("Phone Number*, e.g. …" was cut off in the half-width box); the hidden
+    // label stays "Phone Number". landing-us.js checks the number.
+    'phone_country'     => 'us',
+    // 'form_phone_placeholder' => '(201) 555-0123',
+    'form_phone_placeholder' => '+1 555 123 4567',
     'form_email'        => 'Email*',
     'form_message'      => 'What’s your app idea?',
     'form_picked'       => 'You selected:',
@@ -270,7 +277,9 @@ return [
     'form_error_email'       => 'Please enter a valid email address, e.g. name@company.com.',
     'form_error_phone_empty' => 'Please enter your phone number.',
     'form_error_phone_chars' => 'Phone number can only contain digits, spaces, +, - and brackets.',
-    'form_error_phone'       => 'Please enter a valid phone number (8–15 digits).',
+    // 'form_error_phone'       => 'Please enter a valid phone number (8–15 digits).',
+    // 'form_error_phone'       => 'Please enter a valid US phone number, e.g. (201) 555-0123.',
+    'form_error_phone'       => 'Please enter a valid US phone number, e.g. +1 555 123 4567.',
     /* the idea box: optional, but if filled in, at least 10 characters (main.js) */
     'form_error_message' => 'Please add a little more detail (at least 10 characters).',
     /* a send that fails is reported in a pop-up, as on Melbourne / Perth

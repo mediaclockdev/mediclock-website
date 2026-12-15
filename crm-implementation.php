@@ -94,7 +94,8 @@ include 'includes/layout/header.php';
     <?php
 include 'includes/sections/crm/hero.php';          // home-new hero, with a photo
 include 'includes/sections/crm/tools.php';         // tools strip at the foot of the hero (as home-new's client logos)
-include 'includes/sections/crm/included.php';      // CRM only: what you get
+// include 'includes/sections/crm/included.php';      // CRM only: what you get
+include 'includes/sections/crm/transformation.php'; // CRM only: before → after (took the place of "what you get")
 
 // * How we deliver — home-new "Our process"
 $hn_process = $crm['process'];
@@ -113,6 +114,7 @@ include 'includes/components/faq.php';
 // Bands alternate dark / light: hero + tools strip (dark), what you get
 // (light), our process (dark), platforms (light), FAQ (dark), enquiry
 // (light), footer (dark)
+// (now: CRM transformation, light, in place of what you get)
 include 'includes/sections/crm/platforms.php';     // CRM only: Salesforce / Zoho CRM
 
 // * FAQ — the site's shared FAQ component, dark here

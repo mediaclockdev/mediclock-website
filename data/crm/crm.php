@@ -20,7 +20,11 @@ return [
         'title_accent' => 'Actually Sell',
         'lead'    => 'We implement Zoho CRM and Salesforce around your real sales process, then connect the data, tools and people that make it work.',
         'cta'     => 'Book a Free Scoping Call',
-        'cta_2'   => 'See What Is Included',
+        // 'cta_2'   => 'See What Is Included',
+        // the "What you get" section it jumped to is gone: it now jumps to
+        // the before → after section that took its place
+        'cta_2'      => 'See the Difference',
+        'cta_2_href' => '#transformation',
         'image'   => 'pages/crm/hero.webp',       // 1920 × 1080
         'image_sm'=> 'pages/crm/hero-960.webp',   // 960 × 540, phones
     ],
@@ -81,7 +85,28 @@ return [
         ],
     ],
 
+    // * CRM transformation — Before → After rows (CRM only,
+    //   includes/sections/crm/transformation.php). Took the place of
+    //   "What you get" below, which is kept but no longer shown.
+    //   Copy from the crm-transformation-section design; the heading in
+    //   Title Case, as the site's other headings.
+    'transformation' => [
+        'eyebrow'      => 'CRM Transformation',
+        'title'        => 'From CRM Frustration',
+        'accent'       => 'to Clarity.',          // on its own line, as in the design
+        'before_label' => 'Before',
+        'after_label'  => 'After',
+        'list_label'   => 'CRM improvements before and after implementation',
+        'rows'         => [                       // [before, after]
+            ['Scattered customer information', 'One connected customer view'],
+            ['Follow-ups managed manually',     'Automated reminders and tasks'],
+            ['Reports built in spreadsheets',   'Live pipeline visibility'],
+            ['Disconnected business tools',     'Connected workflows'],
+        ],
+    ],
+
     // * What you get (CRM only, includes/sections/crm/included.php)
+    //   — not shown since the transformation section above replaced it
     'included' => [
         'eyebrow' => 'What you get',
         'title'   => 'Everything You Need to',

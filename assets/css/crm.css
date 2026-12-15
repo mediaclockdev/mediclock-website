@@ -58,6 +58,31 @@
 .crm-hero .hn-eyebrow {
   margin-bottom: 20px;
 }
+/* * Zoho banner: a light, even tint over the whole photo on top of the
+   usual one, so the text reads cleanly over her light shirt and the bright
+   screen. The same three sizes as .crm-hero::before (desktop, tablet,
+   phone), each with the extra layer first. To remove it, delete this block.
+   The Salesforce banner has the same tint (15 Dec). */
+.hn-page:is(.zoho-page, .salesforce-page) .crm-hero::before {
+  background:
+    linear-gradient(rgba(25, 43, 51, 0.2), rgba(25, 43, 51, 0.2)),
+    linear-gradient(90deg, rgba(25, 43, 51, 0.86) 0%, rgba(25, 43, 51, 0.72) 45%, rgba(25, 43, 51, 0.3) 66%, rgba(25, 43, 51, 0) 84%),
+    linear-gradient(180deg, rgba(10, 22, 28, 0.25) 0%, rgba(10, 22, 28, 0) 40%, rgba(10, 22, 28, 0.2) 100%);
+}
+@media (max-width: 991.98px) {
+  .hn-page:is(.zoho-page, .salesforce-page) .crm-hero::before {
+    background:
+      linear-gradient(rgba(25, 43, 51, 0.2), rgba(25, 43, 51, 0.2)),
+      linear-gradient(90deg, rgba(25, 43, 51, 0.88) 0%, rgba(25, 43, 51, 0.76) 60%, rgba(25, 43, 51, 0.5) 100%);
+  }
+}
+@media (max-width: 767.98px) {
+  .hn-page:is(.zoho-page, .salesforce-page) .crm-hero::before {
+    background:
+      linear-gradient(rgba(25, 43, 51, 0.2), rgba(25, 43, 51, 0.2)),
+      linear-gradient(180deg, rgba(25, 43, 51, 0.62) 0%, rgba(25, 43, 51, 0.78) 100%);
+  }
+}
 
 /* (no longer needed: the enquiry band is light now, so dark / light alternate)
 .crm-platforms + .hn-cta {
@@ -284,7 +309,8 @@ html:not(.hn-js) .crm-deliver-item::after {
 }
 .hn-page .crm-tools-label {
   margin: 0;
-  color: var(--hn-orange);
+  /* color: var(--hn-orange); 4.34:1 on the navy, just under 4.5 */
+  color: #f26532; /* 4.66:1, the same orange to the eye */
   font-family: inherit;
   font-size: 14px;
   font-weight: 800;
@@ -385,6 +411,17 @@ html:not(.hn-js) .crm-deliver-item::after {
   .crm-hero {
     --hn-hero-pos: 78% center;
   }
+  /* the Zoho photo's presenter stands just left of centre (the CRM
+     photo's person is on the right), so 78% showed only her hand and the
+     screen: centre the narrow slice on her instead */
+  .hn-page.zoho-page .crm-hero {
+    --hn-hero-pos: 42% center;
+  }
+  /* the Salesforce photo: the man in the middle (78% cut his face in half
+     at the left edge), with the women either side partly in view */
+  .hn-page.salesforce-page .crm-hero {
+    --hn-hero-pos: 57% center;
+  }
   .crm-hero::before {
     background: linear-gradient(180deg, rgba(25, 43, 51, 0.62) 0%, rgba(25, 43, 51, 0.78) 100%);
   }
@@ -446,6 +483,236 @@ html:not(.hn-js) .crm-deliver-item::after {
   .crm-hero .hn-eyebrow {
     font-size: 11px;
     letter-spacing: 0.06em;
+  }
+}
+
+/* ============================================================
+   * CRM transformation — "Before → After" rows (transformation.php).
+   Took the place of "What you get" (.crm-deliver above, kept for now).
+   Each row is a three-column grid: before | arrow | after. The rules stay
+   still; when the rows come into view (home-new's reveal) the Before /
+   After labels rise in, the arrows slide in one by one, then each row's
+   pair fades up in turn.
+   ============================================================ */
+.crm-transform .hn-section-head h2 .hn-accent {
+  display: block; /* "to Clarity." on its own line, as in the design */
+}
+.crm-transform-grid {
+  /* margin-top: 30px; */
+  margin-top: 6px; /* with the heading's own 26px, as the page's other sections */
+}
+/* before | gutter | after. The arrow sits in the middle of its own gutter,
+   on the centre line, with the same room either side (was a 64px column
+   with the arrow 17px from the After text and 150px from the Before) */
+.crm-transform-heads,
+.crm-transform-row {
+  display: grid;
+  /* grid-template-columns: minmax(0, 1fr) 64px minmax(0, 1fr); */
+  grid-template-columns: minmax(0, 1fr) 128px minmax(0, 1fr);
+}
+.crm-transform-head {
+  /* padding-bottom: 20px; */
+  padding-bottom: 16px;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+.crm-transform-head.is-before {
+  color: var(--hn-muted);
+}
+.crm-transform-head.is-after {
+  color: var(--hn-orange);
+}
+/* the upright line through the arrow column starts under the labels */
+.crm-transform-rule {
+  /* margin-left: 31px; */
+  justify-self: center;
+  border-left: 1px solid var(--hn-line);
+}
+.crm-transform-rows {
+  margin: 0;
+  padding: 0;
+  border-bottom: 1px solid var(--hn-line);
+  list-style: none;
+}
+.crm-transform-row {
+  position: relative;
+  border-top: 1px solid var(--hn-line);
+}
+.crm-transform-cell {
+  display: flex;
+  align-items: center;
+  /* min-height: 108px;
+  padding: 20px 0; */
+  min-height: 104px;
+  padding: 24px 0;
+  font-family: var(--hn-head);
+  font-size: clamp(22px, 2.15vw, 30px);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1.25;
+}
+.crm-transform-cell.is-before {
+  /* padding-right: 24px; */
+  padding-right: 16px;
+  color: var(--hn-muted);
+}
+.crm-transform-cell.is-after {
+  /* padding-left: 4px; */
+  color: var(--hn-navy);
+  font-weight: 700;
+  transition: color 0.3s var(--hn-ease);
+}
+.crm-transform-arrow {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.crm-transform-arrow::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  /* left: 31px; */
+  left: calc(50% - 0.5px);
+  width: 1px;
+  background: var(--hn-line);
+}
+/* the arrow in a small round badge that sits over the centre line */
+.crm-transform-arrow svg {
+  position: relative;
+  z-index: 1;
+  /* width: 38px;
+  height: 38px;
+  padding: 4px;
+  background: var(--hn-paper); */
+  width: 44px;
+  height: 44px;
+  padding: 11px;
+  border: 1px solid rgba(241, 90, 38, 0.28);
+  border-radius: 50%;
+  background: #fff6f2;
+  fill: none;
+  stroke: var(--hn-orange);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+/* mouse over a row: its badge fills orange and the arrow nudges on */
+@media (hover: hover) {
+  .crm-transform-arrow svg path {
+    transition: transform 0.3s var(--hn-ease);
+  }
+  .crm-transform-row:hover .crm-transform-arrow svg {
+    border-color: var(--hn-orange);
+    background-color: var(--hn-orange);
+    stroke: #fff;
+  }
+  .crm-transform-row:hover .crm-transform-arrow svg path {
+    transform: translateX(2px);
+  }
+  .crm-transform-row:hover .crm-transform-cell.is-after {
+    color: var(--hn-orange);
+  }
+}
+/* the movement: the grid itself stays put (no home-new fade-up) */
+.hn-js .crm-transform-grid.hn-reveal {
+  opacity: 1;
+  transform: none;
+}
+.hn-js .crm-transform-head {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 0.5s var(--hn-ease),
+    transform 0.5s var(--hn-ease);
+}
+.hn-js .crm-transform-head.is-after {
+  transition-delay: 0.14s;
+}
+.hn-js .crm-transform-arrow svg {
+  opacity: 0;
+  transform: translateX(-14px);
+  transition:
+    opacity 0.35s var(--hn-ease) calc(0.38s + var(--crm-row) * 65ms),
+    transform 0.35s var(--hn-ease) calc(0.38s + var(--crm-row) * 65ms),
+    background-color 0.3s var(--hn-ease),
+    border-color 0.3s var(--hn-ease),
+    stroke 0.3s var(--hn-ease);
+}
+.hn-js .crm-transform-cell {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.5s var(--hn-ease) calc(0.64s + var(--crm-row) * 165ms),
+    transform 0.5s var(--hn-ease) calc(0.64s + var(--crm-row) * 165ms);
+}
+.hn-js .crm-transform-cell.is-after {
+  /* transition-delay: calc(0.73s + var(--crm-row) * 165ms); */
+  transition:
+    opacity 0.5s var(--hn-ease) calc(0.73s + var(--crm-row) * 165ms),
+    transform 0.5s var(--hn-ease) calc(0.73s + var(--crm-row) * 165ms),
+    color 0.3s var(--hn-ease);
+}
+.hn-js .crm-transform-grid.is-in .crm-transform-head,
+.hn-js .crm-transform-grid.is-in .crm-transform-arrow svg,
+.hn-js .crm-transform-grid.is-in .crm-transform-cell {
+  opacity: 1;
+  transform: none;
+}
+/* tablets: a narrower gutter */
+@media (max-width: 991.98px) {
+  .crm-transform-heads,
+  .crm-transform-row {
+    grid-template-columns: minmax(0, 1fr) 96px minmax(0, 1fr);
+  }
+}
+/* phones: the same three columns, narrower arrow column and smaller words */
+@media (max-width: 767.98px) {
+  .crm-transform-heads,
+  .crm-transform-row {
+    /* grid-template-columns: minmax(0, 1fr) 42px minmax(0, 1fr); */
+    grid-template-columns: minmax(0, 1fr) 54px minmax(0, 1fr);
+  }
+  .crm-transform-head {
+    font-size: 13px;
+  }
+  /* .crm-transform-rule {
+    margin-left: 20px;
+  } */
+  .crm-transform-cell {
+    /* min-height: 110px; */
+    min-height: 92px;
+    padding: 18px 0;
+    font-size: clamp(16px, 3.4vw, 23px);
+  }
+  .crm-transform-cell.is-before {
+    /* padding-right: 8px; */
+    padding-right: 4px;
+  }
+  /* .crm-transform-cell.is-after {
+    padding-left: 5px;
+  }
+  .crm-transform-arrow::before {
+    left: 20px;
+  } */
+  .crm-transform-arrow svg {
+    /* width: 30px;
+    height: 30px; */
+    width: 34px;
+    height: 34px;
+    padding: 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hn-js .crm-transform-head,
+  .hn-js .crm-transform-arrow svg,
+  .hn-js .crm-transform-cell {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }
 

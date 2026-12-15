@@ -50,8 +50,10 @@ $lpC = mc_contact();
                 <div class="lp-form-row">
                     <div>
                         <label class="visually-hidden" for="lpPhone">Phone number</label>
-                        <input type="tel" id="lpPhone" name="lp_phone" placeholder="Phone Number*" autocomplete="tel"
-                            required />
+                        <!-- <input type="tel" id="lpPhone" name="lp_phone" placeholder="Phone Number*" autocomplete="tel"
+                            required /> -->
+                        <input type="tel" id="lpPhone" name="lp_phone" placeholder="0412 345 678" autocomplete="tel"
+                            inputmode="tel" required />
                     </div>
                     <div>
                         <label class="visually-hidden" for="lpEmail">Email address</label>

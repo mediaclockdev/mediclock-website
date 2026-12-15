@@ -674,7 +674,8 @@ p {
   font-size: 18px;
   line-height: 22px;
   letter-spacing: -1px;
-  color: var(--orange);
+  /* color: var(--orange); #f15a26 is 4.34:1 on the footer navy (needs 4.5) */
+  color: #f26532; /* 4.66:1, the same orange to the eye */
   text-decoration: none;
   transition: color 0.3s;
 }
@@ -742,7 +743,8 @@ p {
 .footer-col a:hover,
 .footer-col button:hover,
 .footer-col a.current {
-  color: var(--orange);
+  /* color: var(--orange); */
+  color: #f26532; /* readable on the navy (4.66:1) */
 }
 .footer-col a:last-child {
   margin-bottom: 0;
