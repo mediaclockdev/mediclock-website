@@ -12,6 +12,15 @@
    ============================================================ */
 $zoho = require __DIR__ . '/data/zoho/zoho.php';
 
+/* Until the page is approved ('live' => false in data/zoho/zoho.php) it is
+   shown only at the test address /zoho-test/ (zoho-test.php sets
+   $zoho_test); /zoho-implementation/ itself answers 404 */
+$zoho_test = !empty($zoho_test);
+if (!$zoho_test && empty($zoho['live'])) {
+    include __DIR__ . '/404.php';
+    exit;
+}
+
 $page_title       = 'Zoho Implementation & Customisation Australia | Media Clock';
 $page_description = 'Zoho implementation, customisation, data migration and integration for Australian businesses. One connected system for sales, finance and service.';
 $page_canonical   = 'https://mediaclock.com.au/zoho-implementation/';
@@ -31,6 +40,13 @@ $page_js          = 'home-new';
 $page_fonts       = 'https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap';
 /* speed: tracking tags wait for the first scroll/tap (see layout/header.php), as on the homepage */
 $page_delay_tags  = true;
+
+/* test address (/zoho-test/): keep it out of Google, and point no canonical
+   at /zoho-implementation/ while that still answers 404 */
+if ($zoho_test) {
+    $page_robots    = 'noindex, nofollow';
+    $page_canonical = '';
+}
 
 /* * Structured data: the service, its FAQ and the breadcrumb trail
    (Home > CRM Implementation & Integration > Zoho Implementation) */

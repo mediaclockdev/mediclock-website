@@ -65,11 +65,13 @@
     <lastmod>2026-12-14</lastmod>
     <priority>0.8</priority>
   </url>
+  <!-- off until the Zoho page is approved (it is on test at /zoho-test/)
   <url>
     <loc>https://mediaclock.com.au/zoho-implementation/</loc>
     <lastmod>2026-12-14</lastmod>
     <priority>0.8</priority>
   </url>
+  -->
   <url>
     <loc>https://mediaclock.com.au/package/</loc>
     <lastmod>2026-10-26</lastmod>

@@ -73,7 +73,8 @@ return [
                 'points'  => [['zap', 'Straightforward automation'], ['dollar', 'Practical running costs'], ['network', 'Connected business tools']],
                 'cta'     => 'Explore Zoho CRM',
                 'value'   => 'CRM implementation - Zoho CRM',
-                'page'    => 'zoho-implementation', // its own page now (/zoho-implementation/)
+                // off until the Zoho page is approved (it is on test at /zoho-test/)
+                // 'page'    => 'zoho-implementation', // its own page now (/zoho-implementation/)
             ],
         ],
     ],

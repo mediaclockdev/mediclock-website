@@ -24,6 +24,11 @@
    "Business outcomes" and "Honest comparison".
    ============================================================ */
 return [
+    // * false until the page is approved: it is then shown only at the test
+    //   address /zoho-test/ (noindex), and /zoho-implementation/ answers 404.
+    //   Set true at launch, and turn the Zoho links back on (see zoho-test.php)
+    'live' => false,
+
     // * Hero (the CRM hero: home-new's hero with a photo)
     'hero' => [
         'eyebrow'      => 'Zoho implementation & customisation',

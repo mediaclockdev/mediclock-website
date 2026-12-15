@@ -33,6 +33,7 @@ return [
     // once they exist, e.g. ['Zoho CRM', 'zoho-crm'], ['Salesforce', 'salesforce']
     'CRM & Integration' => [
         ['CRM Implementation',        'crm-implementation'],
-        ['Zoho Implementation',       'zoho-implementation'],
+        // off until the Zoho page is approved (it is on test at /zoho-test/)
+        // ['Zoho Implementation',       'zoho-implementation'],
     ],
 ];
