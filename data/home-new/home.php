@@ -132,10 +132,12 @@ return [
        the arrow then opens that case study, otherwise the portfolio page. */
     'work' => [
         [
-            'title' => 'SHYLynx',
+            // 'title' => 'Shelynx',
+            'title' => 'Shelynx',   // the client's spelling, as on the portfolio and case study
             'meta'  => 'Marketplace · Web & Mobile Platform',
             'image' => 'pages/home-new/work/shylynx.webp',
-            'alt'   => 'SHYLynx marketplace with trust score, local agents and products, shown on a desktop screen and a phone',
+            // 'alt'   => 'Shelynx marketplace with trust score, local agents and products, shown on a desktop screen and a phone',
+            'alt'   => 'Shelynx marketplace with trust score, local agents and products, shown on a desktop screen and a phone',
             'case_study' => 'shelynx',
         ],
         [
@@ -172,10 +174,10 @@ return [
             'case_study' => 'richards-aluminium',
         ],
         [
-            'title' => 'SHYLynx',
+            'title' => 'Shelynx',
             'meta'  => 'Marketplace · Web & Mobile Platform',
             'image' => 'pages/home-new/work/shelynx.webp',
-            'alt'   => 'SHYLynx responsive marketplace platform shown on desktop, tablet, mobile and laptop screens',
+            'alt'   => 'Shelynx responsive marketplace platform shown on desktop, tablet, mobile and laptop screens',
             'case_study' => 'shelynx',
         ],
         // Placeholders from the design — swap for real projects before go-live

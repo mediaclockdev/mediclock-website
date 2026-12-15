@@ -45,6 +45,16 @@
     grid-template-columns: minmax(0, 650px) 1fr;
   }
 }
+/* the Salesforce page's title ("Salesforce, Architected") is wider again:
+   the same treatment, a little smaller, so each line stays whole */
+.hn-page.salesforce-page .crm-hero-title {
+  font-size: min(clamp(2.4rem, 5.4vw, 72px), 9.3cqw);
+}
+@media (min-width: 992px) {
+  .hn-page.salesforce-page .hn-hero-grid {
+    grid-template-columns: minmax(0, 680px) 1fr;
+  }
+}
 .crm-hero .hn-eyebrow {
   margin-bottom: 20px;
 }

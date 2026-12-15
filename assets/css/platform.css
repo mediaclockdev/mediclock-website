@@ -1,0 +1,758 @@
+/* ============================================================
+   platform.css — sections only the platform pages (Zoho, Salesforce) have
+   includes/sections/platform/:
+     clouds.php    .pf-clouds    picture panels, the open one wide
+     value.php     .pf-value     three numbered columns between rules
+     outcomes.php  .pf-outcomes  picture cards with a "before → after" line
+     fit.php       .pf-fit       "Is it the right fit?": best-fit card + alternatives
+   Loaded after home-new.css: the bands, heading row (.hn-section-head),
+   eyebrow, colours and reveal-on-scroll are home-new's. Each section has
+   its own movement, so no two on a page move the same way.
+
+   Breakpoints are Bootstrap's, as in home-new.css:
+     ≤991.98   site header turns into the mobile bar; one column
+     ≤767.98   phones and small tablets
+   ============================================================ */
+
+/* ============================================================
+   * Picture panels (.pf-clouds) — hover, click or tap opens a panel
+   ============================================================ */
+.pf-cloud-panels {
+  display: flex;
+  gap: 14px;
+  height: clamp(460px, 40vw, 570px);
+  margin-top: 28px;
+  /* the panels measure the row (100cqw) to know how wide the open one ends up */
+  container-type: inline-size;
+}
+.pf-cloud {
+  /* how wide the open panel ends up: the row less the gaps, shared 3.1 : 1 : 1 : 1.
+     The picture and the text are this wide from the start, so while the panel
+     grows they are only uncovered, never resized or re-wrapped (smooth) */
+  --pf-open: calc((100cqw - (var(--pf-n, 4) - 1) * 14px) * 3.1 / (var(--pf-n, 4) + 2.1));
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--hn-line-dark);
+  border-radius: 24px;
+  background: var(--hn-navy);
+  cursor: pointer;
+  isolation: isolate;
+  /* transition:
+    flex-grow 0.55s var(--hn-ease),
+    border-color 0.35s var(--hn-ease); */
+  transition:
+    flex-grow 0.7s var(--pf-glide),
+    border-color 0.4s var(--hn-ease);
+}
+/* a long, soft glide that settles gently (no snap at the end) */
+.pf-clouds {
+  --pf-glide: cubic-bezier(0.65, 0, 0.2, 1);
+}
+.pf-cloud.is-active {
+  flex-grow: 3.1;
+  border-color: rgba(241, 90, 38, 0.62);
+  cursor: default;
+}
+/* the picture, darkened towards the bottom so the white text reads */
+.pf-cloud img {
+  position: absolute;
+  /* inset: 0; */
+  inset: 0 auto 0 50%;
+  z-index: -2;
+  /* width: 100%; */
+  width: var(--pf-open);
+  max-width: none;
+  height: 100%;
+  object-fit: cover;
+  filter: saturate(0.82);
+  /* the picture is the open panel's width and centred, so a closed panel
+     shows its middle and opening only uncovers the sides */
+  transform: translateX(-50%);
+  /* transition:
+    transform 0.7s var(--hn-ease),
+    filter 0.4s var(--hn-ease); */
+  transition:
+    transform 0.9s var(--pf-glide),
+    filter 0.5s var(--hn-ease);
+}
+.pf-cloud.is-active img {
+  /* transform: scale(1.035); */
+  transform: translateX(-50%) scale(1.035);
+  filter: saturate(1);
+}
+.pf-cloud::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(25, 43, 51, 0.12) 5%, rgba(25, 43, 51, 0.25) 45%, rgba(25, 43, 51, 0.94) 100%);
+}
+/* a closed panel is a little darker, so the open one stands out; it fades */
+.pf-cloud::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: rgba(25, 43, 51, 0.28);
+  transition: opacity 0.6s var(--hn-ease);
+}
+.pf-cloud.is-active::before {
+  opacity: 0;
+}
+/* the sideways title of a closed panel (desktop only, see below) */
+.pf-cloud-label {
+  display: none;
+}
+.pf-cloud-num {
+  position: absolute;
+  top: 24px;
+  left: 25px;
+  color: var(--hn-orange);
+  font: 800 14px var(--hn-head);
+}
+.pf-cloud-content {
+  position: absolute;
+  left: 26px;
+  right: 26px;
+  bottom: 28px;
+  color: #fff;
+}
+.pf-cloud h3 {
+  margin: 0;
+  font: 700 clamp(25px, 2.4vw, 36px) / 1.15 var(--hn-head);
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+/* the title is the panel's button: it keeps the heading's look */
+.pf-cloud-toggle {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  cursor: inherit;
+}
+.pf-cloud p {
+  max-width: 530px;
+  margin: 13px 0 0;
+  color: #ced8dc;
+  font-size: 16px;
+  line-height: 1.55;
+  opacity: 0;
+  transform: translateY(12px);
+  /* transition:
+    opacity 0.32s var(--hn-ease) 0.12s,
+    transform 0.32s var(--hn-ease) 0.12s; */
+  /* closing: gone quickly; opening: comes in as the panel nears full size */
+  transition:
+    opacity 0.2s var(--hn-ease),
+    transform 0.2s var(--hn-ease);
+}
+.pf-cloud.is-active p {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.5s var(--hn-ease) 0.32s,
+    transform 0.6s var(--hn-ease) 0.32s;
+}
+/* desktop: a closed panel shows only its title, turned on its side */
+/* (before: the real title was turned round, so it jumped from sideways to
+   flat in one frame, and the text re-wrapped as the panel grew)
+@media (min-width: 992px) {
+  .pf-cloud:not(.is-active) .pf-cloud-content {
+    inset: 64px 0 34px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .pf-cloud:not(.is-active) h3 {
+    margin-bottom: 74px;
+    transform: rotate(-90deg);
+  }
+  .pf-cloud:not(.is-active) p {
+    display: none;
+  }
+}
+*/
+/* now the sideways label and the flat title cross-fade, and the text block
+   is the open panel's width from the start, so nothing jumps or re-wraps */
+@media (min-width: 992px) {
+  .pf-cloud-label {
+    position: absolute;
+    left: 50%;
+    bottom: 40px;
+    display: block;
+    color: #fff;
+    font: 700 clamp(25px, 2.4vw, 36px) / 1.15 var(--hn-head);
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+    writing-mode: vertical-rl;
+    transform: translateX(-50%) rotate(180deg);
+    transition:
+      opacity 0.45s var(--hn-ease) 0.25s,
+      transform 0.6s var(--pf-glide) 0.2s;
+  }
+  .pf-cloud.is-active .pf-cloud-label {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-14px) rotate(180deg);
+    transition:
+      opacity 0.18s var(--hn-ease),
+      transform 0.3s var(--hn-ease);
+  }
+  .pf-cloud-content {
+    right: auto;
+    width: calc(var(--pf-open) - 52px);
+  }
+  .pf-cloud h3 {
+    opacity: 0;
+    transform: translateY(14px);
+    transition:
+      opacity 0.2s var(--hn-ease),
+      transform 0.2s var(--hn-ease);
+  }
+  .pf-cloud.is-active h3 {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.5s var(--hn-ease) 0.22s,
+      transform 0.6s var(--hn-ease) 0.22s;
+  }
+}
+/* tablets and phones: the panels stack; the open one is taller */
+@media (max-width: 991.98px) {
+  .pf-cloud-panels {
+    flex-direction: column;
+    height: auto;
+  }
+  .pf-cloud,
+  .pf-cloud.is-active {
+    --pf-open-h: 430px;
+    flex: none;
+    height: 104px;
+    /* transition:
+      height 0.45s var(--hn-ease),
+      border-color 0.35s var(--hn-ease); */
+    transition:
+      height 0.6s var(--pf-glide),
+      border-color 0.4s var(--hn-ease);
+  }
+  .pf-cloud.is-active {
+    /* height: 430px; */
+    height: var(--pf-open-h);
+  }
+  /* the picture is the open panel's height and centred, so a closed panel
+     shows a strip of its middle and opening only uncovers top and bottom */
+  .pf-cloud img {
+    inset: 50% 0 auto;
+    width: 100%;
+    height: var(--pf-open-h);
+    transform: translateY(-50%);
+  }
+  .pf-cloud.is-active img {
+    transform: translateY(-50%) scale(1.035);
+  }
+  /* .pf-cloud::after {
+    background: linear-gradient(90deg, rgba(25, 43, 51, 0.82), rgba(25, 43, 51, 0.3) 70%, rgba(25, 43, 51, 0.7));
+  }
+  .pf-cloud.is-active::after {
+    background: linear-gradient(180deg, rgba(25, 43, 51, 0.1) 20%, rgba(25, 43, 51, 0.92) 100%);
+  } */
+  /* the two shades cross-fade instead of switching in one frame: the
+     open shade underneath, the closed one (side to side) on top of it */
+  .pf-cloud::after {
+    background: linear-gradient(180deg, rgba(25, 43, 51, 0.1) 20%, rgba(25, 43, 51, 0.92) 100%);
+  }
+  .pf-cloud::before {
+    background: linear-gradient(90deg, rgba(25, 43, 51, 0.82), rgba(25, 43, 51, 0.3) 70%, rgba(25, 43, 51, 0.7));
+  }
+  .pf-cloud-content {
+    bottom: 24px;
+    /* the text's row opens from nothing to its full height with the panel
+       (instead of appearing in one frame) */
+    display: grid;
+    grid-template-rows: auto 0fr;
+    transition: grid-template-rows 0.6s var(--pf-glide);
+  }
+  .pf-cloud.is-active .pf-cloud-content {
+    grid-template-rows: auto 1fr;
+  }
+  /* .pf-cloud p {
+    display: none;
+  }
+  .pf-cloud.is-active p {
+    display: block;
+  } */
+  .pf-cloud p {
+    min-height: 0;
+    overflow: hidden;
+    margin: 0;
+    padding-top: 13px;
+  }
+}
+@media (max-width: 767.98px) {
+  .pf-cloud-panels {
+    gap: 12px;
+    margin-top: 22px;
+  }
+  .pf-cloud {
+    border-radius: 18px;
+  }
+  /* .pf-cloud.is-active {
+    height: 400px;
+  } */
+  .pf-cloud,
+  .pf-cloud.is-active {
+    --pf-open-h: 400px;
+  }
+  .pf-cloud-num {
+    top: 20px;
+    left: 20px;
+  }
+  .pf-cloud-content {
+    left: 20px;
+    right: 20px;
+    bottom: 22px;
+  }
+  .pf-cloud h3 {
+    font-size: 25px;
+    white-space: normal;
+  }
+}
+
+/* ============================================================
+   * Numbered value columns (.pf-value) — the top rule draws across,
+   then the columns rise in one after another
+   ============================================================ */
+.pf-value-grid {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 30px;
+  border-bottom: 1px solid var(--hn-line-dark);
+}
+.pf-value-grid::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: var(--hn-line-dark);
+}
+/* an orange line runs along the top rule as the grid comes into view */
+.pf-value-grid::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--hn-orange);
+  transform-origin: left;
+}
+.pf-value-item {
+  padding: 38px 36px 40px;
+}
+.pf-value-item:first-child {
+  padding-left: 0;
+}
+.pf-value-item:last-child {
+  padding-right: 0;
+}
+.pf-value-item + .pf-value-item {
+  border-left: 1px solid var(--hn-line-dark);
+}
+.pf-value-num {
+  display: block;
+  margin-bottom: 22px;
+  color: var(--hn-orange);
+  font: 800 14px var(--hn-head);
+}
+.pf-value-item h3 {
+  margin: 0 0 14px;
+  font: 700 clamp(24px, 2.3vw, 32px) / 1.2 var(--hn-head);
+  letter-spacing: -0.03em;
+}
+.pf-value-item p {
+  margin: 0;
+  color: var(--hn-on-dark);
+  font-size: 17px;
+  line-height: 1.6;
+}
+.pf-value.hn-light .pf-value-grid,
+.pf-value.hn-light .pf-value-item + .pf-value-item {
+  border-color: var(--hn-line);
+}
+.pf-value.hn-light .pf-value-grid::before {
+  background: var(--hn-line);
+}
+.pf-value.hn-light .pf-value-item p {
+  color: var(--hn-muted);
+}
+/* the movement: the grid itself stays put (no home-new fade-up), its line
+   draws and its columns rise in turn */
+.hn-js .pf-value-grid.hn-reveal {
+  opacity: 1;
+  transform: none;
+}
+.hn-js .pf-value-grid::after {
+  transform: scaleX(0);
+  transition: transform 1.1s var(--hn-ease);
+}
+.hn-js .pf-value-grid.is-in::after {
+  transform: scaleX(1);
+}
+.hn-js .pf-value-item {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.7s var(--hn-ease),
+    transform 0.7s var(--hn-ease);
+  transition-delay: calc(0.25s + var(--pf-i, 0) * 0.15s);
+}
+.hn-js .pf-value-grid.is-in .pf-value-item {
+  opacity: 1;
+  transform: none;
+}
+@media (max-width: 767.98px) {
+  .pf-value-grid {
+    grid-template-columns: 1fr;
+    margin-top: 22px;
+  }
+  .pf-value-item,
+  .pf-value-item:first-child,
+  .pf-value-item:last-child {
+    padding: 28px 0;
+  }
+  .pf-value-item + .pf-value-item {
+    border-left: 0;
+    border-top: 1px solid var(--hn-line-dark);
+  }
+  .pf-value.hn-light .pf-value-item + .pf-value-item {
+    border-top-color: var(--hn-line);
+  }
+  .pf-value-num {
+    margin-bottom: 14px;
+  }
+}
+
+/* ============================================================
+   * Outcome cards (.pf-outcomes) — a card lifts on hover
+   ============================================================ */
+.pf-outcome-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-top: 30px;
+}
+.pf-outcome {
+  position: relative;
+  padding: 20px 20px 30px;
+  overflow: hidden;
+  border: 1px solid rgba(146, 174, 184, 0.28);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.02);
+  transition:
+    transform 0.35s var(--hn-ease),
+    border-color 0.35s var(--hn-ease),
+    background 0.35s var(--hn-ease),
+    opacity 0.8s var(--hn-ease);
+}
+/* the card's own hover movement, kept alongside home-new's fade-up */
+.hn-js .pf-outcome.hn-reveal {
+  transition:
+    opacity 0.8s var(--hn-ease),
+    transform 0.5s var(--hn-ease),
+    border-color 0.35s var(--hn-ease),
+    background 0.35s var(--hn-ease);
+}
+.pf-outcome::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  background: var(--hn-orange);
+}
+.pf-outcome-media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-radius: 11px;
+  background: rgba(255, 255, 255, 0.04);
+}
+.pf-outcome-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.65s var(--hn-ease);
+}
+.pf-outcome-num {
+  display: block;
+  margin-top: 20px;
+  color: var(--hn-orange);
+  font: 800 14px var(--hn-head);
+}
+/* no picture: the number sits under the orange top line */
+.pf-outcome > .pf-outcome-num:first-child {
+  margin-top: 10px;
+}
+.pf-outcome h3 {
+  margin: 8px 0 0;
+  font: 700 clamp(22px, 2.1vw, 28px) / 1.2 var(--hn-head);
+  letter-spacing: -0.03em;
+}
+.hn-page .pf-outcome-shift {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin: 16px 0 0;
+  color: var(--hn-on-dark);
+  font-size: 15px;
+  line-height: 1.45;
+}
+.pf-outcome-shift span:last-child {
+  color: #fff;
+  font-weight: 700;
+}
+.pf-outcome-arrow {
+  color: var(--hn-orange);
+}
+@media (hover: hover) {
+  .hn-js .pf-outcome.hn-reveal.is-in:hover,
+  .pf-outcome:hover {
+    transform: translateY(-6px);
+    border-color: rgba(241, 90, 38, 0.5);
+    background: rgba(255, 255, 255, 0.035);
+  }
+  .pf-outcome:hover .pf-outcome-media img {
+    transform: scale(1.035);
+  }
+}
+.pf-outcomes.hn-light .pf-outcome {
+  border-color: var(--hn-line);
+  background: var(--hn-mist);
+}
+.pf-outcomes.hn-light .pf-outcome-shift {
+  color: var(--hn-muted);
+}
+.pf-outcomes.hn-light .pf-outcome-shift span:last-child {
+  color: var(--hn-ink);
+}
+@media (max-width: 991.98px) {
+  .pf-outcome-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 22px;
+  }
+  /* the third card on its own row, the same width as the others */
+  .pf-outcome:nth-child(3):last-child {
+    grid-column: 1 / -1;
+    max-width: calc(50% - 10px);
+  }
+}
+@media (max-width: 767.98px) {
+  .pf-outcome-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+  .pf-outcome:nth-child(3):last-child {
+    max-width: none;
+  }
+  .pf-outcome {
+    padding: 16px 16px 24px;
+  }
+}
+
+/* ============================================================
+   * Is it the right fit? (.pf-fit) — best-fit card + alternatives
+   ============================================================ */
+.pf-fit-layout {
+  display: grid;
+  grid-template-columns: minmax(300px, 0.78fr) minmax(0, 1.6fr);
+  gap: 56px;
+  align-items: start;
+  margin-top: 30px;
+}
+.pf-fit-label {
+  display: block;
+  color: var(--hn-orange);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.pf-fit-best {
+  position: relative;
+  padding: 38px 32px 34px;
+  overflow: hidden;
+  border: 1px solid var(--hn-line);
+  border-radius: 16px;
+  background: #fbfcfc;
+}
+.pf-fit-best::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 5px;
+  background: var(--hn-orange);
+}
+.pf-fit-best h3 {
+  margin: 12px 0 24px;
+  font: 700 clamp(26px, 2.6vw, 34px) / 1.12 var(--hn-head);
+  letter-spacing: -0.03em;
+}
+.pf-fit-best ul {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 24px 0 0;
+  border-top: 1px solid var(--hn-line);
+  list-style: none;
+}
+.pf-fit-best li {
+  display: grid;
+  grid-template-columns: 20px 1fr;
+  gap: 12px;
+  font-size: 17px;
+  line-height: 1.5;
+}
+.pf-fit-tick {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  border-radius: 50%;
+  background: var(--hn-orange);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+}
+.hn-page .pf-fit-alt-label {
+  margin: 0 0 18px;
+  color: var(--hn-muted);
+}
+.pf-fit-list {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--hn-line);
+  list-style: none;
+}
+.pf-fit-row {
+  display: grid;
+  /* fixed columns (not max-content): each row is its own grid, and the
+     same widths keep the names, lines and links lined up row to row */
+  grid-template-columns: 40px 180px minmax(0, 1fr) 176px;
+  align-items: center;
+  gap: 18px;
+  min-height: 92px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--hn-line);
+}
+.pf-fit-num {
+  color: var(--hn-orange);
+  font: 800 14px var(--hn-head);
+}
+.pf-fit-row h3 {
+  margin: 0;
+  font: 700 clamp(21px, 2vw, 25px) / 1.2 var(--hn-head);
+  letter-spacing: -0.025em;
+}
+.pf-fit-row p {
+  margin: 0;
+  color: var(--hn-muted);
+  font-size: 16px;
+  line-height: 1.5;
+}
+.hn-page .pf-fit-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--hn-orange);
+  font-weight: 800;
+  justify-self: end;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: gap 0.25s var(--hn-ease);
+}
+.hn-page .pf-fit-link:hover {
+  gap: 16px;
+  color: var(--hn-orange);
+}
+/* the same on a dark band */
+.pf-fit.hn-dark .pf-fit-best {
+  border-color: var(--hn-line-dark);
+  background: rgba(255, 255, 255, 0.03);
+}
+.pf-fit.hn-dark .pf-fit-best ul,
+.pf-fit.hn-dark .pf-fit-list,
+.pf-fit.hn-dark .pf-fit-row {
+  border-color: var(--hn-line-dark);
+}
+.pf-fit.hn-dark .pf-fit-alt-label,
+.pf-fit.hn-dark .pf-fit-row p {
+  color: var(--hn-on-dark);
+}
+@media (max-width: 1199.98px) {
+  .pf-fit-row {
+    grid-template-columns: 36px 160px minmax(0, 1fr) 170px;
+  }
+}
+@media (max-width: 991.98px) {
+  .pf-fit-layout {
+    grid-template-columns: 1fr;
+    gap: 36px;
+    margin-top: 22px;
+  }
+  .pf-fit-best {
+    max-width: 620px;
+  }
+}
+@media (max-width: 767.98px) {
+  .pf-fit-best {
+    padding: 32px 22px 26px;
+  }
+  .pf-fit-row {
+    grid-template-columns: 32px 1fr;
+    gap: 6px 12px;
+    padding: 18px 0;
+  }
+  .pf-fit-row p,
+  .pf-fit-link {
+    grid-column: 2;
+  }
+  .hn-page .pf-fit-link {
+    justify-self: start;
+    margin-top: 4px;
+  }
+}
+
+/* readers who ask for less motion: everything shows at once, nothing slides */
+@media (prefers-reduced-motion: reduce) {
+  .pf-cloud,
+  .pf-cloud img,
+  .pf-cloud p,
+  .pf-cloud.is-active p,
+  .pf-cloud h3,
+  .pf-cloud.is-active h3,
+  .pf-cloud-label,
+  .pf-cloud.is-active .pf-cloud-label,
+  .pf-cloud-content,
+  .pf-cloud::before,
+  .pf-outcome,
+  .pf-outcome-media img,
+  .hn-js .pf-value-grid::after,
+  .hn-js .pf-value-item {
+    transition: none;
+  }
+  .hn-js .pf-value-grid::after {
+    transform: none;
+  }
+  .hn-js .pf-value-item {
+    opacity: 1;
+    transform: none;
+  }
+}

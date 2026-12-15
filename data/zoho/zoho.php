@@ -20,14 +20,23 @@
      faq       -> the site's FAQ             (includes/components/faq.php)
      contact   -> home-new enquiry band      (includes/sections/home-new/contact.php)
 
-   Left out, as the site has no section like them: the design's
-   "Business outcomes" and "Honest comparison".
+     outcomes  -> platform outcome cards     (includes/sections/platform/outcomes.php):
+                  the design's "Business outcomes"
+     fit       -> platform "right fit"       (includes/sections/platform/fit.php):
+                  the design's "Honest comparison"
+   The last two were left out at first (the site had no section like
+   them); they are now the platform sections, shared with the Salesforce
+   page, so every section of the design is here.
+   ( Left out, as the site has no section like them: the design's
+   "Business outcomes" and "Honest comparison". )
    ============================================================ */
 return [
     // * false until the page is approved: it is then shown only at the test
     //   address /zoho-test/ (noindex), and /zoho-implementation/ answers 404.
     //   Set true at launch, and turn the Zoho links back on (see zoho-test.php)
-    'live' => false,
+    // 'live' => false,
+    // live since 15 Dec 2026 (the test address /zoho-test/ is gone)
+    'live' => true,
 
     // * Hero (the CRM hero: home-new's hero with a photo)
     'hero' => [
@@ -36,7 +45,7 @@ return [
         'title_a'      => 'Zoho Built to Connect',
         'title_b'      => 'Your Entire ',
         'title_accent' => 'Operation',
-        'lead'         => 'We configure Zoho CRM, Zoho One, Books and Creator around your real workflows, so sales, finance and operations run as one.',
+        'lead'         => 'We configure Zoho CRM, Zoho One, Books, and Creator around your real workflows—so sales, finance, and ops run as one.',
         'cta'          => 'Book a Zoho Scoping Call',
         'cta_2'        => 'Explore Zoho Services',
         'cta_2_href'   => '#services',
@@ -116,11 +125,11 @@ return [
             'more_label' => 'more apps',
         ],
         'apps'    => [
-            ['CRM', 'Zoho CRM', 'Pipeline management, lead scoring and automated sales workflows.'],
-            ['BKS', 'Zoho Books', 'Automated invoicing, tax compliance and real-time cashflow tracking.'],
-            ['CRT', 'Zoho Creator', 'Custom low-code portals, field apps and internal business tools.'],
+            ['CRM', 'Zoho CRM', 'Pipeline management, lead scoring, and automated sales workflows.'],
+            ['BKS', 'Zoho Books', 'Automated invoicing, tax compliance, and real-time cashflow tracking.'],
+            ['CRT', 'Zoho Creator', 'Custom low-code portals, field apps, and internal business tools.'],
             ['DSK', 'Zoho Desk', 'Omnichannel customer support ticketing with SLA automation.'],
-            ['CMP', 'Zoho Campaigns', 'Targeted email journeys, audience segmentation and ROI tracking.'],
+            ['CMP', 'Zoho Campaigns', 'Targeted email journeys, audience segmentation, and ROI tracking.'],
         ],
         // dark, as in the design: what we do (light), this (dark), our process (light)
         'theme'   => 'dark',
@@ -134,19 +143,75 @@ return [
         // (design: "…moves from left to right"; the route here runs down the page)
         'intro'   => 'Follow the orange route. Each Zoho milestone comes into focus as your rollout moves forward.',
         'steps'   => [
-            ['Discovery', 'Audit workflows, teams and Zoho scope.'],
-            ['Configure', 'Set up CRM modules, rules and Deluge flows.'],
-            ['Migrate', 'Clean, deduplicate and import legacy data.'],
-            ['Integrate', 'Connect Books, Desk and third-party APIs.'],
+            ['Discovery', 'Audit workflows, teams, and Zoho scope.'],
+            ['Configure', 'Set up CRM modules, rules, and Deluge flows.'],
+            ['Migrate', 'Clean, deduplicate, and import legacy data.'],
+            ['Integrate', 'Connect Books, Desk, and third-party APIs.'],
             ['Train & Launch', 'Hands-on onboarding and a smooth go-live.'],
-            ['Support', 'Ongoing tuning, reporting and growth.'],
+            ['Support', 'Ongoing tuning, reporting, and growth.'],
         ],
         // light: the bands alternate (what we do dark, this light, FAQ dark)
         // 'theme'   => 'light',
         // dark: the bands alternate (what we do light, this dark, FAQ light)
         // 'theme'   => 'dark',
         // light: the bands alternate (ecosystem dark, this light, FAQ dark)
+        // (now: ecosystem dark, this light, business outcomes dark)
         'theme'   => 'light',
+    ],
+
+    // * Business outcomes -> platform outcome cards (the design's wording;
+    //   its "Support tickets…" title is in Title Case as the other two).
+    //   Pictures: the design's outcome-1/2/3.png, once added to
+    //   assets/images/pages/zoho/outcomes/ (1200 × 900 + -800 copies); until
+    //   then the cards show without one
+    'outcomes' => [
+        'id'      => 'outcomes',
+        'eyebrow' => 'Business outcomes',
+        'title'   => 'What Changes',
+        'accent'  => 'with Zoho.',
+        'items'   => [
+            ['title' => 'Leads in One Place', 'from' => 'Spreadsheets', 'to' => 'Unified CRM',
+             'image' => 'pages/zoho/outcomes/leads.webp',
+             'alt'   => 'Team reviewing leads and sales reporting in one system'],
+            ['title' => 'Automated Invoicing', 'from' => 'Manual billing', 'to' => 'Auto-triggered',
+             'image' => 'pages/zoho/outcomes/invoicing.webp',
+             'alt'   => 'Professional working with automated invoicing software'],
+            ['title' => 'Support Tickets Routed to the Right Person', 'from' => 'Shared inbox', 'to' => 'Smart routing',
+             'image' => 'pages/zoho/outcomes/support.webp',
+             'alt'   => 'Support workspace routing customer tickets across connected screens'],
+        ],
+        // dark: our process (light), this (dark), right fit (light)
+        'theme'   => 'dark',
+    ],
+
+    // * Honest comparison -> platform "right fit"
+    'fit' => [
+        'id'        => 'comparison',
+        'eyebrow'   => 'Honest comparison',
+        'title'     => 'Is Zoho',
+        'accent'    => 'the Right Fit?',
+        'intro'     => 'We build on all of them—so we will tell you plainly.',
+        'best'      => [
+            'label'  => 'Best fit',
+            'title'  => 'Choose Zoho',
+            'points' => [
+                'All-in-one connected suite',
+                'Fast setup, lower licence cost',
+                'Flexible workflows without bloat',
+            ],
+        ],
+        'alt_label' => 'Or consider an alternative',
+        // no 'page': the link opens the enquiry form, as in the design.
+        // Salesforce links to its own page (live since 15 Dec 2026); the others go to the enquiry form
+        'alternatives' => [
+            // ['name' => 'Salesforce', 'text' => 'Complex enterprise sales and governance.', 'link' => 'Explore Salesforce'],
+            ['name' => 'Salesforce', 'text' => 'Complex enterprise sales and governance.', 'link' => 'Explore Salesforce', 'page' => 'salesforce-implementation'],
+            ['name' => 'Odoo', 'text' => 'Heavy inventory, manufacturing and full ERP.', 'link' => 'Explore Odoo'],
+            ['name' => 'AppSheet', 'text' => 'Quick internal apps built around Google Sheets.', 'link' => 'Explore AppSheet'],
+            ['name' => 'Custom Software', 'text' => 'Proprietary products and unique workflows.', 'link' => 'Explore Custom'],
+        ],
+        // light: business outcomes (dark), this (light), FAQ (dark)
+        'theme'     => 'light',
     ],
 
     // * Overview -> home-new overview (includes/sections/home-new/overview.php):
@@ -177,11 +242,11 @@ return [
         'eyebrow' => 'Why Zoho',                  // the design's label above the heading
         'title'   => 'One Ecosystem Built',
         'accent'  => 'to Grow with You.',
-        'text'    => 'Zoho gives growing businesses the breadth of an enterprise suite without the complexity, lock-in or bloated licence fees.',
+        'text'    => 'Zoho gives growing businesses the breadth of an enterprise suite without the complexity, lock-in, or bloated licence fees.',
         'pillars' => [
-            ['Connected Apps', 'Run sales, finance, support and operations on one unified data model, so every team works from the same source of truth.'],
-            ['Flexible to Customise', 'Adapt modules, approvals, portals and Deluge automations around your exact workflows instead of forcing rigid templates.'],
-            ['Scales with the Business', 'Start with the core apps you need today and switch on new tools, regions and permissions as headcount grows.'],
+            ['Connected Apps', 'Run sales, finance, support, and operations on one unified data model—so every team works from the same source of truth.', 'CRM · Books · Desk · Inventory'],
+            ['Flexible to Customise', 'Adapt modules, approvals, portals, and Deluge automations around your exact workflows instead of forcing rigid templates.', 'Custom Modules · Workflows · Deluge'],
+            ['Scales with the Business', 'Start with the core apps you need today and activate new tools, regions, and permissions seamlessly as headcount grows.', 'Modular · Multi-Team · Enterprise Ready'],
         ],
         // light, so the bands alternate: … our process (dark), this (light), FAQ (dark)
         // 'theme'   => 'light',
@@ -197,13 +262,13 @@ return [
     'faq' => [
         'eyebrow' => 'FAQ',
         'title'   => 'Common Questions About Zoho',
-        'lead'    => 'Straight answers on timelines, data migration, licensing and ongoing support.',
+        'lead'    => 'Straight answers on timelines, data migration, licensing, and ongoing support.',
         'items'   => [
-            ['question' => 'How Long Does a Zoho Implementation Take?', 'answer' => 'Most core Zoho CRM or Zoho One rollouts go live in 4 to 8 weeks, depending on data cleanup, custom workflows and third-party integrations.'],
-            ['question' => 'Can You Migrate Our Data from Spreadsheets or Another CRM?', 'answer' => 'Yes. We clean, map, deduplicate, test and migrate records from spreadsheets and existing CRM platforms while preserving the relationships your team relies on.'],
+            ['question' => 'How Long Does a Zoho Implementation Take?', 'answer' => 'Most core Zoho CRM or Zoho One rollouts go live in 4 to 8 weeks, depending on data cleanup, custom workflows, and third-party integrations.'],
+            ['question' => 'Can You Migrate Our Data from Spreadsheets or Another CRM?', 'answer' => 'Yes. We clean, map, deduplicate, test, and migrate records from spreadsheets and existing CRM platforms while preserving the relationships your team relies on.'],
             ['question' => 'Do We Need Zoho One, or Can We Start with Zoho CRM?', 'answer' => 'You can start with Zoho CRM and add other apps as the business grows. Zoho One is useful when multiple teams need a broader connected suite from the beginning.'],
-            ['question' => 'Can Zoho Integrate with Xero, Shopify or Our Existing Tools?', 'answer' => 'Yes. We use native connectors, Zoho Flow, APIs and custom middleware to connect Zoho with platforms such as Xero, Shopify, websites and internal systems.'],
-            ['question' => 'Do You Offer Ongoing Support After Launch?', 'answer' => 'Yes. We provide team training, documentation, issue resolution, workflow improvements, reporting support and ongoing optimisation after launch.'],
+            ['question' => 'Can Zoho Integrate with Xero, Shopify, or Our Existing Tools?', 'answer' => 'Yes. We use native connectors, Zoho Flow, APIs, and custom middleware to connect Zoho with platforms such as Xero, Shopify, websites, and internal systems.'],
+            ['question' => 'What Happens After Launch—Do You Offer Ongoing Support?', 'answer' => 'Yes. We provide team training, documentation, issue resolution, workflow improvements, reporting support, and ongoing optimisation after launch.'],
         ],
     ],
 
@@ -212,7 +277,7 @@ return [
         'eyebrow'      => 'Get started',
         'title'        => 'Ready to Get More',
         'accent'       => 'Out of Zoho?',
-        'text'         => 'Tell us what you are looking to build, fix or connect. Our team will respond within one business day.',
+        'text'         => 'Tell us what you are looking to build, fix, or connect. Our team will respond within one business day.',
         'notes'        => ['30-minute discovery call, no obligation', 'Honest platform and scope recommendation', 'Clear timeline and practical roadmap'],
         'interest'     => 'Zoho implementation',
         'page_context' => 'Zoho implementation page',

@@ -12,7 +12,8 @@
          'title'   => 'One Ecosystem Built',     // plain part of the heading
          'accent'  => 'to Grow with You.',       // orange part
          'text'    => '…',
-         'pillars' => [ ['Title', 'Text'], … ],
+         'pillars' => [ ['Title', 'Text'], … ],   // or ['Title', 'Text', 'Tag · Tag'] (Zoho):
+                                                 // a small pill under the text
          'theme'   => 'light',                   // 'dark' (default) or 'light', so the
                                                  // page's bands keep alternating
      ];
@@ -53,12 +54,16 @@ $hnYears = str_pad((string) max(1, (int) date('Y') - 2017), 2, '0', STR_PAD_LEFT
             <h2 id="hn-about-title"><?= $e($hnA['title']) ?> <span class="hn-accent"><?= $e($hnA['accent']) ?></span></h2>
             <p><?= $e($hnA['text']) ?></p>
             <div class="hn-pillars">
-                <?php foreach ($hnA['pillars'] as [$hnStrong, $hnText]): ?>
-                <div class="hn-pillar"><strong><?= $e($hnStrong) ?></strong><span><?= $e($hnText) ?></span></div>
+                <?php /* <?php foreach ($hnA['pillars'] as [$hnStrong, $hnText]): ?>
+                <div class="hn-pillar"><strong><?= $e($hnStrong) ?></strong><span><?= $e($hnText) ?></span></div> */ ?>
+                <?php // a tag line wraps only after a "·", never inside an item ("Enterprise Ready"):
+                      // each item with its dot is one unbreakable span ?>
+                <?php foreach ($hnA['pillars'] as $hnPillar): [$hnStrong, $hnText] = $hnPillar; ?>
+                <div class="hn-pillar"><strong><?= $e($hnStrong) ?></strong><span><?= $e($hnText) ?></span><?php if (!empty($hnPillar[2])): ?><em class="hn-pillar-tag"><?php $hnTags = explode(' · ', $hnPillar[2]); foreach ($hnTags as $hnTi => $hnTag): ?><span><?= $e($hnTag) ?><?= $hnTi < count($hnTags) - 1 ? ' ·' : '' ?></span> <?php endforeach; ?></em><?php endif; ?></div>
                 <?php endforeach; ?>
             </div>
         </div>
     </div>
 </section>
 <?php endif; ?>
-<?php unset($hnA, $hnYears, $hnStrong, $hnText); ?>
+<?php unset($hnA, $hnYears, $hnStrong, $hnText, $hnPillar, $hnTags, $hnTi, $hnTag); ?>

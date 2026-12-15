@@ -2,7 +2,9 @@
 /* * CRM — Salesforce / Zoho CRM cards (no other page has this section).
    Heading uses home-new's .hn-section-head. Each button jumps to the
    enquiry form and notes the platform in the lead's "interest" (crm.js);
-   there are no separate platform pages yet. */
+   there are no separate platform pages yet.
+   (Now: a card with a 'page' in data/crm/crm.php links to that page;
+   Salesforce and Zoho both do, since 15 Dec 2026.) */
 $crmP = $crm['platforms'];
 /* line icons for the points (24×24, drawn in the text colour: orange in CSS).
    Replaced the text symbols ↗ ⚙ ◇ ϟ ▣ ✣ (tester: they did not match the points). */

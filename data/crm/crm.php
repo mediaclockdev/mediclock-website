@@ -61,6 +61,7 @@ return [
                 'points'  => [['workflow', 'Complex sales workflows'], ['plug', 'Advanced integrations'], ['chart', 'Reporting and scalability']],
                 'cta'     => 'Explore Salesforce',
                 'value'   => 'CRM implementation - Salesforce',
+                'page'    => 'salesforce-implementation', // its own page now (/salesforce-implementation/)
             ],
             [
                 'id'      => 'zoho',
@@ -75,6 +76,7 @@ return [
                 'value'   => 'CRM implementation - Zoho CRM',
                 // off until the Zoho page is approved (it is on test at /zoho-test/)
                 // 'page'    => 'zoho-implementation', // its own page now (/zoho-implementation/)
+                'page'    => 'zoho-implementation', // its own page now (/zoho-implementation/)
             ],
         ],
     ],

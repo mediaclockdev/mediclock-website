@@ -13,7 +13,8 @@
          'title'   => 'Zoho Configured Around',   // plain part of the heading
          'accent'  => 'How Your Business Runs.',  // orange part
          'text'    => '…',
-         'points'  => ['…', '…', '…'],
+         'points'  => ['…', '…', '…'],              // or [['Title', 'Text'], …]:
+                                                    // a short bold title above each
          'image'   => 'pages/…/overview.webp',     // 1200 × 900
          'image_sm'=> 'pages/…/overview-800.webp', // 800 × 600 (optional)
          'alt'     => '…',
@@ -30,7 +31,12 @@ $hnO = ($hn_overview ?? []) + ['id' => 'overview', 'eyebrow' => 'Overview', 'poi
             <p><?= $e($hnO['text']) ?></p>
             <ol class="hn-overview-points">
                 <?php foreach ($hnO['points'] as $hnI => $hnPoint): ?>
+                <?php /* <li><b><?= sprintf('%02d', $hnI + 1) ?></b><span><?= $e($hnPoint) ?></span></li> */ ?>
+                <?php if (is_array($hnPoint)): // [title, text] (Salesforce page) ?>
+                <li><b><?= sprintf('%02d', $hnI + 1) ?></b><span><strong><?= $e($hnPoint[0]) ?></strong><?= $e($hnPoint[1]) ?></span></li>
+                <?php else: ?>
                 <li><b><?= sprintf('%02d', $hnI + 1) ?></b><span><?= $e($hnPoint) ?></span></li>
+                <?php endif; ?>
                 <?php endforeach; ?>
             </ol>
         </div>

@@ -29,11 +29,13 @@ return [
         ['SEO Packages',              'package'],
         ['Business Digitisation',     'business-digitisation'],
     ],
-    // CRM work has its own group; the Zoho CRM and Salesforce pages go here
-    // once they exist, e.g. ['Zoho CRM', 'zoho-crm'], ['Salesforce', 'salesforce']
+    // CRM work has its own group, with the Zoho and Salesforce pages
     'CRM & Integration' => [
         ['CRM Implementation',        'crm-implementation'],
         // off until the Zoho page is approved (it is on test at /zoho-test/)
         // ['Zoho Implementation',       'zoho-implementation'],
+        // live since 15 Dec 2026
+        ['Zoho Implementation',       'zoho-implementation'],
+        ['Salesforce Implementation', 'salesforce-implementation'],
     ],
 ];

@@ -4,7 +4,9 @@
    Built from the "zoho" design, using only sections the site already
    has (no new design): the CRM page's hero and tools strip, home-new's
    overview, "What we do", Zoho ecosystem, "Our process", about band and
-   enquiry band, and the site's shared FAQ. Linked from the Services menu (CRM & Integration)
+   enquiry band, and the site's shared FAQ. The design's "Business outcomes"
+   and "Honest comparison" are the platform sections
+   (includes/sections/platform/, shared with the Salesforce page). Linked from the Services menu (CRM & Integration)
    and from the Zoho card on /crm-implementation/.
 
    The site header and footer are the shared ones.
@@ -28,7 +30,9 @@ $page_og_title    = 'Zoho Implementation & Customisation | Media Clock';
 $page_og_desc     = $page_description;
 $page_og_image    = 'https://mediaclock.com.au/assets/images/pages/zoho/hero.webp';
 $page_og_type     = 'website';
-$page_css         = ['home-new', 'crm'];   // crm.css: the hero's tint and the tools strip
+// $page_css         = ['home-new', 'crm'];   // crm.css: the hero's tint and the tools strip
+// platform.css: the business outcomes and right-fit sections
+$page_css         = ['home-new', 'crm', 'platform'];
 $page_css_late    = ['quote-modal'];       // speed: the popup's styles load after first paint
 $page_css_inline  = true;                  // speed: main + page CSS written into the page (layout/header.php)
 $page_preload_image = [ // speed: hero picture starts loading first (same sizes as the <img>)
@@ -110,8 +114,8 @@ include 'includes/layout/header.php';
     <?php
 // Order as in the design; the bands alternate dark / light: hero + apps
 // strip (dark), overview (light), why Zoho (dark), what we do (light),
-// Zoho ecosystem (dark), our process (light), FAQ (dark), enquiry (light),
-// footer (dark)
+// Zoho ecosystem (dark), our process (light), business outcomes (dark),
+// right fit (light), FAQ (dark), enquiry (light), footer (dark)
 
 // * Hero and the "Zoho apps we work with" strip — the CRM page's, with this page's copy
 $crm = ['hero' => $zoho['hero'], 'tools' => $zoho['tools']];
@@ -138,6 +142,14 @@ include 'includes/sections/home-new/ecosystem.php';
 // * Our process — home-new "Our process"
 $hn_process = $zoho['process'];
 include 'includes/sections/home-new/process.php';
+
+// * Business outcomes — platform outcome cards
+$pf_outcomes = $zoho['outcomes'];
+include 'includes/sections/platform/outcomes.php';
+
+// * Honest comparison — platform "right fit"
+$pf_fit = $zoho['fit'];
+include 'includes/sections/platform/fit.php';
 
 // Why Zoho was here, after the process; it is now above "What we do"
 // // * Why Zoho — home-new about band
