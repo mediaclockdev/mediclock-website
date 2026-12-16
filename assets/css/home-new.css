@@ -589,6 +589,57 @@
   height: 38px;
   background: rgba(255, 255, 255, 0.17);
 }
+/* each label on one line on wider screens, like the design */
+@media (min-width: 992px) {
+  .hn-proof > div {
+    white-space: nowrap;
+  }
+  /* one size for all three figures and all three labels, a touch smaller
+     than before so the row (now with the Google 'G' and stars) fits the
+     620px text column on one line */
+  .hn-proof {
+    gap: 20px;
+    font-size: 15px;
+  }
+  .hn-proof strong {
+    font-size: 26px;
+  }
+}
+/* phones: the three don't fit in a row, so "Built to Scale" drops to its
+   own line under the first two (its divider hidden) */
+@media (max-width: 575.98px) {
+  .hn-proof {
+    flex-wrap: wrap;
+    row-gap: 18px;
+  }
+  .hn-proof > .hn-proof-line:nth-of-type(2) {
+    display: none;
+  }
+  .hn-proof > div:last-child {
+    flex-basis: 100%;
+  }
+}
+/* Google rating: the 'G', then "4.9 ★★★★★" over "from 200+ reviews" */
+/* same sizes as the other two (figure and label): only the 'G' and the
+   stars are added */
+.hn-proof-google {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.hn-proof-g {
+  flex: none;
+}
+.hn-proof .hn-proof-google strong {
+  display: flex;
+  align-items: center;
+  gap: 0.3em;
+}
+.hn-proof-stars {
+  color: #fbbc05;
+  font-size: 0.7em;
+  letter-spacing: 1px;
+}
 
 /* ============================================================
    * Client logos — a dark band at the foot of the hero, logos sliding

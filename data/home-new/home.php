@@ -104,9 +104,11 @@ return [
         /* the same claim as the ad pages' "★★★★★ Google reviews" note
            (data/landing/common.php); every review quoted there is 5 stars */
         // ['5★', 'Google reviews'],
-        ['★★★★★', 'Google reviews'],
-        // ['End-to-end', 'strategy to launch'],
-        ['End-to-End', 'strategy to launch'],
+        // ['★★★★★', 'Google reviews'],
+        // ['End-to-End', 'strategy to launch'],
+        /* a third entry 'google' shows the Google 'G' and gold stars after the figure */
+        ['4.9', 'from 200+ reviews', 'google'],
+        ['Built to Scale', 'technology that grows with you'],
     ],
 
     /* * Client logos : the band under the hero, sliding past (the same list

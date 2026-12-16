@@ -26,7 +26,8 @@ return [
     ],
     'Marketing & Growth' => [
         ['Digital Marketing',         'digital-marketing'],
-        ['SEO Packages',              'package'],
+        // ['SEO Packages',              'package'],
+        ['SEO Packages',              'seo-package'], // moved from /package/ (16 Dec 2026)
         ['Business Digitisation',     'business-digitisation'],
     ],
     // CRM work has its own group, with the Zoho and Salesforce pages

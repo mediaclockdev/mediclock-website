@@ -75,9 +75,10 @@
     <lastmod>2026-12-15</lastmod>
     <priority>0.8</priority>
   </url>
+  <!-- moved from /package/ (16 Dec 2026; /package/ is gone, no redirect) -->
   <url>
-    <loc>https://mediaclock.com.au/package/</loc>
-    <lastmod>2026-10-26</lastmod>
+    <loc>https://mediaclock.com.au/seo-package/</loc>
+    <lastmod>2026-12-16</lastmod>
     <priority>0.6</priority>
   </url>
 
