@@ -28,7 +28,8 @@ $page_description = 'Zoho implementation, customisation, data migration and inte
 $page_canonical   = 'https://mediaclock.com.au/zoho-implementation/';
 $page_og_title    = 'Zoho Implementation & Customisation | Media Clock';
 $page_og_desc     = $page_description;
-$page_og_image    = 'https://mediaclock.com.au/assets/images/pages/zoho/hero.webp';
+// $page_og_image    = 'https://mediaclock.com.au/assets/images/pages/zoho/hero.webp';
+$page_og_image    = 'https://mediaclock.com.au/assets/images/pages/zoho/hero-desk.webp';
 $page_og_type     = 'website';
 // $page_css         = ['home-new', 'crm'];   // crm.css: the hero's tint and the tools strip
 // platform.css: the business outcomes and right-fit sections

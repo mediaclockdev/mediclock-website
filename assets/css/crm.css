@@ -24,7 +24,10 @@
    right of a wide photo, and the banner is taller than the photo's shape,
    so the sides are cropped; anchor it right to keep the whole laptop
    (the left is plain dark wall under the text) */
-.hn-page.salesforce-page .crm-hero {
+/* .hn-page.salesforce-page .crm-hero { */
+/* 17 Dec: the new Zoho banner is the same kind of photo (laptop on the
+   right, plain dark wall on the left), so it is anchored the same way */
+.hn-page:is(.salesforce-page, .zoho-page) .crm-hero {
   --hn-hero-pos: right center;
 }
 /* the copy reaches the monitors in the photo: a stronger tint behind it
@@ -432,8 +435,12 @@ html:not(.hn-js) .crm-deliver-item::after {
   /* the Zoho photo's presenter stands just left of centre (the CRM
      photo's person is on the right), so 78% showed only her hand and the
      screen: centre the narrow slice on her instead */
-  .hn-page.zoho-page .crm-hero {
+  /* .hn-page.zoho-page .crm-hero {
     --hn-hero-pos: 42% center;
+  } */
+  /* the new picture (17 Dec): the laptop, at about 72% across the photo */
+  .hn-page.zoho-page .crm-hero {
+    --hn-hero-pos: 74% center;
   }
   /* the Salesforce photo: the man in the middle (78% cut his face in half
      at the left edge), with the women either side partly in view */

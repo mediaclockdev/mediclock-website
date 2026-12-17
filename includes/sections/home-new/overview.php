@@ -40,12 +40,22 @@ $hnO = ($hn_overview ?? []) + ['id' => 'overview', 'eyebrow' => 'Overview', 'poi
                 <?php endforeach; ?>
             </ol>
         </div>
-        <figure class="hn-overview-media hn-reveal hn-delay-1">
+        <?php /* <figure class="hn-overview-media hn-reveal hn-delay-1">
             <img src="<?= $e(img_src($hnO['image'])) ?>"
                 <?php if (!empty($hnO['image_sm'])): ?>srcset="<?= $e(img_src($hnO['image_sm'])) ?> 800w, <?= $e(img_src($hnO['image'])) ?> 1200w"
                 sizes="(max-width: 991.98px) calc(100vw - 28px), 560px"<?php endif; ?>
                 alt="<?= $e($hnO['alt']) ?>" width="1200" height="900" loading="lazy" decoding="async">
+        </figure> */ ?>
+        <?php /* 17 Dec: optional 'size' => [w, h], 'size_sm' => w for a picture
+                 that is not 1200 × 900 / 800 wide (the Salesforce portrait photo) */
+        $hnSize = $hnO['size'] ?? [1200, 900];
+        $hnSmW  = $hnO['size_sm'] ?? 800; ?>
+        <figure class="hn-overview-media hn-reveal hn-delay-1">
+            <img src="<?= $e(img_src($hnO['image'])) ?>"
+                <?php if (!empty($hnO['image_sm'])): ?>srcset="<?= $e(img_src($hnO['image_sm'])) ?> <?= (int) $hnSmW ?>w, <?= $e(img_src($hnO['image'])) ?> <?= (int) $hnSize[0] ?>w"
+                sizes="(max-width: 991.98px) calc(100vw - 28px), 560px"<?php endif; ?>
+                alt="<?= $e($hnO['alt']) ?>" width="<?= (int) $hnSize[0] ?>" height="<?= (int) $hnSize[1] ?>" loading="lazy" decoding="async">
         </figure>
     </div>
 </section>
-<?php unset($hnO, $hnI, $hnPoint); ?>
+<?php unset($hnO, $hnI, $hnPoint, $hnSize, $hnSmW); ?>

@@ -76,8 +76,13 @@ return [
             ['Connected Service Workflows', 'Case routing, SLAs, and unified customer history for faster, cleaner resolution.'],
             ['Architected for Long-Term Scale', 'Clean data models and governance designed to evolve without technical debt.'],
         ],
-        'image'    => 'pages/salesforce/overview.webp',      // 1200 × 900
-        'image_sm' => 'pages/salesforce/overview-800.webp',  // 800 × 600
+        // 17 Dec: the design's portrait team photo, so all three people show
+        // 'image'    => 'pages/salesforce/overview.webp',      // 1200 × 900
+        // 'image_sm' => 'pages/salesforce/overview-800.webp',  // 800 × 600
+        'image'    => 'pages/salesforce/overview-team.webp',      // 1000 × 1250
+        'image_sm' => 'pages/salesforce/overview-team-700.webp',  // 700 × 875
+        'size'     => [1000, 1250],
+        'size_sm'  => 700,
         'alt'      => 'Business group reviewing a CRM workflow on a laptop',   // the design's alt text
         'theme'    => 'light',
     ],

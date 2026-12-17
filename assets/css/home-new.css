@@ -3311,9 +3311,9 @@ img.hn-avatar {
   }
   /* the tall column shows about half the photo's width: framed on the man
      and the woman on the right, rather than cutting both women in half */
-  .hn-page.salesforce-page .hn-overview-media img {
+  /* .hn-page.salesforce-page .hn-overview-media img {
     object-position: 88% center;
-  }
+  } (17 Dec: the portrait photo below shows all three people) */
   /* custom software page: its overview picture is the Zoho one for now
      (a stand-in), so the same framing on the presenter */
   .hn-page.cs-page .hn-overview-media img {
@@ -3413,4 +3413,34 @@ img.hn-avatar {
 .hn-page.cs-page .hn-work--mist .hn-work-more:not(:hover) {
   background: #c7410f;
   border-color: #c7410f;
+}
+
+/* * Salesforce overview picture (17 Dec), set as in the design: the
+   portrait team photo in a slightly tall frame with an orange line on top
+   and smaller rounded corners, centred beside the text (it was stretched
+   to the text's height with a landscape photo). */
+.hn-page.salesforce-page .hn-overview-media {
+  aspect-ratio: 503 / 565;
+  border-radius: 12px;
+  border-top: 5px solid var(--hn-orange);
+  background: #e8ecee;
+  box-shadow: 0 18px 45px rgba(25, 43, 51, 0.09);
+}
+.hn-page.salesforce-page .hn-overview-media img {
+  object-position: center;
+}
+@media (min-width: 992px) {
+  .hn-page.salesforce-page .hn-overview-grid {
+    align-items: center;
+  }
+  .hn-page.salesforce-page .hn-overview-media {
+    aspect-ratio: 503 / 565;
+    height: auto;
+  }
+}
+@media (max-width: 991.98px) {
+  .hn-page.salesforce-page .hn-overview-media {
+    width: 100%;
+    max-width: 560px;
+  }
 }

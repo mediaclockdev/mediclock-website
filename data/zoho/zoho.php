@@ -49,8 +49,11 @@ return [
         'cta'          => 'Book a Zoho Scoping Call',
         'cta_2'        => 'Explore Zoho Services',
         'cta_2_href'   => '#services',
-        'image'        => 'pages/zoho/hero.webp',      // 1920 × 1080
-        'image_sm'     => 'pages/zoho/hero-960.webp',  // 960 × 540, phones
+        // 17 Dec: new banner picture (the laptop with Zoho on screen)
+        // 'image'        => 'pages/zoho/hero.webp',      // 1920 × 1080
+        // 'image_sm'     => 'pages/zoho/hero-960.webp',  // 960 × 540, phones
+        'image'        => 'pages/zoho/hero-desk.webp',      // 1672 × 941
+        'image_sm'     => 'pages/zoho/hero-desk-960.webp',  // 960 × 540, phones
     ],
 
     // * Tools strip at the foot of the hero: the design's "Zoho apps we work with"
