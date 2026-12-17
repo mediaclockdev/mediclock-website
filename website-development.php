@@ -8,7 +8,8 @@ $page_css         = ['service', 'website-development'];
 include 'includes/layout/header.php';
 
 // * Hero
-$hero_title    = 'Stunning Website Development';
+// was (SEO h1, 17 Dec): $hero_title    = 'Stunning Website Development';
+$hero_title    = 'Professional Website Design and Development Services';
 $hero_sub      = 'Where creativity meets technology';
 $hero_cta      = 'Schedule a call';
 $hero_cta_href = mc_tel();

@@ -15,7 +15,8 @@ $ios_tel_text = mc_tel_text();
 $ios_tick = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
 
 // * Hero — the same proposal-card hero every other service page uses
-$hero_title    = 'iOS App Development Melbourne';
+// was (SEO h1, 17 Dec): $hero_title    = 'iOS App Development Melbourne';
+$hero_title    = 'iOS App Development Services in Melbourne';
 $hero_sub      = 'Custom iPhone and iPad apps, from first idea to App Store.';
 $hero_cta      = 'Schedule a call';
 $hero_cta_href = 'tel:' . $ios_tel;

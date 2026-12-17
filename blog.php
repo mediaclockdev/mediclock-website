@@ -37,7 +37,8 @@ $blogSlug = fn(string $s): string => 'cat-' . strtolower(preg_replace('/[^a-z0-9
 //   "Ideas · Skills · Progress"); give the blog its own by pointing this at
 //   another file in assets/images/.
 // $hero_eyebrow = 'Media Clock Journal'; // off: it sat on the photo's on-screen text; About us has none either
-$hero_title   = 'Ideas Worth Building On';
+// was (SEO h1, 17 Dec): $hero_title   = 'Ideas Worth Building On';
+$hero_title   = 'Technology and Digital Marketing Insights';
 $hero_cta     = '';
 $hero_image   = 'pages/about-us/hero.webp';
 include 'includes/components/hero.php';

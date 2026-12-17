@@ -9,7 +9,8 @@ include 'includes/layout/header.php';
 
 // * Hero : photo + Request For Proposal card, carrying the page h1 — the same
 //   shape Portfolio, Careers and Contact Us use (a statement, not the page name)
-$hero_title = 'Built Around Your Business';
+// was (SEO h1, 17 Dec): $hero_title = 'Built Around Your Business';
+$hero_title = 'About Media Clock – Your Digital Development Partner';
 $hero_cta   = '';
 $hero_image = 'pages/about-us/hero.webp';
 include 'includes/components/hero.php';

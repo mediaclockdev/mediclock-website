@@ -8,7 +8,8 @@ $page_css         = ['service', 'digital-marketing'];
 include 'includes/layout/header.php';
 
 // * Hero
-$hero_title    = 'Digital Marketing Agency';
+// was (SEO h1, 17 Dec): $hero_title    = 'Digital Marketing Agency';
+$hero_title    = 'Digital Marketing Services for Business Growth';
 $hero_sub      = 'Get quality leads, Make more sales';
 $hero_cta      = 'Let’s Start';
 $hero_cta_href = mc_tel();

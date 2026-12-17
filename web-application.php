@@ -8,7 +8,8 @@ $page_css         = ['service', 'web-application'];
 include 'includes/layout/header.php';
 
 // * Hero
-$hero_title = 'Custom Web Application Developers';
+// was (SEO h1, 17 Dec): $hero_title = 'Custom Web Application Developers';
+$hero_title = 'Custom Web Application Development Services';
 $hero_sub   = 'Business Automation and Concept Development';
 $hero_cta   = '';
 $hero_image = 'pages/web-application/hero.webp';

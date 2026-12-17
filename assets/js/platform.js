@@ -78,4 +78,79 @@
       });
     });
   });
+  /* * What we do, roadmap design (services.php) — one service open at a
+     time. A mouse opens one on hover (after a moment, so passing over the
+     list doesn't flick through them); a click or tap opens one anywhere;
+     its title is a button, and the up/down arrow keys move between them.
+     Stacked (tablets, phones), the tapped service is held where it was
+     while the one above closes, then brought fully into view. */
+  document.querySelectorAll("[data-pf-services]").forEach(function (root) {
+    const items = [...root.querySelectorAll(".pf-svc-item")];
+    const panels = [...root.querySelectorAll(".pf-svc-panel")];
+    if (!items.length) return;
+    const hoverWide = matchMedia("(hover: hover) and (min-width: 992px)");
+    const stacked = matchMedia("(max-width: 991.98px)");
+    const still = matchMedia("(prefers-reduced-motion: reduce)");
+    const open = function (index) {
+      items.forEach(function (item, i) {
+        const on = i === index;
+        item.classList.toggle("is-active", on);
+        const btn = item.querySelector(".pf-svc-btn");
+        if (btn) btn.setAttribute("aria-expanded", on ? "true" : "false");
+      });
+      panels.forEach(function (panel, i) {
+        panel.classList.toggle("is-active", i === index);
+      });
+    };
+    let holding = 0;
+    const tap = function (index) {
+      const item = items[index];
+      if (item.classList.contains("is-active")) return;
+      const startTop = item.getBoundingClientRect().top;
+      const until = performance.now() + 560;
+      open(index);
+      cancelAnimationFrame(holding);
+      (function hold() {
+        const drift = item.getBoundingClientRect().top - startTop;
+        if (Math.abs(drift) > 0.5) window.scrollBy({ top: drift, behavior: "instant" });
+        if (performance.now() < until) {
+          holding = requestAnimationFrame(hold);
+          return;
+        }
+        const r = item.getBoundingClientRect();
+        const below = r.bottom - (window.innerHeight - 16);
+        if (below > 0) window.scrollBy({ top: Math.min(below, r.top - 90), behavior: still.matches ? "instant" : "smooth" });
+      })();
+    };
+    let hoverTimer = 0;
+    items.forEach(function (item, index) {
+      const btn = item.querySelector(".pf-svc-btn");
+      item.addEventListener("pointerenter", function (ev) {
+        if (ev.pointerType !== "mouse" || !hoverWide.matches) return;
+        clearTimeout(hoverTimer);
+        hoverTimer = setTimeout(function () {
+          open(index);
+        }, 90);
+      });
+      item.addEventListener("pointerleave", function () {
+        clearTimeout(hoverTimer);
+      });
+      if (!btn) return;
+      btn.addEventListener("click", function () {
+        clearTimeout(hoverTimer);
+        if (stacked.matches) tap(index);
+        else open(index);
+      });
+      btn.addEventListener("keydown", function (ev) {
+        let next = -1;
+        if (ev.key === "ArrowDown") next = (index + 1) % items.length;
+        if (ev.key === "ArrowUp") next = (index - 1 + items.length) % items.length;
+        if (next < 0) return;
+        ev.preventDefault();
+        const nb = items[next].querySelector(".pf-svc-btn");
+        if (nb) nb.focus();
+        if (!stacked.matches) open(next);
+      });
+    });
+  });
 })();

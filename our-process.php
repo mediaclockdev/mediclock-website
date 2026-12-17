@@ -8,7 +8,8 @@ $page_css         = ['service', 'our-process'];
 include 'includes/layout/header.php';
 
 // * Hero
-$hero_title    = 'Transforming Ideas into Reality';
+// was (SEO h1, 17 Dec): $hero_title    = 'Transforming Ideas into Reality';
+$hero_title    = 'Our Digital Development Process';
 $hero_cta      = "Let's Talk";
 $hero_cta_href = mc_tel();
 $hero_image    = 'pages/our-process/hero.webp';

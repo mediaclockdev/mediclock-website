@@ -99,6 +99,7 @@ return [
     // * What we build -> home-new "What we do". The design has no pictures
     //   here; these are the homepage's service pictures that match each one
     'services' => [
+        'ratio'   => '4 / 3',   // What we do frame: these pictures are 16:9 (Zoho and Salesforce use square ones)
         'eyebrow' => 'What we build',
         'title'   => 'Custom Software for Every',
         'accent'  => 'Part of Your Business.',

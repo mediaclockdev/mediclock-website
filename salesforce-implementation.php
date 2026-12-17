@@ -134,9 +134,11 @@ include 'includes/sections/home-new/overview.php';
 $hn_about = $sf['approach'];
 include 'includes/sections/home-new/about.php';
 
-// * What we do — home-new "What we do"
-$hn_services = $sf['services'];
-include 'includes/sections/home-new/services.php';
+// * What we do — the service pages' roadmap design (17 Dec; was home-new "What we do")
+// $hn_services = $sf['services'];
+// include 'includes/sections/home-new/services.php';
+$pf_services = $sf['services'];
+include 'includes/sections/platform/services.php';
 
 // * Salesforce clouds — platform picture panels
 // (was home-new "What we do" a second time; a page uses each section once)

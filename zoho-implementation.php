@@ -40,7 +40,8 @@ $page_preload_image = [ // speed: hero picture starts loading first (same sizes 
     'srcset' => [[$zoho['hero']['image_sm'], 960], [$zoho['hero']['image'], 1920]],
     'sizes'  => '100vw',
 ];
-$page_js          = 'home-new';
+// $page_js          = 'home-new';
+$page_js          = ['home-new', 'platform'];   // platform.js: the What we do list
 $page_fonts       = 'https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap';
 /* speed: tracking tags wait for the first scroll/tap (see layout/header.php), as on the homepage */
 $page_delay_tags  = true;
@@ -131,9 +132,11 @@ include 'includes/sections/home-new/overview.php';
 $hn_about = $zoho['about'];
 include 'includes/sections/home-new/about.php';
 
-// * What we do — home-new "What we do"
-$hn_services = $zoho['services'];
-include 'includes/sections/home-new/services.php';
+// * What we do — the service pages' roadmap design (17 Dec; was home-new "What we do")
+// $hn_services = $zoho['services'];
+// include 'includes/sections/home-new/services.php';
+$pf_services = $zoho['services'];
+include 'includes/sections/platform/services.php';
 
 // * Zoho ecosystem — home-new ecosystem (the design's "Zoho ecosystem")
 $hn_ecosystem = $zoho['ecosystem'];

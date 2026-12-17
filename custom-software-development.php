@@ -125,10 +125,12 @@ include 'includes/sections/home-new/overview.php';
 $pf_value = $cs['why'];
 include 'includes/sections/platform/value.php';
 
-// * What we build — home-new "What we do"
-$hn_services = $cs['services'];
-include 'includes/sections/home-new/services.php';
-unset($hn_services);
+// * What we build — the service pages' roadmap design (17 Dec; was home-new "What we do")
+// $hn_services = $cs['services'];
+// include 'includes/sections/home-new/services.php';
+// unset($hn_services);
+$pf_services = $cs['services'];
+include 'includes/sections/platform/services.php';
 
 // * Our process — home-new "Our process"
 $hn_process = $cs['process'];

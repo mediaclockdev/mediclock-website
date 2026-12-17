@@ -8,7 +8,8 @@ $page_css         = ['service', 'portfolio'];
 include 'includes/layout/header.php';
 
 // * Hero
-$hero_title = 'Our Recent Projects';
+// was (SEO h1, 17 Dec): $hero_title = 'Our Recent Projects';
+$hero_title = 'Our Digital Projects and Development Portfolio';
 $hero_cta   = '';
 $hero_image = 'pages/portfolio/hero.webp';
 include 'includes/components/hero.php';

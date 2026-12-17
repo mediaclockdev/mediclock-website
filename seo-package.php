@@ -10,7 +10,8 @@ $page_css         = 'package';
 include 'includes/layout/header.php';
 
 // * Hero
-$hero_title    = 'SEO packages built around what your website actually needs';
+// was (SEO h1, 17 Dec): $hero_title    = 'SEO packages built around what your website actually needs';
+$hero_title    = 'SEO Packages for Businesses in Australia';
 $hero_sub      = 'Basic to Custom, built for Australian businesses.';
 $hero_cta      = 'Explore SEO Packages';
 $hero_cta_href = '#packages';

@@ -887,3 +887,367 @@
     transform: none;
   }
 }
+
+/* ============================================================
+   * What we do — roadmap design (services.php, 17 Dec)
+   Service pages (Zoho, Salesforce, upcoming). A numbered list on a navy
+   line; the open service is bold, with an orange bar and its description;
+   its picture sits beside the list in a panel with a large curved
+   bottom-left corner. The panel has the pictures' own shape
+   (--pf-svc-ratio, 16:9 now), so every picture shows whole.
+   Second pass (17 Dec): sizes, spacing, weights and the square picture
+   frame matched to the zoho.html design; old values kept in comments.
+   ============================================================ */
+.pf-svc-grid {
+  /* --pf-svc-ratio: 1672 / 941; */
+  /* --pf-svc-ratio: 4 / 3; */
+  --pf-svc-ratio: 1 / 1;   /* square, as in the zoho.html design */
+  --pf-svc-line: var(--hn-navy);
+  --pf-svc-text: var(--hn-navy);
+  --pf-svc-copy: #4f6068;
+  --pf-svc-bar-top: 17px;   /* where the orange bar and the line start */
+  --pf-svc-bar-end: 27px;   /* the bar's end, above the open service's bottom */
+}
+.hn-dark .pf-svc-grid {
+  --pf-svc-line: rgba(255, 255, 255, 0.5);
+  --pf-svc-text: #fff;
+  --pf-svc-copy: var(--hn-on-dark);
+}
+.pf-svc-list {
+  margin: 0;
+  /* padding: 0 0 0 32px; */
+  /* padding: 0 0 0 34px; */
+  padding: 0 0 0 36px;   /* 34px + the line's 2px, which is no longer a border */
+  list-style: none;
+  /* border-left: 2px solid var(--pf-svc-line);
+     tester (17 Dec): the line stuck out above the orange bar; it is now drawn
+     from where the bar starts (::before below) */
+  position: relative;
+}
+.pf-svc-list::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: var(--pf-svc-bar-top);
+  bottom: var(--pf-svc-bar-top);
+  width: 2px;
+  border-radius: 1px;
+  background: var(--pf-svc-line);
+}
+/* tester (17 Dec): with the last service open the line ran on below the
+   orange bar; it now stops where the bar stops */
+.pf-svc-list:has(> .pf-svc-item:last-child.is-active)::before {
+  bottom: var(--pf-svc-bar-end);
+}
+.pf-svc-item {
+  position: relative;
+  /* padding: 10px 0; */
+  padding: 15px 0;
+}
+/* the orange bar on the line, as tall as the open service */
+.pf-svc-item::before {
+  content: "";
+  position: absolute;
+  /* left: -36px;
+  top: 14px;
+  bottom: 14px; */
+  left: -37px;
+  /* top: 17px;
+  bottom: 17px; — tester (17 Dec): the bar ran past the description;
+     it now ends with its last line */
+  top: var(--pf-svc-bar-top);
+  /* bottom: 27px; */
+  bottom: var(--pf-svc-bar-end);
+  width: 6px;
+  border-radius: 3px;
+  background: var(--hn-orange);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.5s var(--hn-ease);
+}
+.pf-svc-item.is-active::before {
+  transform: scaleY(1);
+}
+.hn-page .pf-svc-h {
+  margin: 0;
+  font: inherit;
+}
+.pf-svc-btn {
+  display: flex;
+  align-items: center;
+  /* gap: 16px; */
+  gap: 14px;
+  width: 100%;
+  /* min-height: 44px;
+  padding: 6px 0; */
+  min-height: 38px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--pf-svc-text);
+  text-align: left;
+  cursor: pointer;
+  /* font: 600 clamp(21px, 2vw, 28px) / 1.2 var(--hn-head); — 28px wrapped
+     "Managed Services & Health Checks" at 1440 */
+  /* font: 600 clamp(21px, 1.85vw, 26px) / 1.2 var(--hn-head); */
+  font: 600 clamp(23px, 2.2vw, 30px) / 1.15 var(--hn-head);
+  letter-spacing: -0.01em;
+}
+.pf-svc-no {
+  flex: 0 0 26px;
+  color: var(--hn-muted);
+  font: 600 15px / 1 var(--hn-head);
+  letter-spacing: 0;
+}
+.hn-dark .pf-svc-no {
+  color: var(--hn-on-dark);
+}
+.pf-svc-name {
+  transition: color 0.3s;
+}
+.pf-svc-item.is-active .pf-svc-name {
+  /* font-weight: 700; */
+  font-weight: 800;
+}
+/* the design has no hover colour (hovering opens the service)
+.pf-svc-btn:hover .pf-svc-name {
+  color: var(--hn-orange);
+}
+.pf-svc-item.is-active .pf-svc-btn:hover .pf-svc-name {
+  color: inherit;
+} */
+.pf-svc-btn:focus-visible {
+  outline: 2px solid var(--hn-orange);
+  outline-offset: 4px;
+  border-radius: 6px;
+}
+/* the description slides open under the open service */
+.pf-svc-copy {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.5s var(--hn-ease);
+}
+.pf-svc-item.is-active .pf-svc-copy {
+  grid-template-rows: 1fr;
+}
+.pf-svc-copy-in {
+  min-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.pf-svc-item.is-active .pf-svc-copy-in {
+  opacity: 1;
+  transition: opacity 0.35s ease 0.12s;
+}
+.pf-svc-copy p {
+  /* max-width: 520px;
+  margin: 8px 0 10px;
+  padding-left: 42px; */
+  max-width: 510px;
+  margin: 14px 0 6px;
+  padding-left: 40px;
+  color: var(--pf-svc-copy);
+  font-size: 17px;
+  /* line-height: 1.6; */
+  line-height: 1.55;
+}
+/* was (17 Dec), before the picture was matched to the zoho.html design:
+(* the picture: beside the list on desktop, inside the open service below *)
+.pf-svc-visual,
+.pf-svc-pic {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: var(--pf-svc-ratio);
+  background: var(--hn-mist);
+  (* the curve: a round arc (horizontal 38% of the width = vertical 68% of
+     a 16:9 height); other corners softly rounded *)
+  (* border-radius: 22px 22px 22px 38% / 22px 22px 22px 68%; — only round
+     for 16:9; a length keeps the arc round whatever the pictures' shape *)
+  border-radius: 22px 22px 22px min(15vw, 230px);
+}
+.pf-svc-visual img,
+.pf-svc-pic img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.pf-svc-pic {
+  display: none;
+  margin: 4px 0 8px 42px;
+}
+.pf-svc-panel {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.45s ease,
+    visibility 0s linear 0.45s;
+}
+.pf-svc-panel.is-active {
+  z-index: 1;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 0.45s ease,
+    visibility 0s;
+}
+@media (min-width: 992px) {
+  .pf-svc-grid {
+    display: grid;
+    (* grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+       too narrow for "Custom Apps with Zoho Creator" on one line *)
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr);
+    gap: clamp(44px, 6vw, 88px);
+    align-items: center;
+  }
+}
+(* tablets and phones: one column, the picture inside the open service *)
+@media (max-width: 991.98px) {
+  .pf-svc-visual {
+    display: none;
+  }
+  .pf-svc-pic {
+    display: block;
+    max-width: 680px;
+    border-radius: 22px 22px 22px min(30vw, 240px);
+  }
+}
+*/
+/* the picture, as in the zoho.html design: a 4:3 frame, navy behind,
+   softly rounded corners and a large round curve at the bottom left (44% of
+   the width; the vertical value, 58.67%, is the same length on a 4:3 frame).
+   Beside the list on desktop; under the whole list on tablets and phones.
+   Today's pictures are 16:9, so a little of their sides is trimmed until
+   4:3 pictures arrive. */
+.pf-svc-pic {
+  display: none;
+}
+.pf-svc-visual {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: var(--pf-svc-ratio);
+  background: var(--hn-navy);
+  /* border-radius: 22px 22px 22px 44% / 22px 22px 22px 58.67%; — round on 4:3 only */
+  border-radius: 22px 22px 22px 44cqw;   /* 44% of the width, round on any frame */
+}
+/* the wrapper gives the curve its width (cqw) */
+.pf-svc-visual-wrap {
+  container-type: inline-size;
+}
+.pf-svc-panel {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(1.025);
+  transition:
+    opacity 0.45s ease,
+    transform 0.65s var(--hn-ease),
+    visibility 0s linear 0.45s;
+}
+.pf-svc-panel.is-active {
+  z-index: 1;
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition-delay: 0s;
+}
+.pf-svc-panel img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.04);
+  transition: transform 0.65s var(--hn-ease);
+}
+.pf-svc-panel.is-active img {
+  transform: scale(1);
+  transition: transform 0.9s var(--hn-ease);
+}
+@media (hover: hover) and (pointer: fine) {
+  .pf-svc-visual:hover .pf-svc-panel.is-active img {
+    transform: scale(1.02);
+  }
+}
+@media (min-width: 992px) {
+  .pf-svc-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.92fr) minmax(420px, 1.08fr);
+    gap: clamp(54px, 7vw, 88px);
+    align-items: center;
+  }
+}
+/* tablets and phones: one column, the picture under the list */
+@media (max-width: 991.98px) {
+  .pf-svc-grid {
+    --pf-svc-bar-top: 20px;   /* the smaller titles sit lower in their row */
+  }
+  /* .pf-svc-visual {
+    max-width: 680px;
+    margin: 48px auto 0;
+  } */
+  .pf-svc-visual-wrap {
+    max-width: 680px;
+    margin: 48px auto 0;
+  }
+}
+@media (max-width: 767.98px) {
+  /* .pf-svc-list {
+    padding-left: 22px;
+  }
+  .pf-svc-item::before {
+    left: -26px;
+  }
+  .pf-svc-btn {
+    gap: 12px;
+    font-size: 20px;
+  }
+  .pf-svc-no {
+    flex-basis: 22px;
+    font-size: 14px;
+  } — phones now as in the zoho.html design: */
+  .pf-svc-list {
+    /* padding-left: 24px; */
+    padding-left: 26px;   /* 24px + the line's 2px */
+  }
+  .pf-svc-item::before {
+    left: -27px;
+  }
+  .pf-svc-copy p,
+  .pf-svc-pic {
+    margin-left: 0;
+    padding-left: 0;
+  }
+  .pf-svc-copy p {
+    font-size: 16px;
+  }
+  /* .pf-svc-pic {
+    border-radius: 16px 16px 16px 34% / 16px 16px 16px 60%;
+    border-radius: 16px 16px 16px 34vw;
+  } */
+  /* .pf-svc-visual {
+    margin-top: 36px;
+    border-radius: 18px 18px 18px 38% / 18px 18px 18px 50.67%;
+  } */
+  .pf-svc-visual-wrap {
+    margin-top: 36px;
+  }
+  .pf-svc-visual {
+    border-radius: 18px 18px 18px 38cqw;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pf-svc-item::before,
+  .pf-svc-copy,
+  .pf-svc-copy-in,
+  .pf-svc-panel,
+  .pf-svc-panel img {
+    transition: none;
+    transform: none;
+  }
+}

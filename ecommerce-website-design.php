@@ -7,7 +7,8 @@ $page_css         = ['service', 'ecommerce-website-design'];
 include 'includes/layout/header.php';
 
 // * Hero
-$hero_title    = 'eCommerce Website Designers';
+// was (SEO h1, 17 Dec): $hero_title    = 'eCommerce Website Designers';
+$hero_title    = 'Custom eCommerce Website Design and Development';
 $hero_sub      = 'Make your online business easy';
 $hero_cta      = 'Schedule a call';
 $hero_cta_href = mc_tel();

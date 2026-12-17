@@ -8,7 +8,8 @@ $page_css         = ['service', 'business-digitisation'];
 include 'includes/layout/header.php';
 
 // * Hero
-$hero_title    = 'Modernising Your Business Identity';
+// was (SEO h1, 17 Dec): $hero_title    = 'Modernising Your Business Identity';
+$hero_title    = 'Business Digitisation & AI Automation Solutions';
 $hero_sub      = '';
 $hero_cta      = "Let's Start";
 $hero_cta_href = mc_tel();
