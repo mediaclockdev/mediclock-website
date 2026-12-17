@@ -169,8 +169,8 @@ unset($navItems, $navSlug);
 
     <?php if (!empty($page_delay_tags)): ?>
     <?php /* Speed (pages that set $page_delay_tags = true; home-new for now):
-             the same tags as below (Meta Pixel, Google Tag Manager, Google
-             tag G-ZS0TL9XVCJ), loaded on the visitor's first scroll, tap,
+             the same tags as below (Meta Pixel and the new Google Tag Manager
+             tag; Google tag G-ZS0TL9XVCJ removed 17 Dec), loaded on the visitor's first scroll, tap,
              key press or mouse move, or 10 s after the page has loaded,
              whichever comes first. Until then they block nothing, and
              Lighthouse (which never scrolls or taps) no longer counts them.
@@ -179,7 +179,7 @@ unset($navItems, $navSlug);
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-    gtag('config', 'G-ZS0TL9XVCJ');
+    <?php /* gtag('config', 'G-ZS0TL9XVCJ'); — removed 17 Dec: GA4 now runs through GTM (new tag) */ ?>
     (function () {
         var done = false, evs = ['scroll', 'pointerdown', 'touchstart', 'keydown', 'mousemove'];
         function load() {
@@ -197,16 +197,22 @@ unset($navItems, $navSlug);
             'https://connect.facebook.net/en_US/fbevents.js');
             fbq('init', '1699717874013272');
             fbq('track', 'PageView');
-            /* Google Tag Manager (unchanged) */
+            <?php /* Google Tag Manager (unchanged)
             (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
             new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
             j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
             'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
             })(window,document,'script','dataLayer','GTM-WTQJKQL7');
-            /* Google tag (gtag.js) */
+            Google tag (gtag.js)
             var g = document.createElement('script');
             g.async = true;
             g.src = 'https://www.googletagmanager.com/gtag/js?id=G-ZS0TL9XVCJ';
+            document.head.appendChild(g);
+               — replaced 17 Dec by the new tag: gtm.js loaded directly */ ?>
+            /* Google Tag Manager (new tag) */
+            var g = document.createElement('script');
+            g.async = true;
+            g.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-WTQJKQL7';
             document.head.appendChild(g);
         }
         evs.forEach(function (ev) { addEventListener(ev, load, { passive: true }); });
@@ -237,16 +243,22 @@ unset($navItems, $navSlug);
          
          
          
-        <!-- Google Tag Manager -->
+        <?php /* removed 17 Dec (old GTM snippet):
+<!-- Google Tag Manager -->
         <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
         new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
         j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
         })(window,document,'script','dataLayer','GTM-WTQJKQL7');</script>
         <!-- End Google Tag Manager -->
+*/ ?>
+        <!-- Google Tag Manager -->
+        <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WTQJKQL7"></script> <script>   window.dataLayer = window.dataLayer || [];   function gtag(){dataLayer.push(arguments);}   gtag('js', new Date()); </script>
          
          
-        <!-- Google tag (gtag.js) --> <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZS0TL9XVCJ"></script> <script>   window.dataLayer = window.dataLayer || [];   function gtag(){dataLayer.push(arguments);}   gtag('js', new Date());   gtag('config', 'G-ZS0TL9XVCJ'); </script>
+        <?php /* removed 17 Dec (gtag.js G-ZS0TL9XVCJ, now loaded through GTM):
+<!-- Google tag (gtag.js) --> <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZS0TL9XVCJ"></script> <script>   window.dataLayer = window.dataLayer || [];   function gtag(){dataLayer.push(arguments);}   gtag('js', new Date());   gtag('config', 'G-ZS0TL9XVCJ'); </script>
+*/ ?>
     <?php endif; ?>
          
          
@@ -257,10 +269,12 @@ unset($navItems, $navSlug);
      site lives at the domain root (it may be served from a subfolder) -->
 <body data-site-base="<?= $e(page_url('')) ?>">
 
-    <!-- Google Tag Manager (noscript) -->
+    <?php /* removed 17 Dec (GTM noscript):
+<!-- Google Tag Manager (noscript) -->
 <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WTQJKQL7"
 height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <!-- End Google Tag Manager (noscript) -->
+*/ ?>
     <!-- * Header : scroll sentinel (drives the sticky state, see JS) -->
     <div class="header-sentinel" aria-hidden="true"></div>
 

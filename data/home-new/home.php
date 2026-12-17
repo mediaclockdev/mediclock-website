@@ -49,6 +49,10 @@ return [
 
     'hero' => [
         /* order: mobile apps, CRM, websites (digital marketing slide removed) */
+        /* order (17 Dec): CRM, mobile apps, websites. The CRM slide's
+           headline is the homepage H1 from the SEO sheet; it is longer than the
+           others, so 'k' scales its type down to fit the same two lines (the
+           title keeps its height, so nothing below moves between slides). */
         // [
         //     'tag' => '01 · Web development',
         //     'a'   => 'Websites that',
@@ -71,7 +75,22 @@ return [
         //     'bg'  => 'pages/home-new/hero/digital-marketing.webp',
         // ],
         [
-            'tag' => '01 · App development',
+            // 'tag' => '02 · CRM implementation & integration',
+            'tag' => '01 · CRM implementation & integration',
+            // 'a'   => 'One view of',
+            // 'b'   => 'every customer.',
+            // 'a'   => 'One View of',
+            // 'b'   => 'Every Customer',
+            // 'sub' => 'CRM setup and integrations that bring your leads, emails, calls and sales tools together in one place.',
+            'a'   => 'Custom Software, Mobile App,',
+            'b'   => 'CRM & AI Solutions',
+            'sub' => 'CRM Implementation & Integration sets up and integrates your CRM with tools that bring your leads, emails, calls, and sales activities together in one place.',
+            // 'k'   => 0.62,   // (one size for every slide now: home-new.css)
+            'bg'  => 'pages/home-new/hero/crm-integration.webp',
+        ],
+        [
+            // 'tag' => '01 · App development',
+            'tag' => '02 · App development',
             // 'a'   => 'Apps people',
             // 'b'   => 'love to use.',
             /* Title Case, no full stop (tester feedback) */
@@ -79,15 +98,6 @@ return [
             'b'   => 'Love to Use',
             'sub' => 'Reliable iOS and Android apps designed for everyday use, from the first prototype to a confident launch.',
             'bg'  => 'pages/home-new/hero/app-development.webp',
-        ],
-        [
-            'tag' => '02 · CRM implementation & integration',
-            // 'a'   => 'One view of',
-            // 'b'   => 'every customer.',
-            'a'   => 'One View of',
-            'b'   => 'Every Customer',
-            'sub' => 'CRM setup and integrations that bring your leads, emails, calls and sales tools together in one place.',
-            'bg'  => 'pages/home-new/hero/crm-integration.webp',
         ],
         [
             'tag' => '03 · Web development',

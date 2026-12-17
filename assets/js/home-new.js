@@ -102,10 +102,36 @@
       lead = hero.querySelector(".hn-hero-lead"),
       tag = hero.querySelector(".hn-hero-tag"),
       srTitle = hero.querySelector(".hn-hero-title .visually-hidden"),
+      title = hero.querySelector(".hn-hero-title"),
       sweep = hero.querySelector(".hn-hero-sweep"),
       bgs = [...hero.querySelectorAll(".hn-hero-bg")],
       dots = [...hero.querySelectorAll(".hn-hero-dots i")];
     const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+    /* the lead keeps the height of the longest slide's lead, so the buttons
+       and figures below never move as the slides change (feedback 17 Dec);
+       the first slide's lead is the longest, so nothing moves on load */
+    function fitLead() {
+      const c = lead.cloneNode();
+      c.style.cssText =
+        "position:absolute;visibility:hidden;left:0;top:0;margin:0;min-height:0;width:" +
+        lead.getBoundingClientRect().width + "px";
+      lead.parentNode.appendChild(c);
+      let max = 0;
+      slides.forEach((s) => {
+        c.textContent = s.sub;
+        max = Math.max(max, c.getBoundingClientRect().height);
+      });
+      c.remove();
+      lead.style.minHeight = Math.ceil(max) + "px";
+    }
+    fitLead();
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitLead);
+    let fitTimer = 0;
+    window.addEventListener("resize", () => {
+      clearTimeout(fitTimer);
+      fitTimer = setTimeout(fitLead, 150);
+    });
 
     // n characters of the slide, spread over the two lines; the caret follows
     function render(d, n) {
@@ -135,6 +161,10 @@
       tag.textContent = d.tag;
       lead.textContent = d.sub;
       if (srTitle) srTitle.textContent = d.a + " " + d.b;
+      /* the slide's type scale (a longer headline is set smaller); the
+         title is empty at this moment, so the change can't be seen
+      if (title) title.style.setProperty("--hn-title-k", d.k || 1);
+         — one size for every slide now (home-new.css) */
       started = true;
     }
 

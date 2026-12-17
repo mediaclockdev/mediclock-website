@@ -514,7 +514,8 @@
   position: relative;
   z-index: 3;
   display: grid;
-  grid-template-columns: minmax(0, 620px) 1fr;
+  /* grid-template-columns: minmax(0, 620px) 1fr; */
+  grid-template-columns: minmax(0, 760px) 1fr;   /* room for the longest headline at a good size */
   gap: 60px;
   align-items: center;
 }
@@ -560,7 +561,22 @@
   display: flex;
   align-items: flex-end;
   font-size: clamp(2.4rem, 5.4vw, 72px);
-  font-size: min(clamp(2.4rem, 5.4vw, 72px), 11.6cqw);
+  /* font-size: min(clamp(2.4rem, 5.4vw, 72px), 11.6cqw);
+  line-height: 1.04;
+  height: 2.08em;
+  min-height: 2.05em; */
+  /* 17 Dec: a slide can scale its type (--hn-title-k, from the slide's
+     'k'); the height stays that of the full-size two lines, so the copy
+     below never moves when the slides change */
+  /* --hn-title-fs: min(clamp(2.4rem, 5.4vw, 72px), 11.6cqw);
+  font-size: calc(var(--hn-title-fs) * var(--hn-title-k, 1));
+  …per-slide sizes made the copy below move between slides (feedback
+  17 Dec). Every slide now has one size, set so the longest line
+  ("Custom Software, Mobile App,", 13.45em wide) fits the copy column
+  (7.3cqw); the title's height is the same on every slide. */
+  /* font-size: min(clamp(2.4rem, 5.4vw, 72px), 7.3cqw); — too tight: on some
+     screens the first line ran past the column (feedback 17 Dec) */
+  font-size: min(clamp(2.4rem, 5.4vw, 72px), 6.8cqw);   /* ~7% spare room */
   line-height: 1.04;
   height: 2.08em;
   min-height: 2.05em;
@@ -2754,6 +2770,7 @@ img.hn-avatar {
   }
   .hn-page .hn-hero-title {
     min-height: 2.15em;
+    /* min-height: calc(var(--hn-title-fs) * 2.15); */
   }
   .hn-page .hn-hero-lead {
     font-size: 17px;

@@ -24,7 +24,9 @@ $hnYears = str_pad((string) max(1, (int) date('Y') - 2017), 2, '0', STR_PAD_LEFT
 <?php if ($hnA === null): ?>
 <section class="hn-section hn-dark hn-about" id="about" aria-labelledby="hn-about-title">
     <div class="hn-shell hn-about-grid">
-        <div class="hn-reveal">
+        <?php /* <div class="hn-reveal"> — hn-about-side (17 Dec): the years stay in view
+           while the copy beside them scrolls, as on the Zoho and Salesforce pages */ ?>
+        <div class="hn-about-side hn-reveal">
             <div class="hn-big-number"><?= $e($hnYears) ?></div>
             <p class="hn-eyebrow hn-about-eyebrow">Years of thoughtful delivery</p>
         </div>

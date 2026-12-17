@@ -55,7 +55,9 @@ $hnFirst  = $hnSlides[0];
                     <?php foreach ($hnSlides as $hnI => $hnSlide): ?><i<?= $hnI === 0 ? ' class="is-on"' : '' ?>></i><?php endforeach; ?>
                 </span>
             </div>
-            <h1 class="hn-hero-title" id="hn-hero-title">
+            <?php /* <h1 class="hn-hero-title" id="hn-hero-title"> — 'k' (17 Dec): a slide's type
+               scale, for headlines longer than the usual two short lines */ ?>
+            <h1 class="hn-hero-title" id="hn-hero-title"<?= isset($hnFirst['k']) && $hnFirst['k'] != 1 ? ' style="--hn-title-k:' . (float) $hnFirst['k'] . '"' : '' ?>>
                 <!-- read by screen readers in full; the typed copy below is visual only -->
                 <span class="visually-hidden"><?= $e($hnFirst['a'] . ' ' . $hnFirst['b']) ?></span>
                 <span class="hn-typed" aria-hidden="true">
@@ -95,7 +97,8 @@ $hnFirst  = $hnSlides[0];
         </div>
     </div>
     <script type="application/json" class="hn-hero-data"><?= json_encode(
-        array_map(fn($s) => ['tag' => $s['tag'], 'a' => $s['a'], 'b' => $s['b'], 'sub' => $s['sub']], $hnSlides),
+        // array_map(fn($s) => ['tag' => $s['tag'], 'a' => $s['a'], 'b' => $s['b'], 'sub' => $s['sub']], $hnSlides),
+        array_map(fn($s) => ['tag' => $s['tag'], 'a' => $s['a'], 'b' => $s['b'], 'sub' => $s['sub'], 'k' => (float) ($s['k'] ?? 1)], $hnSlides),
         JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP
     ) ?></script>
 </section>
