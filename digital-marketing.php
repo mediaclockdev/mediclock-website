@@ -1,6 +1,8 @@
 <?php
-$page_title       = 'Digital Marketing – Media Clock';
-$page_description = 'Digital marketing for Australian businesses: SEO, paid ad campaigns, social media and content, with a dedicated account manager and clear reporting.';
+// was (SEO update, 17 Dec): $page_title       = 'Digital Marketing – Media Clock';
+$page_title       = 'Digital Marketing Services Melbourne | Media Clock';
+// was (SEO update, 17 Dec): $page_description = 'Digital marketing for Australian businesses: SEO, paid ad campaigns, social media and content, with a dedicated account manager and clear reporting.';
+$page_description = 'Grow your business online with digital marketing services from Media Clock. Explore SEO, paid advertising and social media strategies that generate leads and brand visibility.';
 $page_canonical   = 'https://mediaclock.com.au/digital-marketing/';
 $page_css         = ['service', 'digital-marketing'];
 include 'includes/layout/header.php';

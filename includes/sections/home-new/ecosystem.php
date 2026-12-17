@@ -16,7 +16,13 @@
          'suite'   => ['pill' => 'Unified suite', 'title' => 'Zoho One', 'text' => '…',
                        'more' => '40+', 'more_label' => 'more apps'],
          'apps'    => [ ['CRM', 'Zoho CRM', 'What it does…'], … ],
+                      // or ['UI', 'Frontend', '…', ['React', 'Next.js', …]]:
+                      // the tools as small tags under the text (custom software)
          'theme'   => 'dark',                 // or 'light'
+         'sticky'  => true,                   // optional (custom software page):
+                                              // on desktop the card keeps its own
+                                              // height and stays in view while the
+                                              // rows scroll past
      ];
    The suite card's foot shows each app's code as a small tile, then the
    'more' tile, so the card needs no picture. */
@@ -32,7 +38,8 @@ $hnSuite = $hnE['suite'];
             </div>
             <p class="hn-reveal"><?= $e($hnE['intro']) ?></p>
         </div>
-        <div class="hn-eco-grid">
+        <?php /* <div class="hn-eco-grid"> */ ?>
+        <div class="hn-eco-grid<?= !empty($hnE['sticky']) ? ' hn-eco-grid--sticky' : '' ?>">
             <article class="hn-eco-suite hn-reveal">
                 <span class="hn-eco-pill"><?= $e($hnSuite['pill']) ?></span>
                 <h3><?= $e($hnSuite['title']) ?></h3>
@@ -47,15 +54,21 @@ $hnSuite = $hnE['suite'];
                 </ul>
             </article>
             <ul class="hn-eco-apps">
-                <?php foreach ($hnE['apps'] as $hnI => [$hnCode, $hnName, $hnText]): ?>
-                <li class="hn-eco-app hn-reveal<?= $hnI ? ' hn-delay-1' : '' ?>">
+                <?php /* foreach ($hnE['apps'] as $hnI => [$hnCode, $hnName, $hnText]): */ ?>
+                <?php foreach ($hnE['apps'] as $hnI => $hnApp): [$hnCode, $hnName, $hnText] = $hnApp; ?>
+                <li class="hn-eco-app<?= !empty($hnApp[3]) ? ' hn-eco-app--tags' : '' ?> hn-reveal<?= $hnI ? ' hn-delay-1' : '' ?>">
                     <span class="hn-eco-code" aria-hidden="true"><?= $e($hnCode) ?></span>
                     <h3><?= $e($hnName) ?></h3>
                     <p><?= $e($hnText) ?></p>
+                    <?php if (!empty($hnApp[3])): ?>
+                    <ul class="hn-eco-tags" aria-label="<?= $e($hnName) ?> tools">
+                        <?php foreach ($hnApp[3] as $hnTool): ?><li><?= $e($hnTool) ?></li><?php endforeach; ?>
+                    </ul>
+                    <?php endif; ?>
                 </li>
                 <?php endforeach; ?>
             </ul>
         </div>
     </div>
 </section>
-<?php unset($hnE, $hnSuite, $hnI, $hnCode, $hnName, $hnText); ?>
+<?php unset($hnE, $hnSuite, $hnI, $hnCode, $hnName, $hnText, $hnApp, $hnTool); ?>

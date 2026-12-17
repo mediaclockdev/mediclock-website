@@ -1,6 +1,8 @@
 <?php
-$page_title       = 'SEO Packages Australia | Basic, Standard, Pro & Premium | Media Clock';
-$page_description = 'Compare Media Clock SEO packages for Australian businesses, including technical SEO, local SEO, content, off-page optimisation, social optimisation and reporting.';
+// was (SEO update, 17 Dec): $page_title       = 'SEO Packages Australia | Basic, Standard, Pro & Premium | Media Clock';
+$page_title       = 'SEO Packages Australia | SEO Agency for Small Business – Media Clock';
+// was (SEO update, 17 Dec): $page_description = 'Compare Media Clock SEO packages for Australian businesses, including technical SEO, local SEO, content, off-page optimisation, social optimisation and reporting.';
+$page_description = 'Explore SEO packages from Media Clock to improve search visibility, organic traffic and leads. Find an SEO plan suited to your business and growth goals.';
 // $page_canonical   = 'https://mediaclock.com.au/package/';
 // the address changed to /seo-package/ (16 Dec 2026); /package/ is gone (404), no redirect
 $page_canonical   = 'https://mediaclock.com.au/seo-package/';

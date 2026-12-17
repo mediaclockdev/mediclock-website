@@ -59,7 +59,9 @@ $hnYears = str_pad((string) max(1, (int) date('Y') - 2017), 2, '0', STR_PAD_LEFT
             <?php /* <div class="hn-pillars"> */ ?>
             <?php // with tags (Zoho): titles, text and tags each line up across the columns
                   $hnHasTags = (bool) array_filter($hnA['pillars'], fn($p) => !empty($p[2])); ?>
-            <div class="hn-pillars<?= $hnHasTags ? ' hn-pillars--tags' : '' ?>">
+            <?php /* <div class="hn-pillars<?= $hnHasTags ? ' hn-pillars--tags' : '' ?>"> */ ?>
+            <?php // four pillars (custom software page): 2 × 2, not three and one left over ?>
+            <div class="hn-pillars<?= $hnHasTags ? ' hn-pillars--tags' : '' ?><?= count($hnA['pillars']) === 4 ? ' hn-pillars--4' : '' ?>">
                 <?php /* <?php foreach ($hnA['pillars'] as [$hnStrong, $hnText]): ?>
                 <div class="hn-pillar"><strong><?= $e($hnStrong) ?></strong><span><?= $e($hnText) ?></span></div> */ ?>
                 <?php // a tag line wraps only after a "·", never inside an item ("Enterprise Ready"):

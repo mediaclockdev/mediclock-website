@@ -20,6 +20,13 @@
 .crm-hero {
   --hn-hero-pos: 70% center;
 }
+/* Salesforce banner (new picture, 17 Dec): the laptop sits at the far
+   right of a wide photo, and the banner is taller than the photo's shape,
+   so the sides are cropped; anchor it right to keep the whole laptop
+   (the left is plain dark wall under the text) */
+.hn-page.salesforce-page .crm-hero {
+  --hn-hero-pos: right center;
+}
 /* the copy reaches the monitors in the photo: a stronger tint behind it
    than over the dark globe video, then clear the person on the right */
 .crm-hero::before {
@@ -55,6 +62,16 @@
     grid-template-columns: minmax(0, 680px) 1fr;
   }
 }
+/* the custom software page's title ("Software Built Around") is about as
+   wide as Salesforce's: the same size and column keep it on one line */
+.hn-page.cs-page .crm-hero-title {
+  font-size: min(clamp(2.4rem, 5.4vw, 72px), 9.3cqw);
+}
+@media (min-width: 992px) {
+  .hn-page.cs-page .hn-hero-grid {
+    grid-template-columns: minmax(0, 680px) 1fr;
+  }
+}
 .crm-hero .hn-eyebrow {
   margin-bottom: 20px;
 }
@@ -62,22 +79,23 @@
    usual one, so the text reads cleanly over her light shirt and the bright
    screen. The same three sizes as .crm-hero::before (desktop, tablet,
    phone), each with the extra layer first. To remove it, delete this block.
-   The Salesforce banner has the same tint (15 Dec). */
-.hn-page:is(.zoho-page, .salesforce-page) .crm-hero::before {
+   The Salesforce banner has the same tint (15 Dec), and the custom
+   software banner (16 Dec). */
+.hn-page:is(.zoho-page, .salesforce-page, .cs-page) .crm-hero::before {
   background:
     linear-gradient(rgba(25, 43, 51, 0.2), rgba(25, 43, 51, 0.2)),
     linear-gradient(90deg, rgba(25, 43, 51, 0.86) 0%, rgba(25, 43, 51, 0.72) 45%, rgba(25, 43, 51, 0.3) 66%, rgba(25, 43, 51, 0) 84%),
     linear-gradient(180deg, rgba(10, 22, 28, 0.25) 0%, rgba(10, 22, 28, 0) 40%, rgba(10, 22, 28, 0.2) 100%);
 }
 @media (max-width: 991.98px) {
-  .hn-page:is(.zoho-page, .salesforce-page) .crm-hero::before {
+  .hn-page:is(.zoho-page, .salesforce-page, .cs-page) .crm-hero::before {
     background:
       linear-gradient(rgba(25, 43, 51, 0.2), rgba(25, 43, 51, 0.2)),
       linear-gradient(90deg, rgba(25, 43, 51, 0.88) 0%, rgba(25, 43, 51, 0.76) 60%, rgba(25, 43, 51, 0.5) 100%);
   }
 }
 @media (max-width: 767.98px) {
-  .hn-page:is(.zoho-page, .salesforce-page) .crm-hero::before {
+  .hn-page:is(.zoho-page, .salesforce-page, .cs-page) .crm-hero::before {
     background:
       linear-gradient(rgba(25, 43, 51, 0.2), rgba(25, 43, 51, 0.2)),
       linear-gradient(180deg, rgba(25, 43, 51, 0.62) 0%, rgba(25, 43, 51, 0.78) 100%);
@@ -419,8 +437,16 @@ html:not(.hn-js) .crm-deliver-item::after {
   }
   /* the Salesforce photo: the man in the middle (78% cut his face in half
      at the left edge), with the women either side partly in view */
-  .hn-page.salesforce-page .crm-hero {
+  /* .hn-page.salesforce-page .crm-hero {
     --hn-hero-pos: 57% center;
+  } */
+  /* the new picture (17 Dec): the laptop, at about 80% across the photo */
+  .hn-page.salesforce-page .crm-hero {
+    --hn-hero-pos: 90% center;
+  }
+  /* custom software page (stand-in photo for now): the woman at the desk */
+  .hn-page.cs-page .crm-hero {
+    --hn-hero-pos: 64% center;
   }
   .crm-hero::before {
     background: linear-gradient(180deg, rgba(25, 43, 51, 0.62) 0%, rgba(25, 43, 51, 0.78) 100%);

@@ -17,6 +17,18 @@ $hnFirst  = $hnSlides[0];
     <?php /* The same background for all three slides. No autoplay here:
              home-new.js starts it, so readers who ask for less motion or save
              data never download it and keep the poster (its first frame). */ ?>
+    <?php if (!empty($hn['hero_3d'])): ?>
+    <?php /* LOCAL TEST (16 Dec 2026): the 3D holographic background
+             (assets/js/hero-3d.js) in place of the video; 'hero_3d' in
+             data/home-new/home.php switches between them. */ ?>
+    <div class="hn-hero-media hn-hero-3d" aria-hidden="true">
+        <div class="hn-hero-3d-dots"></div>
+        <?php /* <div class="hn-hero-3d-canvas"></div> */ ?>
+        <?php /* data-three: our own copy of three.js (r128), not the cdnjs one */ ?>
+        <div class="hn-hero-3d-canvas" data-three="<?= $e(asset_url('assets/js/vendor/three.min.js')) ?>"></div>
+    </div>
+    <script src="<?= $e(asset_url('assets/js/hero-3d.js')) ?>" defer></script>
+    <?php else: ?>
     <div class="hn-hero-media" aria-hidden="true">
         <?php /* Speed: the first frame as a real picture, fetched first (it is
                  the largest thing on screen). The video keeps the same file
@@ -34,6 +46,7 @@ $hnFirst  = $hnSlides[0];
             <source src="<?= $e(asset_url($hn['hero_video']['src'])) ?>" type="video/mp4">
         </video>
     </div>
+    <?php endif; ?>
     <div class="hn-shell hn-hero-grid">
         <div class="hn-hero-copy">
             <div class="hn-eyebrow">

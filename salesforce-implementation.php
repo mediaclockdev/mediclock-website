@@ -28,7 +28,8 @@ $page_description = 'Salesforce implementation, customisation, integration, data
 $page_canonical   = 'https://mediaclock.com.au/salesforce-implementation/';
 $page_og_title    = 'Salesforce Implementation & Consulting | Media Clock';
 $page_og_desc     = $page_description;
-$page_og_image    = 'https://mediaclock.com.au/assets/images/pages/salesforce/hero.webp';
+// $page_og_image    = 'https://mediaclock.com.au/assets/images/pages/salesforce/hero.webp';
+$page_og_image    = 'https://mediaclock.com.au/assets/images/pages/salesforce/hero-desk.webp';
 $page_og_type     = 'website';
 // $page_css         = ['home-new', 'crm'];   // crm.css: the hero's tint and the tools strip
 // platform.css: the clouds, value and right-fit sections

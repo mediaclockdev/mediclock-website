@@ -33,6 +33,10 @@ return [
         // 'poster' => 'pages/home-new/hero/globe-poster.webp', // its first frame (1440 wide, 66 KB)
         'poster' => 'pages/home-new/hero/globe-poster-1280.webp', // the same frame, 1280 wide, 20 KB
     ],
+    /* LOCAL TEST (16 Dec 2026): true = the 3D holographic background
+       (assets/js/hero-3d.js, from holographic_3d_hero_background.html) in
+       place of the globe video above; false = the globe video. */
+    'hero_3d' => true,
     /* the orange globe (media clock orange globe.mp4), handled the
        same way — forward then backward (its own loop jumps), no sound,
        x264 CRF 18. Its globe sits inside the frame, so no widening needed.
@@ -131,12 +135,14 @@ return [
 
     /* * Recent projects : 2 x 2 grid.
        'case_study' optional — slug of data/portfolio/case-studies/<slug>.php;
-       the arrow then opens that case study, otherwise the portfolio page. */
+       the arrow then opens that case study, otherwise the portfolio page.
+       'location' optional — shown after the meta line, a little darker. */
     'work' => [
         [
             // 'title' => 'Shelynx',
             'title' => 'Shelynx',   // the client's spelling, as on the portfolio and case study
             'meta'  => 'Marketplace · Web & Mobile Platform',
+            'location' => 'Melbourne, Victoria',
             'image' => 'pages/home-new/work/shylynx.webp',
             // 'alt'   => 'Shelynx marketplace with trust score, local agents and products, shown on a desktop screen and a phone',
             'alt'   => 'Shelynx marketplace with trust score, local agents and products, shown on a desktop screen and a phone',
@@ -145,6 +151,7 @@ return [
         [
             'title' => 'Richards Aluminium',
             'meta'  => 'Fabrication Management · Web Platform',
+            'location' => 'Hobart, Tasmania',
             'image' => 'pages/home-new/work/richards-aluminium-platform.webp',
             'alt'   => 'Richards Aluminium sliding window designer with dimensions and panels, shown on a desktop screen and a phone',
             'case_study' => 'richards-aluminium',
@@ -152,6 +159,7 @@ return [
         [
             'title' => 'Tas Precision',
             'meta'  => 'Job Management · Web Platform',
+            'location' => 'Hobart, Tasmania',
             'image' => 'pages/home-new/work/tas-precision.webp',
             'alt'   => 'Tas Precision job management dashboard with jobs, claims and upcoming appointments, shown on a desktop screen and a phone',
             'case_study' => 'tas-precision',
@@ -159,6 +167,7 @@ return [
         [
             'title' => 'HazCom',
             'meta'  => 'Mining & Safety · Hazard Reporting',
+            'location' => 'Greater Sydney, NSW',
             'image' => 'pages/home-new/work/hazcom.webp',
             'alt'   => 'HazCom safety dashboard with hazard reports and an employee directory, shown on a desktop screen and a phone',
             'case_study' => 'hazcom',

@@ -1,6 +1,8 @@
 <?php
-$page_title       = 'Portfolio – Media Clock';
-$page_description = 'Explore the Media Clock portfolio: the Australian businesses and government clients we have delivered tailored software solutions for.';
+// was (SEO update, 17 Dec): $page_title       = 'Portfolio – Media Clock';
+$page_title       = 'Our Portfolio | App, Software & Website Projects – Media Clock';
+// was (SEO update, 17 Dec): $page_description = 'Explore the Media Clock portfolio: the Australian businesses and government clients we have delivered tailored software solutions for.';
+$page_description = 'Explore Media Clock\'s portfolio of mobile applications, custom software, web applications and website development projects built for businesses.';
 $page_canonical   = 'https://mediaclock.com.au/portfolio/';
 $page_css         = ['service', 'portfolio'];
 include 'includes/layout/header.php';

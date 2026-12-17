@@ -379,6 +379,49 @@
   display: none !important;
   -webkit-appearance: none;
 }
+/* LOCAL TEST (16 Dec 2026): the 3D holographic background (hero-3d.js) in
+   place of the video, from holographic_3d_hero_background.html: its deep
+   teal-navy glow, a faint dot grid on the right (the left kept clear for the
+   text), and the drawing, which fades in once three.js has loaded */
+.hn-hero-3d {
+  background-color: #01070d;
+  background-image: radial-gradient(circle at 73% 50%, #051a29 0%, #03111c 38%, #010a12 72%, #01070d 100%);
+}
+.hn-hero-3d-dots,
+.hn-hero-3d-canvas {
+  position: absolute;
+  inset: 0;
+}
+.hn-hero-3d-dots {
+  background-image: radial-gradient(rgba(88, 196, 221, 0.14) 1px, transparent 1px);
+  background-size: 28px 28px;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, transparent 45%, rgba(0, 0, 0, 0.65) 56%, #000 74%, rgba(0, 0, 0, 0.45) 95%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, transparent 45%, rgba(0, 0, 0, 0.65) 56%, #000 74%, rgba(0, 0, 0, 0.45) 95%, transparent 100%);
+}
+.hn-hero-3d-canvas {
+  opacity: 0;
+  /* transition: opacity 1.2s ease; */
+  transition: opacity 0.5s ease-out; /* quicker (16 Dec 2026): was 1.2 s */
+}
+.hn-hero-3d-canvas.is-on {
+  opacity: 1;
+}
+.hn-hero-3d-canvas canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+@media (max-width: 767.98px) {
+  /* phones: the object is centred behind the text, so the glow and the
+     dot grid are centred with it (were on the right) */
+  .hn-hero-3d {
+    background-image: radial-gradient(circle at 50% 50%, #051a29 0%, #03111c 38%, #010a12 72%, #01070d 100%);
+  }
+  .hn-hero-3d-dots {
+    -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 0%, rgba(0, 0, 0, 0.6) 40%, transparent 72%);
+    mask-image: radial-gradient(circle at 50% 50%, #000 0%, rgba(0, 0, 0, 0.6) 40%, transparent 72%);
+  }
+}
 /* covers the image generator's badge in the bottom-right corner */
 /* no badge in the globe video, so the cover is off */
 .hn-hero::after {
@@ -701,6 +744,11 @@
   padding: var(--hn-band) 0;
   overflow: hidden;
 }
+/* the soft grey band, where the projects would sit between two white bands
+   (the custom software page) */
+.hn-work--mist {
+  background: var(--hn-mist);
+}
 .hn-work-wrap {
   width: min(100% - 48px, 1280px);
   margin: 0 auto;
@@ -795,6 +843,14 @@
   color: #6b7c83;
   font-size: 18px;
   line-height: 1.5;
+}
+/* the project's location: its own line under the meta, a little darker
+   and smaller than the meta */
+.hn-page .hn-work-caption .hn-work-location {
+  margin-top: 4px;
+  color: #3d4d54;
+  font-size: 16px;
+  font-weight: 500;
 }
 .hn-page .hn-work-caption a {
   flex: 0 0 40px;
@@ -975,6 +1031,17 @@
     margin-bottom: 14px;
   }
 }
+/* four pillars (the custom software page's "Why Media Clock"): 2 × 2, the
+   second row under a gap (rows otherwise meet), on tablets and up */
+@media (min-width: 768px) {
+  .hn-pillars--4 {
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 32px;
+  }
+  .hn-pillars--4 .hn-pillar:nth-child(n + 3) {
+    margin-top: 30px;
+  }
+}
 /* Salesforce's "How We Build on Salesforce": no tags, but the titles run
    to one or two lines, so the text under them started at different
    heights. The same shared rows (title, text) line them up. */
@@ -1097,26 +1164,27 @@
   .hn-page .hn-overview-copy > p {
     max-width: none;
   }
-  /* Zoho page, stacked: the picture straight under the heading and intro,
+  /* (16 Dec: the Zoho, Salesforce and custom software pages)
+     Zoho page, stacked: the picture straight under the heading and intro,
      then the numbered points (was: the picture after the points). The copy
      column steps aside (display: contents) so its parts and the picture
      share one column and can be reordered; desktop is unchanged. */
-  .hn-page:is(.zoho-page, .salesforce-page) .hn-overview-grid {
+  .hn-page:is(.zoho-page, .salesforce-page, .cs-page) .hn-overview-grid {
     display: flex;
     flex-direction: column;
     gap: 0;
   }
-  .hn-page:is(.zoho-page, .salesforce-page) .hn-overview-copy {
+  .hn-page:is(.zoho-page, .salesforce-page, .cs-page) .hn-overview-copy {
     display: contents;
   }
-  .hn-page:is(.zoho-page, .salesforce-page) .hn-overview-copy > .hn-eyebrow {
+  .hn-page:is(.zoho-page, .salesforce-page, .cs-page) .hn-overview-copy > .hn-eyebrow {
     align-self: flex-start;
   }
-  .hn-page:is(.zoho-page, .salesforce-page) .hn-overview-media {
+  .hn-page:is(.zoho-page, .salesforce-page, .cs-page) .hn-overview-media {
     order: 1;
     margin-top: 28px;
   }
-  .hn-page:is(.zoho-page, .salesforce-page) .hn-overview-points {
+  .hn-page:is(.zoho-page, .salesforce-page, .cs-page) .hn-overview-points {
     order: 2;
   }
 }
@@ -1329,6 +1397,78 @@
   }
   .hn-page .hn-eco-app p {
     font-size: 16px;
+  }
+}
+/* rows with the tools as tags under the text (the custom software page's
+   tech stack): code and name keep to the top, the tags sit under the text */
+/* (was: code and name spanning both rows, the name centred in them, so it
+   sat lower than its code)
+.hn-eco-app--tags .hn-eco-code,
+.hn-eco-app--tags h3 {
+  grid-row: span 2;
+}
+.hn-page .hn-eco-app--tags h3 {
+  align-self: center;
+} */
+.hn-eco-app--tags {
+  align-items: start;
+  row-gap: 12px;
+}
+/* now the name sits level with its code: both in the first row, the name
+   centred on the code's 52px height */
+.hn-page .hn-eco-app--tags h3 {
+  display: flex;
+  align-items: center;
+  min-height: 52px;
+}
+/* the card keeps its own height and stays in view below the header while
+   the rows scroll past, as the about band's big number does (desktop) */
+@media (min-width: 992px) {
+  .hn-eco-grid--sticky {
+    align-items: start;
+  }
+  .hn-eco-grid--sticky .hn-eco-suite {
+    position: sticky;
+    top: 110px;
+  }
+}
+.hn-eco-tags {
+  grid-column: 3;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hn-eco-tags li {
+  padding: 4px 11px;
+  border: 1px solid var(--hn-line-dark);
+  border-radius: 999px;
+  color: var(--hn-on-dark);
+  font-size: 13px;
+  line-height: 1.4;
+}
+.hn-ecosystem.hn-light .hn-eco-tags li {
+  border-color: var(--hn-line);
+  color: var(--hn-muted);
+}
+@media (max-width: 767.98px) {
+  .hn-eco-app--tags {
+    row-gap: 4px;
+  }
+  .hn-eco-app--tags .hn-eco-code {
+    grid-row: span 3;
+  }
+  .hn-eco-app--tags h3 {
+    grid-row: auto;
+  }
+  .hn-page .hn-eco-app--tags h3 {
+    min-height: 44px; /* the phone code tile's height */
+  }
+  .hn-eco-tags {
+    grid-column: 2;
+    margin-top: 8px;
   }
 }
 
@@ -2931,6 +3071,8 @@ img.hn-avatar {
    * What we do — Zoho and Salesforce pages only (tester's list, 15 Dec)
    The homepage keeps its own look; these rules need .zoho-page or
    .salesforce-page.
+   (16 Dec: and .cs-page, the custom software page, so the three pages
+   share one design on every screen size)
    ============================================================ */
 /* desktop (item 9): the description in a light band above the picture,
    and the whole 16:9 picture below it — nothing laid over it, nothing cut
@@ -2939,17 +3081,17 @@ img.hn-avatar {
    (Was: the picture pinned to the panel's bottom with the text and a
    blurred copy over its top 70px, and ~95px of empty list below.) */
 @media (min-width: 992px) {
-  .hn-page:is(.zoho-page, .salesforce-page) .hn-spotlight {
+  .hn-page:is(.zoho-page, .salesforce-page, .cs-page) .hn-spotlight {
     container-type: inline-size; /* 100cqw = the card's width */
   }
   /* the right-hand column is 59% of the card (0.82fr / 1.18fr) */
-  .hn-page:is(.zoho-page, .salesforce-page) .hn-service-stage {
+  .hn-page:is(.zoho-page, .salesforce-page, .cs-page) .hn-service-stage {
     min-height: calc(var(--hn-service-band, 150px) + 59cqw * 941 / 1672);
   }
-  .hn-page:is(.zoho-page, .salesforce-page) .hn-service-bg {
+  .hn-page:is(.zoho-page, .salesforce-page, .cs-page) .hn-service-bg {
     background: var(--hn-mist);
   }
-  .hn-page:is(.zoho-page, .salesforce-page) .hn-service-info {
+  .hn-page:is(.zoho-page, .salesforce-page, .cs-page) .hn-service-info {
     position: relative;
     top: auto;
     /* as tall as the longest description (home-new.js), so every picture
@@ -2961,13 +3103,13 @@ img.hn-avatar {
     color: var(--hn-navy);
     text-shadow: none;
   }
-  .hn-page:is(.zoho-page, .salesforce-page) .hn-service-info h3 {
+  .hn-page:is(.zoho-page, .salesforce-page, .cs-page) .hn-service-info h3 {
     color: var(--hn-navy);
   }
-  .hn-page:is(.zoho-page, .salesforce-page) .hn-service-info p {
+  .hn-page:is(.zoho-page, .salesforce-page, .cs-page) .hn-service-info p {
     color: #3d4f57;
   }
-  .hn-page:is(.zoho-page, .salesforce-page) .hn-service-bg img:not(.hn-service-backdrop) {
+  .hn-page:is(.zoho-page, .salesforce-page, .cs-page) .hn-service-bg img:not(.hn-service-backdrop) {
     position: relative;
     inset: auto;
     /* never stretched: when the list is the taller side (narrow desktops),
@@ -2978,11 +3120,11 @@ img.hn-avatar {
     -webkit-mask-image: none;
     mask-image: none;
   }
-  .hn-page:is(.zoho-page, .salesforce-page) .hn-service-bg .hn-service-backdrop {
+  .hn-page:is(.zoho-page, .salesforce-page, .cs-page) .hn-service-bg .hn-service-backdrop {
     display: none;
   }
   /* the six services fill the card's height in equal rows */
-  .hn-page:is(.zoho-page, .salesforce-page) .hn-service-menu {
+  .hn-page:is(.zoho-page, .salesforce-page, .cs-page) .hn-service-menu {
     display: grid;
     grid-auto-rows: 1fr;
   }
@@ -2992,25 +3134,25 @@ img.hn-avatar {
    slide. Now: the picture (rounded, nothing over it) and the description
    as plain text under it. */
 @media (max-width: 767.98px) {
-  .hn-page:is(.zoho-page, .salesforce-page) .hn-service-bg .hn-service-backdrop,
-  .hn-page:is(.zoho-page, .salesforce-page) .hn-service-body::before {
+  .hn-page:is(.zoho-page, .salesforce-page, .cs-page) .hn-service-bg .hn-service-backdrop,
+  .hn-page:is(.zoho-page, .salesforce-page, .cs-page) .hn-service-body::before {
     display: none;
   }
-  /* .hn-page:is(.zoho-page, .salesforce-page) .hn-service-body {
+  /* .hn-page:is(.zoho-page, .salesforce-page, .cs-page) .hn-service-body {
     padding: 4px 14px 18px;
   }
-  .hn-page:is(.zoho-page, .salesforce-page) .hn-service-body::after {
+  .hn-page:is(.zoho-page, .salesforce-page, .cs-page) .hn-service-body::after {
     margin: 18px -14px -18px;
   }
      padding on the panel kept 22px of every CLOSED panel showing (grey
      gaps between the services); the space is now margins on what is inside,
      which fold away with the panel */
   /* frosted card over the picture, replaced (feedback 15 Dec: "not proper")
-  .hn-page:is(.zoho-page, .salesforce-page) .hn-service-body::after {
+  .hn-page:is(.zoho-page, .salesforce-page, .cs-page) .hn-service-body::after {
     order: 2; ( after the card (the picture and card are ordered 0 and 1) )
     margin-top: 18px; ( the line under the panel, full width )
   }
-  .hn-page:is(.zoho-page, .salesforce-page) .hn-service-bg img:not(.hn-service-backdrop) {
+  .hn-page:is(.zoho-page, .salesforce-page, .cs-page) .hn-service-bg img:not(.hn-service-backdrop) {
     order: 0;
     ( margin-top: 0; )
     width: calc(100% - 28px);
@@ -3020,7 +3162,7 @@ img.hn-avatar {
     mask-image: none;
     will-change: transform;
   }
-  .hn-page:is(.zoho-page, .salesforce-page) .hn-service-info {
+  .hn-page:is(.zoho-page, .salesforce-page, .cs-page) .hn-service-info {
     order: 1;
     position: relative;
     z-index: 1;
@@ -3035,17 +3177,17 @@ img.hn-avatar {
     box-shadow: 0 12px 26px rgba(25, 43, 51, 0.12);
     will-change: transform;
   }
-  .hn-page:is(.zoho-page, .salesforce-page) .hn-service-info p {
+  .hn-page:is(.zoho-page, .salesforce-page, .cs-page) .hn-service-info p {
     color: #24363e;
   }
   */
   /* the open service is one plain block, continuing the tapped row: the
      same light background and orange edge, the whole picture (rounded),
      then the description as ordinary text under it. Nothing overlaps. */
-  .hn-page:is(.zoho-page, .salesforce-page) .hn-service-bg.is-active {
+  .hn-page:is(.zoho-page, .salesforce-page, .cs-page) .hn-service-bg.is-active {
     box-shadow: inset 3px 0 0 var(--hn-orange, #f15a26);
   }
-  .hn-page:is(.zoho-page, .salesforce-page) .hn-service-bg img:not(.hn-service-backdrop) {
+  .hn-page:is(.zoho-page, .salesforce-page, .cs-page) .hn-service-bg img:not(.hn-service-backdrop) {
     order: 0;
     width: calc(100% - 36px);
     height: auto;
@@ -3056,7 +3198,7 @@ img.hn-avatar {
     -webkit-mask-image: none;
     mask-image: none;
   }
-  .hn-page:is(.zoho-page, .salesforce-page) .hn-service-info {
+  .hn-page:is(.zoho-page, .salesforce-page, .cs-page) .hn-service-info {
     order: 1;
     position: static;
     margin: 0;
@@ -3066,11 +3208,11 @@ img.hn-avatar {
     box-shadow: none;
     text-shadow: none;
   }
-  .hn-page:is(.zoho-page, .salesforce-page) .hn-service-info p {
+  .hn-page:is(.zoho-page, .salesforce-page, .cs-page) .hn-service-info p {
     margin: 0;
     color: #3d4f57;
   }
-  .hn-page:is(.zoho-page, .salesforce-page) .hn-service-body::after {
+  .hn-page:is(.zoho-page, .salesforce-page, .cs-page) .hn-service-body::after {
     order: 2; /* the line under the panel, full width, last */
   }
   /* a list of separate cards (feedback 15 Dec: "more user friendly"):
@@ -3079,15 +3221,15 @@ img.hn-avatar {
      the picture and text, with an orange edge. The arrow points down on a
      closed card and up on the open one, so it shows what a tap will do.
      Every title starts at the same place (the open one used to shift). */
-  .hn-page:is(.zoho-page, .salesforce-page) .hn-spotlight {
+  .hn-page:is(.zoho-page, .salesforce-page, .cs-page) .hn-spotlight {
     overflow: visible;
     border: 0;
     border-radius: 0;
     background: none;
     box-shadow: none;
   }
-  .hn-page:is(.zoho-page, .salesforce-page) .hn-service-choice,
-  .hn-page:is(.zoho-page, .salesforce-page) .hn-service-choice.is-active {
+  .hn-page:is(.zoho-page, .salesforce-page, .cs-page) .hn-service-choice,
+  .hn-page:is(.zoho-page, .salesforce-page, .cs-page) .hn-service-choice.is-active {
     overflow: hidden;
     padding: 16px 12px 16px 16px;
     border: 0;
@@ -3096,42 +3238,42 @@ img.hn-avatar {
     box-shadow: inset 0 0 0 1px rgba(25, 43, 51, 0.1), 0 4px 14px rgba(25, 43, 51, 0.05);
     transition: border-radius 0.4s ease, box-shadow 0.4s ease, color 0.35s;
   }
-  .hn-page:is(.zoho-page, .salesforce-page) .hn-service-choice:not([data-service="0"]) {
+  .hn-page:is(.zoho-page, .salesforce-page, .cs-page) .hn-service-choice:not([data-service="0"]) {
     margin-top: 10px;
   }
-  .hn-page:is(.zoho-page, .salesforce-page) .hn-service-choice.is-active {
+  .hn-page:is(.zoho-page, .salesforce-page, .cs-page) .hn-service-choice.is-active {
     border-radius: 16px 16px 0 0;
     /* top and right edges only: the card carries on into the panel below */
     box-shadow: inset 0 1px 0 rgba(241, 90, 38, 0.3), inset -1px 0 0 rgba(241, 90, 38, 0.3);
   }
-  .hn-page:is(.zoho-page, .salesforce-page) .hn-service-choice .hn-choice-arrow {
+  .hn-page:is(.zoho-page, .salesforce-page, .cs-page) .hn-service-choice .hn-choice-arrow {
     transform: rotate(135deg); /* ↗ turned to point down: "open" */
   }
-  .hn-page:is(.zoho-page, .salesforce-page) .hn-service-choice.is-active .hn-choice-arrow {
+  .hn-page:is(.zoho-page, .salesforce-page, .cs-page) .hn-service-choice.is-active .hn-choice-arrow {
     transform: rotate(-45deg); /* pointing up: "close" */
   }
-  .hn-page:is(.zoho-page, .salesforce-page) .hn-service-bg {
+  .hn-page:is(.zoho-page, .salesforce-page, .cs-page) .hn-service-bg {
     border-radius: 0 0 16px 16px;
     background: #fff;
   }
-  .hn-page:is(.zoho-page, .salesforce-page) .hn-service-bg.is-active {
+  .hn-page:is(.zoho-page, .salesforce-page, .cs-page) .hn-service-bg.is-active {
     box-shadow:
       inset 3px 0 0 var(--hn-orange, #f15a26),
       inset -1px 0 0 rgba(241, 90, 38, 0.3),
       inset 0 -1px 0 rgba(241, 90, 38, 0.3),
       0 16px 24px -12px rgba(25, 43, 51, 0.16);
   }
-  .hn-page:is(.zoho-page, .salesforce-page) .hn-service-body {
+  .hn-page:is(.zoho-page, .salesforce-page, .cs-page) .hn-service-body {
     border-radius: 0 0 16px 16px;
   }
-  .hn-page:is(.zoho-page, .salesforce-page) .hn-service-bg img:not(.hn-service-backdrop) {
+  .hn-page:is(.zoho-page, .salesforce-page, .cs-page) .hn-service-bg img:not(.hn-service-backdrop) {
     width: calc(100% - 30px);
     margin: 0 14px 0 16px;
   }
-  .hn-page:is(.zoho-page, .salesforce-page) .hn-service-info {
+  .hn-page:is(.zoho-page, .salesforce-page, .cs-page) .hn-service-info {
     padding: 14px 16px 18px 17px;
   }
-  .hn-page:is(.zoho-page, .salesforce-page) .hn-service-body::after {
+  .hn-page:is(.zoho-page, .salesforce-page, .cs-page) .hn-service-body::after {
     display: none; /* the cards are apart: no line needed */
   }
 }
@@ -3140,10 +3282,10 @@ img.hn-avatar {
    centred, starting ~85px below the label and ending ~85px above the
    last line). Desktop only; stacked, it keeps its 4:3 shape. */
 @media (min-width: 992px) {
-  .hn-page:is(.zoho-page, .salesforce-page) .hn-overview-grid {
+  .hn-page:is(.zoho-page, .salesforce-page, .cs-page) .hn-overview-grid {
     align-items: stretch;
   }
-  .hn-page:is(.zoho-page, .salesforce-page) .hn-overview-media {
+  .hn-page:is(.zoho-page, .salesforce-page, .cs-page) .hn-overview-media {
     aspect-ratio: auto;
     height: 100%;
   }
@@ -3154,6 +3296,11 @@ img.hn-avatar {
      and the woman on the right, rather than cutting both women in half */
   .hn-page.salesforce-page .hn-overview-media img {
     object-position: 88% center;
+  }
+  /* custom software page: its overview picture is the Zoho one for now
+     (a stand-in), so the same framing on the presenter */
+  .hn-page.cs-page .hn-overview-media img {
+    object-position: 46% center;
   }
 }
 @media (max-width: 767.98px) and (prefers-reduced-motion: reduce) {
@@ -3202,4 +3349,51 @@ img.hn-avatar {
   .hn-clients-track ul + ul {
     display: none;
   }
+}
+
+/* ============================================================
+   * Custom software page (.cs-page): readable contrast (Lighthouse,
+   16 Dec 2026), as the Zoho and Salesforce pages had on 15 Dec
+   ============================================================ */
+/* its process is on a dark band: the steps to come were faded (opacity),
+   which took the grey text and orange numbers below a readable contrast.
+   Every step is now solid and the state shows in colour instead: steps to
+   come have a grey number and a softer title, reached ones a warm orange
+   number (#f36a36, readable on the navy) and a white title */
+.hn-page.cs-page .hn-process:not(.hn-light) .hn-step > b,
+.hn-page.cs-page .hn-process:not(.hn-light) .hn-step > div {
+  opacity: 1;
+}
+.hn-page.cs-page .hn-process:not(.hn-light) .hn-step > b {
+  color: #8fa0a7;
+  transition:
+    color 0.5s var(--hn-ease),
+    transform 0.5s var(--hn-ease);
+}
+.hn-page.cs-page .hn-process:not(.hn-light) .hn-step.is-done > b,
+.hn-page.cs-page .hn-process:not(.hn-light) .hn-step.is-active > b {
+  color: #f36a36;
+}
+.hn-page.cs-page .hn-process:not(.hn-light) .hn-step h3 {
+  color: #9fb0b7;
+  transition: color 0.5s var(--hn-ease);
+}
+.hn-page.cs-page .hn-process:not(.hn-light) .hn-step.is-done h3,
+.hn-page.cs-page .hn-process:not(.hn-light) .hn-step.is-active h3 {
+  color: #fff;
+}
+/* the overview's numbers on white: the deeper orange (#c7410f) */
+.hn-page.cs-page .hn-overview.hn-light .hn-overview-points b {
+  color: #c7410f;
+}
+/* the case studies on the soft grey band: label, captions and button */
+.hn-page.cs-page .hn-work--mist .hn-work-eyebrow {
+  color: #c7410f;
+}
+.hn-page.cs-page .hn-work--mist .hn-work-caption p {
+  color: #56656c;
+}
+.hn-page.cs-page .hn-work--mist .hn-work-more:not(:hover) {
+  background: #c7410f;
+  border-color: #c7410f;
 }

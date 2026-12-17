@@ -159,6 +159,49 @@
     opacity 0.5s var(--hn-ease) 0.32s,
     transform 0.6s var(--hn-ease) 0.32s;
 }
+/* ticks under the text (the custom software page's engagement models):
+   they come and go with the text */
+.pf-cloud-more p {
+  margin-top: 13px;
+}
+.pf-cloud-points {
+  display: grid;
+  gap: 7px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 0.2s var(--hn-ease),
+    transform 0.2s var(--hn-ease);
+}
+.pf-cloud.is-active .pf-cloud-points {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.5s var(--hn-ease) 0.42s,
+    transform 0.6s var(--hn-ease) 0.42s;
+}
+.pf-cloud-points li {
+  position: relative;
+  padding-left: 24px;
+  color: #fff;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+.pf-cloud-points li::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  top: 0.32em;
+  width: 11px;
+  height: 6px;
+  border-left: 2px solid var(--hn-orange);
+  border-bottom: 2px solid var(--hn-orange);
+  transform: rotate(-45deg);
+}
 /* desktop: a closed panel shows only its title, turned on its side */
 /* (before: the real title was turned round, so it jumped from sideways to
    flat in one frame, and the text re-wrapped as the panel grew)
@@ -292,6 +335,19 @@
     margin: 0;
     padding-top: 13px;
   }
+  /* with ticks: the text and ticks open together, and the open panel is
+     taller to fit them */
+  .pf-cloud-more {
+    min-height: 0;
+    overflow: hidden;
+  }
+  .pf-cloud-more p {
+    overflow: visible;
+  }
+  .pf-cloud--points,
+  .pf-cloud--points.is-active {
+    --pf-open-h: 500px;
+  }
 }
 @media (max-width: 767.98px) {
   .pf-cloud-panels {
@@ -415,6 +471,41 @@
 .hn-js .pf-value-grid.is-in .pf-value-item {
   opacity: 1;
   transform: none;
+}
+/* four columns (the custom software page's "Why custom"): 2 × 2 on
+   tablets and small laptops, the second row under a rule */
+/* (tablets and up only: on phones the columns stack, as with three) */
+@media (min-width: 768px) {
+  .pf-value-grid--4 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .pf-value-grid--4 .pf-value-item {
+    padding: 38px 28px 40px;
+  }
+  .pf-value-grid--4 .pf-value-item:first-child {
+    padding-left: 0;
+  }
+  .pf-value-grid--4 .pf-value-item:last-child {
+    padding-right: 0;
+  }
+}
+@media (min-width: 768px) and (max-width: 1199.98px) {
+  .pf-value-grid--4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pf-value-grid--4 .pf-value-item:nth-child(odd) {
+    padding-left: 0;
+    border-left: 0;
+  }
+  .pf-value-grid--4 .pf-value-item:nth-child(even) {
+    padding-right: 0;
+  }
+  .pf-value-grid--4 .pf-value-item:nth-child(n + 3) {
+    border-top: 1px solid var(--hn-line-dark);
+  }
+  .pf-value.hn-light .pf-value-grid--4 .pf-value-item:nth-child(n + 3) {
+    border-top-color: var(--hn-line);
+  }
 }
 @media (max-width: 767.98px) {
   .pf-value-grid {
@@ -773,6 +864,8 @@
   .pf-cloud,
   .pf-cloud img,
   .pf-cloud p,
+  .pf-cloud-points,
+  .pf-cloud.is-active .pf-cloud-points,
   .pf-cloud.is-active p,
   .pf-cloud h3,
   .pf-cloud.is-active h3,

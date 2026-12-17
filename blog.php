@@ -1,6 +1,8 @@
 <?php
-$page_title       = 'Blogs – Media Clock';
-$page_description = 'Guides on mobile apps, websites and digital growth for Australian businesses, from the Media Clock team.';
+// was (SEO update, 17 Dec): $page_title       = 'Blogs – Media Clock';
+$page_title       = 'Technology, App Development & Marketing Blogs | Media Clock';
+// was (SEO update, 17 Dec): $page_description = 'Guides on mobile apps, websites and digital growth for Australian businesses, from the Media Clock team.';
+$page_description = 'Explore expert insights, guides and industry updates on mobile app development, custom software, website design, technology and digital marketing.';
 $page_canonical   = 'https://mediaclock.com.au/blog/';
 $page_css         = ['service', 'blog'];
 $page_js          = 'blog';

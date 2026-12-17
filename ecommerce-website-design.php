@@ -1,6 +1,7 @@
 <?php
 $page_title       = 'eCommerce Website Design – Media Clock';
-$page_description = 'eCommerce website design on Shopify, WooCommerce, Magento, BigCommerce and more: secure, scalable online stores built for Australian businesses.';
+// was (SEO update, 17 Dec): $page_description = 'eCommerce website design on Shopify, WooCommerce, Magento, BigCommerce and more: secure, scalable online stores built for Australian businesses.';
+$page_description = 'Grow your online business with custom and professional eCommerce website design services. We build responsive online stores designed to improve user experience and sales.';
 $page_canonical   = 'https://mediaclock.com.au/ecommerce-website-design/';
 $page_css         = ['service', 'ecommerce-website-design'];
 include 'includes/layout/header.php';

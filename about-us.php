@@ -1,6 +1,8 @@
 <?php
-$page_title       = 'About us – Media Clock';
-$page_description = 'Media Clock crafts tailored software, web and mobile apps for Australian businesses, built on innovation, quality and collaboration.';
+// was (SEO update, 17 Dec): $page_title       = 'About us – Media Clock';
+$page_title       = 'About Media Clock | Software & Digital Solutions Company';
+// was (SEO update, 17 Dec): $page_description = 'Media Clock crafts tailored software, web and mobile apps for Australian businesses, built on innovation, quality and collaboration.';
+$page_description = 'Get to know Media Clock, a technology and digital solutions company delivering mobile apps, custom software, AI solutions, CRM integration and digital marketing services.';
 $page_canonical   = 'https://mediaclock.com.au/about-us/';
 $page_css         = ['service', 'about-us'];
 include 'includes/layout/header.php';

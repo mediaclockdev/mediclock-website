@@ -1,6 +1,8 @@
 <?php
-$page_title       = 'iOS App Development Melbourne | Media Clock';
-$page_description = 'iPhone and iPad app developers in Melbourne since 2017. We handle design, build and App Store submission, with an NDA upfront and full code ownership.';
+// was (SEO update, 17 Dec): $page_title       = 'iOS App Development Melbourne | Media Clock';
+$page_title       = 'iOS App Development Services Melbourne | Media Clock';
+// was (SEO update, 17 Dec): $page_description = 'iPhone and iPad app developers in Melbourne since 2017. We handle design, build and App Store submission, with an NDA upfront and full code ownership.';
+$page_description = 'Build powerful iPhone and iPad applications with Media Clock. Our iOS app development team creates custom, scalable and user-friendly Apple applications.';
 $page_canonical   = 'https://mediaclock.com.au/ios-development/';
 $page_css         = ['service', 'ios-development'];
 include 'includes/layout/header.php';

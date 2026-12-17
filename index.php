@@ -1,6 +1,8 @@
 <?php
-$page_title       = 'Best Mobile App & Website Development service in Australia';
-$page_description = 'Media Clock scopes, designs and develops mobile apps, web apps, websites and bespoke software for Australian businesses. Book a free consultation.';
+// was (SEO update, 17 Dec): $page_title       = 'Best Mobile App & Website Development service in Australia';
+$page_title       = 'Custom Software, Mobile App, CRM & AI Solutions | Media Clock';
+// was (SEO update, 17 Dec): $page_description = 'Media Clock scopes, designs and develops mobile apps, web apps, websites and bespoke software for Australian businesses. Book a free consultation.';
+$page_description = 'Media Clock delivers custom software development, mobile app development, CRM implementation and integration, and AI solutions to help Australian businesses work smarter and grow.';
 // $page_css         = 'home';
 // $page_js          = 'home';
 /* the new design (was /home-new/, live from 11 Dec 2026). The old homepage
@@ -12,7 +14,8 @@ $page_description = 'Media Clock scopes, designs and develops mobile apps, web a
 $page_css         = ['home-new'];
 $page_css_late    = ['quote-modal']; // speed: the popup's styles load after first paint
 $page_css_inline  = true;            // speed: main + page CSS written into the page (layout/header.php)
-$page_preload_image = 'pages/home-new/hero/globe-poster-1280.webp'; // speed: hero picture starts loading first
+// $page_preload_image = 'pages/home-new/hero/globe-poster-1280.webp'; // speed: hero picture starts loading first
+// (off while the hero is the 3D background, which has no picture: put it back with 'hero_3d' => false)
 $page_js          = 'home-new';
 $page_fonts       = 'https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap';
 /* speed: tracking tags wait for the first scroll/tap (see layout/header.php) */

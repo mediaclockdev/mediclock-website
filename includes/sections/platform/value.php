@@ -13,7 +13,8 @@
          'title'   => 'More Than a CRM.',    // plain part of the heading
          'accent'  => 'A Governed Operating Platform.',  // orange part
          'intro'   => '…',
-         'items'   => [ ['Title', 'Text'], … ],   // three read best
+         'items'   => [ ['Title', 'Text'], … ],   // three read best; four (custom
+                                                 // software page) sit 2 × 2 on tablets
          'theme'   => 'dark',                // optional, 'dark' (default) or 'light'
      ];
    ============================================================ */
@@ -39,7 +40,8 @@ $pfV = ($pf_value ?? []) + [
             <?php endif; ?>
         </div>
         <!-- the top rule draws across once the grid is in view (.is-in, home-new.js) -->
-        <div class="pf-value-grid hn-reveal">
+        <?php /* <div class="pf-value-grid hn-reveal"> */ ?>
+        <div class="pf-value-grid<?= count($pfV['items']) === 4 ? ' pf-value-grid--4' : '' ?> hn-reveal">
             <?php foreach ($pfV['items'] as $pfI => $pfItem): ?>
             <article class="pf-value-item" style="--pf-i:<?= (int) $pfI ?>">
                 <span class="pf-value-num"><?= str_pad((string) ($pfI + 1), 2, '0', STR_PAD_LEFT) ?></span>

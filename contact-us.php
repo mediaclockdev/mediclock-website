@@ -1,6 +1,8 @@
 <?php
-$page_title       = 'Get In Touch – Media Clock';
-$page_description = 'Contact Media Clock: call 03 9016 4442 or 0410 576 590, email info@mediaclock.com.au, or book a free consultation with our Melbourne, Sydney, Brisbane or Hobart team.';
+// was (SEO update, 17 Dec): $page_title       = 'Get In Touch – Media Clock';
+$page_title       = 'Contact Media Clock | Software & Digital Solutions';
+// was (SEO update, 17 Dec): $page_description = 'Contact Media Clock: call 03 9016 4442 or 0410 576 590, email info@mediaclock.com.au, or book a free consultation with our Melbourne, Sydney, Brisbane or Hobart team.';
+$page_description = 'Contact Media Clock for mobile app development, custom software, website design and digital marketing services. Discuss your project with our team.';
 $page_canonical   = 'https://mediaclock.com.au/contact-us/';
 $page_css         = ['service', 'contact-us'];
 $page_js          = 'contact-us';

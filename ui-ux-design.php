@@ -1,6 +1,8 @@
 <?php
-$page_title       = 'UI/UX Design – Media Clock';
-$page_description = 'UI/UX design for websites, web and mobile apps: process flows, personas, wireframes and high-fidelity designs, at a fixed cost with unlimited revisions.';
+// was (SEO update, 17 Dec): $page_title       = 'UI/UX Design – Media Clock';
+$page_title       = 'UI/UX Design Services Melbourne | Media Clock';
+// was (SEO update, 17 Dec): $page_description = 'UI/UX design for websites, web and mobile apps: process flows, personas, wireframes and high-fidelity designs, at a fixed cost with unlimited revisions.';
+$page_description = 'Media Clock provides professional UI/UX design services, creating intuitive website and mobile app interfaces that improve usability and deliver engaging digital experiences.';
 $page_canonical   = 'https://mediaclock.com.au/ui-ux-design/';
 $page_css         = ['service', 'ui-ux-design'];
 include 'includes/layout/header.php';

@@ -1,6 +1,8 @@
 <?php
-$page_title       = 'Website Development – Media Clock';
-$page_description = 'Website development for Australian businesses: informative, responsive, lead generation, brand awareness and NDIS websites that work on every device.';
+// was (SEO update, 17 Dec): $page_title       = 'Website Development – Media Clock';
+$page_title       = 'Website Development and Design Services Melbourne | Media Clock';
+// was (SEO update, 17 Dec): $page_description = 'Website development for Australian businesses: informative, responsive, lead generation, brand awareness and NDIS websites that work on every device.';
+$page_description = 'Looking for a website development company in Melbourne? Media Clock builds responsive, user-friendly and SEO-ready websites tailored to your business goals.';
 $page_canonical   = 'https://mediaclock.com.au/website-development/';
 $page_css         = ['service', 'website-development'];
 include 'includes/layout/header.php';

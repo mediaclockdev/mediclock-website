@@ -1,6 +1,8 @@
 <?php
-$page_title       = 'Web Application – Media Clock';
-$page_description = 'Custom web application development for Australian businesses: bespoke systems that replace manual, paper-based processes. Book a free consultation.';
+// was (SEO update, 17 Dec): $page_title       = 'Web Application – Media Clock';
+$page_title       = 'Custom Web Application Development Company | Media Clock';
+// was (SEO update, 17 Dec): $page_description = 'Custom web application development for Australian businesses: bespoke systems that replace manual, paper-based processes. Book a free consultation.';
+$page_description = 'Need custom software for your business? Media Clock provides tailored custom software development services in Melbourne, building scalable web applications and business solutions.';
 $page_canonical   = 'https://mediaclock.com.au/web-application/';
 $page_css         = ['service', 'web-application'];
 include 'includes/layout/header.php';

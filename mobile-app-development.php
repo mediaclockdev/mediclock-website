@@ -1,6 +1,8 @@
 <?php
-$page_title       = 'Mobile App Development – Media Clock';
-$page_description = 'Need a custom mobile app? Our expert team delivers top-tier mobile app development services, eCommerce & custom solutions near you. Get an instant quote today!';
+// was (SEO update, 17 Dec): $page_title       = 'Mobile App Development – Media Clock';
+$page_title       = 'Custom Mobile App Development Company Melbourne | Media Clock';
+// was (SEO update, 17 Dec): $page_description = 'Need a custom mobile app? Our expert team delivers top-tier mobile app development services, eCommerce & custom solutions near you. Get an instant quote today!';
+$page_description = 'Looking for a custom mobile app development company in Melbourne? Media Clock builds custom iOS and Android apps designed around your business needs. Get a quote today.';
 $page_canonical   = 'https://mediaclock.com.au/mobile-app-development/';
 $page_css         = 'service';
 include 'includes/layout/header.php';

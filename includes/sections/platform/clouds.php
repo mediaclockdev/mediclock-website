@@ -15,7 +15,9 @@
          'accent'  => 'How You Operate.',        // orange part
          'intro'   => '…',
          'items'   => [ ['title' => '…', 'text' => '…', 'image' => 'pages/…/x.webp',
-                         'alt' => '…', 'position' => '…' (optional)], … ],
+                         'alt' => '…', 'position' => '…' (optional),
+                         'points' => ['…', …] (optional: ticks under the text,
+                         custom software page)], … ],
          'theme'   => 'dark',                // optional, 'dark' (default) or 'light'
      ];
    Pictures are square (1200 × 1200, with a name-800.webp copy for phones):
@@ -50,7 +52,8 @@ $pfC = ($pf_clouds ?? []) + [
                 $pfHasSmall = is_file(dirname(__DIR__, 3) . '/assets/images/' . $pfSmall);
                 $pfTextId = 'pf-' . $pfC['id'] . '-text-' . $pfI;
             ?>
-            <article class="pf-cloud<?= $pfI === 0 ? ' is-active' : '' ?>">
+            <?php /* <article class="pf-cloud<?= $pfI === 0 ? ' is-active' : '' ?>"> */ ?>
+            <article class="pf-cloud<?= !empty($pfItem['points']) ? ' pf-cloud--points' : '' ?><?= $pfI === 0 ? ' is-active' : '' ?>">
                 <img src="<?= $e(img_src($pfItem['image'])) ?>" alt="<?= $e($pfItem['alt'] ?? '') ?>"
                     <?php if ($pfHasSmall): ?>
                     srcset="<?= $e(img_src($pfSmall)) ?> 800w, <?= $e(img_src($pfItem['image'])) ?> 1200w"
@@ -65,11 +68,21 @@ $pfC = ($pf_clouds ?? []) + [
                     <!-- the title is the panel's button (keyboard and screen readers);
                          a click anywhere on the panel opens it too (platform.js) -->
                     <h3><button type="button" class="pf-cloud-toggle" aria-expanded="<?= $pfI === 0 ? 'true' : 'false' ?>" aria-controls="<?= $e($pfTextId) ?>"><?= $e($pfItem['title']) ?></button></h3>
+                    <?php /* <p id="<?= $e($pfTextId) ?>"><?= $e($pfItem['text']) ?></p> */ ?>
+                    <?php if (empty($pfItem['points'])): ?>
                     <p id="<?= $e($pfTextId) ?>"><?= $e($pfItem['text']) ?></p>
+                    <?php else: ?>
+                    <div class="pf-cloud-more" id="<?= $e($pfTextId) ?>">
+                        <p><?= $e($pfItem['text']) ?></p>
+                        <ul class="pf-cloud-points">
+                            <?php foreach ($pfItem['points'] as $pfPoint): ?><li><?= $e($pfPoint) ?></li><?php endforeach; ?>
+                        </ul>
+                    </div>
+                    <?php endif; ?>
                 </div>
             </article>
             <?php endforeach; ?>
         </div>
     </div>
 </section>
-<?php unset($pfC, $pfI, $pfItem, $pfSmall, $pfHasSmall, $pfTextId); ?>
+<?php unset($pfC, $pfI, $pfItem, $pfSmall, $pfHasSmall, $pfTextId, $pfPoint); ?>

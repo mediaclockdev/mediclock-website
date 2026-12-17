@@ -1,6 +1,8 @@
 <?php
-$page_title       = 'Business Digitisation – Media Clock';
-$page_description = 'Business digitisation: business name consultation, logo and branding, business cards, letterheads, email signatures and professional email setup.';
+// was (SEO update, 17 Dec): $page_title       = 'Business Digitisation – Media Clock';
+$page_title       = 'Business Digitisation Services Melbourne | Media Clock';
+// was (SEO update, 17 Dec): $page_description = 'Business digitisation: business name consultation, logo and branding, business cards, letterheads, email signatures and professional email setup.';
+$page_description = 'Modernise your operations with business digitisation, AI automation and intelligent software solutions. Media Clock helps businesses streamline workflows and improve efficiency.';
 $page_canonical   = 'https://mediaclock.com.au/business-digitisation/';
 $page_css         = ['service', 'business-digitisation'];
 include 'includes/layout/header.php';

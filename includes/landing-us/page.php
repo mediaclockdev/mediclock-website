@@ -145,9 +145,30 @@ unset($usFaq, $usQ, $usA);
      A successful form sends the dataLayer event in 'lead_event'
      ("us_app_lead" on the US page, "uk_app_lead" on the UK page).
      The AU ad pages' tags (includes/landing/header.php) are not loaded here. -->
+    <?php /* Google tags: the same ones, in the same place, as the Melbourne
+       and Perth ad pages (includes/landing/header.php): Tag Manager, the
+       Google tag G-ZS0TL9XVCJ and the site verification. Their Meta Pixel
+       is not copied here. */ ?>
+        <!-- Google Tag Manager -->
+        <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+        new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+        j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+        'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+        })(window,document,'script','dataLayer','GTM-WTQJKQL7');</script>
+        <!-- End Google Tag Manager -->
+         
+         
+        <!-- Google tag (gtag.js) --> <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZS0TL9XVCJ"></script> <script>   window.dataLayer = window.dataLayer || [];   function gtag(){dataLayer.push(arguments);}   gtag('js', new Date());   gtag('config', 'G-ZS0TL9XVCJ'); </script>
+         
+         
+        <meta name="google-site-verification" content="H0HJjZ_uq-KFAKhilx8xKqBZ61Si_mV-RvAJPfy0QaY" />
 </head>
 
 <body>
+     <!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-WTQJKQL7"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
     <a class="skip" href="#main">Skip to main content</a>
 
     <!-- header: /home-new/'s site header, with this page's own content

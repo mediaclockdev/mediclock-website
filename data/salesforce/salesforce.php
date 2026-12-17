@@ -50,8 +50,12 @@ return [
         'cta'          => 'Book a Salesforce Scoping Call',
         'cta_2'        => 'Explore Salesforce Services',
         'cta_2_href'   => '#services',
-        'image'        => 'pages/salesforce/hero.webp',      // 1920 × 1080
-        'image_sm'     => 'pages/salesforce/hero-960.webp',  // 960 × 540, phones
+        // 17 Dec: new banner picture (the laptop with Salesforce on screen),
+        // so the hero no longer repeats the overview's team photo (tester item 18)
+        // 'image'        => 'pages/salesforce/hero.webp',      // 1920 × 1080
+        // 'image_sm'     => 'pages/salesforce/hero-960.webp',  // 960 × 540, phones
+        'image'        => 'pages/salesforce/hero-desk.webp',      // 1920 × 806
+        'image_sm'     => 'pages/salesforce/hero-desk-960.webp',  // 960 × 403, phones
     ],
 
     // * Tools strip at the foot of the hero: the design's "Salesforce capabilities"

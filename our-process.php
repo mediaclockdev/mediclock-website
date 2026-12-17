@@ -1,6 +1,8 @@
 <?php
-$page_title       = 'Our Process – Media Clock';
-$page_description = 'How Media Clock delivers web and mobile apps: initial planning and analysis, proof of concept, then full software development.';
+// was (SEO update, 17 Dec): $page_title       = 'Our Process – Media Clock';
+$page_title       = 'Our Development Process | Media Clock Melbourne';
+// was (SEO update, 17 Dec): $page_description = 'How Media Clock delivers web and mobile apps: initial planning and analysis, proof of concept, then full software development.';
+$page_description = 'Discover how Media Clock transforms business ideas into digital products through strategy, planning, design, development, testing and ongoing support.';
 $page_canonical   = 'https://mediaclock.com.au/our-process/';
 $page_css         = ['service', 'our-process'];
 include 'includes/layout/header.php';
