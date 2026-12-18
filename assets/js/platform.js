@@ -153,4 +153,51 @@
       });
     });
   });
+
+  /* * What you can build, AppSheet page (usecases.php) — one row chosen at a
+     time: its picture fades in and the line under it names it. Hover (after
+     a moment), click/tap, or the up/down arrow keys. */
+  document.querySelectorAll("[data-pf-usecases]").forEach(function (root) {
+    const items = [...root.querySelectorAll(".pf-uc-item")];
+    const btns = [...root.querySelectorAll(".pf-uc-btn")];
+    const pics = [...root.querySelectorAll(".pf-uc-pic")];
+    const count = root.querySelector(".pf-uc-count");
+    const name = root.querySelector(".pf-uc-name");
+    if (!items.length || btns.length !== items.length) return;
+    const hover = matchMedia("(hover: hover)");
+    const choose = function (index) {
+      items.forEach(function (item, i) {
+        item.classList.toggle("is-active", i === index);
+        btns[i].setAttribute("aria-pressed", i === index ? "true" : "false");
+        if (pics[i]) pics[i].classList.toggle("is-active", i === index);
+      });
+      if (count) count.textContent = String(index + 1).padStart(2, "0");
+      if (name) name.textContent = btns[index].textContent;
+    };
+    let timer = 0;
+    items.forEach(function (item, index) {
+      item.addEventListener("pointerenter", function (ev) {
+        if (ev.pointerType !== "mouse" || !hover.matches) return;
+        clearTimeout(timer);
+        timer = setTimeout(function () {
+          choose(index);
+        }, 90);
+      });
+      item.addEventListener("pointerleave", function () {
+        clearTimeout(timer);
+      });
+      btns[index].addEventListener("click", function () {
+        clearTimeout(timer);
+        choose(index);
+      });
+      btns[index].addEventListener("keydown", function (ev) {
+        const step = { ArrowDown: 1, ArrowUp: -1 }[ev.key];
+        if (!step) return;
+        ev.preventDefault();
+        const next = (index + step + items.length) % items.length;
+        btns[next].focus();
+        choose(next);
+      });
+    });
+  });
 })();

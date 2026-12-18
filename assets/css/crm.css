@@ -84,21 +84,21 @@
    phone), each with the extra layer first. To remove it, delete this block.
    The Salesforce banner has the same tint (15 Dec), and the custom
    software banner (16 Dec). */
-.hn-page:is(.zoho-page, .salesforce-page, .cs-page) .crm-hero::before {
+.hn-page:is(.zoho-page, .salesforce-page, .cs-page, .appsheet-page) .crm-hero::before {
   background:
     linear-gradient(rgba(25, 43, 51, 0.2), rgba(25, 43, 51, 0.2)),
     linear-gradient(90deg, rgba(25, 43, 51, 0.86) 0%, rgba(25, 43, 51, 0.72) 45%, rgba(25, 43, 51, 0.3) 66%, rgba(25, 43, 51, 0) 84%),
     linear-gradient(180deg, rgba(10, 22, 28, 0.25) 0%, rgba(10, 22, 28, 0) 40%, rgba(10, 22, 28, 0.2) 100%);
 }
 @media (max-width: 991.98px) {
-  .hn-page:is(.zoho-page, .salesforce-page, .cs-page) .crm-hero::before {
+  .hn-page:is(.zoho-page, .salesforce-page, .cs-page, .appsheet-page) .crm-hero::before {
     background:
       linear-gradient(rgba(25, 43, 51, 0.2), rgba(25, 43, 51, 0.2)),
       linear-gradient(90deg, rgba(25, 43, 51, 0.88) 0%, rgba(25, 43, 51, 0.76) 60%, rgba(25, 43, 51, 0.5) 100%);
   }
 }
 @media (max-width: 767.98px) {
-  .hn-page:is(.zoho-page, .salesforce-page, .cs-page) .crm-hero::before {
+  .hn-page:is(.zoho-page, .salesforce-page, .cs-page, .appsheet-page) .crm-hero::before {
     background:
       linear-gradient(rgba(25, 43, 51, 0.2), rgba(25, 43, 51, 0.2)),
       linear-gradient(180deg, rgba(25, 43, 51, 0.62) 0%, rgba(25, 43, 51, 0.78) 100%);
@@ -763,5 +763,119 @@ html:not(.hn-js) .crm-deliver-item::after {
   }
   .crm-tools-list li::before {
     display: none;
+  }
+}
+
+/* ============================================================
+   * Google AppSheet page (.appsheet-page, 18 Dec)
+   ============================================================ */
+/* hero: the screens are on the right of the photo, the plain navy wall on
+   the left, so it is anchored right as on the Zoho and Salesforce pages */
+.hn-page.appsheet-page .crm-hero {
+  --hn-hero-pos: right center;
+}
+/* "Turn Spreadsheets into" is about as wide as "Salesforce, Architected" */
+.hn-page.appsheet-page .crm-hero-title {
+  font-size: min(clamp(2.4rem, 5.4vw, 72px), 9.3cqw);
+}
+@media (min-width: 992px) {
+  .hn-page.appsheet-page .hn-hero-grid {
+    grid-template-columns: minmax(0, 680px) 1fr;
+  }
+}
+@media (max-width: 767.98px) {
+  .hn-page.appsheet-page .crm-hero {
+    --hn-hero-pos: 72% center;
+  }
+}
+/* the "Built for" strip has only four names, too few to slide past: one
+   still, centred row (it wraps on phones) */
+.appsheet-page .crm-tools .hn-clients-view {
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.appsheet-page .crm-tools .hn-clients-track {
+  width: auto;
+  animation: none;
+}
+.appsheet-page .crm-tools .crm-tools-list {
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 0;
+  row-gap: 8px;
+}
+.appsheet-page .crm-tools .crm-tools-list + .crm-tools-list,
+.appsheet-page .crm-tools .crm-tools-list li:first-child::before {
+  display: none;
+}
+
+/* * Before / after rows on a dark band ('theme' => 'dark') */
+.crm-transform.hn-dark .crm-transform-rule,
+.crm-transform.hn-dark .crm-transform-rows,
+.crm-transform.hn-dark .crm-transform-row {
+  border-color: var(--hn-line-dark);
+}
+.crm-transform.hn-dark .crm-transform-arrow::before {
+  background: var(--hn-line-dark);
+}
+.crm-transform.hn-dark .crm-transform-head.is-before,
+.crm-transform.hn-dark .crm-transform-cell.is-before {
+  color: var(--hn-on-dark);
+}
+.crm-transform.hn-dark .crm-transform-cell.is-after {
+  color: #fff;
+}
+.crm-transform.hn-dark .crm-transform-arrow svg {
+  border-color: rgba(241, 90, 38, 0.5);
+  background: #2a3339;
+}
+@media (hover: hover) {
+  .crm-transform.hn-dark .crm-transform-row:hover .crm-transform-arrow svg {
+    border-color: var(--hn-orange);
+    background-color: var(--hn-orange);
+  }
+  .crm-transform.hn-dark .crm-transform-row:hover .crm-transform-cell.is-after {
+    color: var(--hn-orange);
+  }
+}
+
+/* AppSheet page: the orange part of a section heading on its own line, as
+   in the design, instead of breaking mid-phrase; desktop only,
+   as the tablet's narrower heading column wraps better on its own */
+@media (min-width: 992px) {
+  .appsheet-page .hn-section-head h2 .hn-accent {
+    display: block;
+  }
+}
+@media (max-width: 767.98px) {
+  /* the strip wraps onto two rows: no dots, so none is left at a row's start */
+  .appsheet-page .crm-tools .crm-tools-list {
+    gap: 8px 28px;
+  }
+  .appsheet-page .crm-tools .crm-tools-list li::before {
+    display: none;
+  }
+}
+/* the photo's bright glass wall starts behind the end of the title: the
+   tint holds a little further across before it clears */
+@media (min-width: 992px) {
+  .hn-page.appsheet-page .crm-hero::before {
+    background:
+      linear-gradient(rgba(25, 43, 51, 0.2), rgba(25, 43, 51, 0.2)),
+      linear-gradient(90deg, rgba(25, 43, 51, 0.9) 0%, rgba(25, 43, 51, 0.82) 48%, rgba(25, 43, 51, 0.32) 70%, rgba(25, 43, 51, 0) 88%),
+      linear-gradient(180deg, rgba(10, 22, 28, 0.25) 0%, rgba(10, 22, 28, 0) 40%, rgba(10, 22, 28, 0.2) 100%);
+  }
+}
+/* the enquiry band's three short notes one under another (two shared a row) */
+.appsheet-page .hn-contact-notes {
+  flex-direction: column;
+  align-items: flex-start;
+}
+/* AppSheet page, tablets: the before/after heading runs on (its orange part
+   on its own line made four short lines in the narrower column) */
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .appsheet-page .crm-transform .hn-section-head h2 .hn-accent {
+    display: inline;
   }
 }

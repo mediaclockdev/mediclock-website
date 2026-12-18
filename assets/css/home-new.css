@@ -1185,22 +1185,26 @@
      then the numbered points (was: the picture after the points). The copy
      column steps aside (display: contents) so its parts and the picture
      share one column and can be reordered; desktop is unchanged. */
-  .hn-page:is(.zoho-page, .salesforce-page, .cs-page) .hn-overview-grid {
+  .hn-page:is(.zoho-page, .salesforce-page, .cs-page, .appsheet-page) .hn-overview-grid {
     display: flex;
     flex-direction: column;
     gap: 0;
   }
-  .hn-page:is(.zoho-page, .salesforce-page, .cs-page) .hn-overview-copy {
+  .hn-page:is(.zoho-page, .salesforce-page, .cs-page, .appsheet-page) .hn-overview-copy {
     display: contents;
   }
-  .hn-page:is(.zoho-page, .salesforce-page, .cs-page) .hn-overview-copy > .hn-eyebrow {
+  .hn-page:is(.zoho-page, .salesforce-page, .cs-page, .appsheet-page) .hn-overview-copy > .hn-eyebrow {
     align-self: flex-start;
   }
-  .hn-page:is(.zoho-page, .salesforce-page, .cs-page) .hn-overview-media {
+  /* a heading shorter than the column was centred on its own (18 Dec) */
+  .hn-page:is(.zoho-page, .salesforce-page, .cs-page, .appsheet-page) .hn-overview-grid :is(h2, p, .hn-overview-points) {
+    align-self: stretch;
+  }
+  .hn-page:is(.zoho-page, .salesforce-page, .cs-page, .appsheet-page) .hn-overview-media {
     order: 1;
     margin-top: 28px;
   }
-  .hn-page:is(.zoho-page, .salesforce-page, .cs-page) .hn-overview-points {
+  .hn-page:is(.zoho-page, .salesforce-page, .cs-page, .appsheet-page) .hn-overview-points {
     order: 2;
   }
 }
@@ -3098,17 +3102,17 @@ img.hn-avatar {
    (Was: the picture pinned to the panel's bottom with the text and a
    blurred copy over its top 70px, and ~95px of empty list below.) */
 @media (min-width: 992px) {
-  .hn-page:is(.zoho-page, .salesforce-page, .cs-page) .hn-spotlight {
+  .hn-page:is(.zoho-page, .salesforce-page, .cs-page, .appsheet-page) .hn-spotlight {
     container-type: inline-size; /* 100cqw = the card's width */
   }
   /* the right-hand column is 59% of the card (0.82fr / 1.18fr) */
-  .hn-page:is(.zoho-page, .salesforce-page, .cs-page) .hn-service-stage {
+  .hn-page:is(.zoho-page, .salesforce-page, .cs-page, .appsheet-page) .hn-service-stage {
     min-height: calc(var(--hn-service-band, 150px) + 59cqw * 941 / 1672);
   }
-  .hn-page:is(.zoho-page, .salesforce-page, .cs-page) .hn-service-bg {
+  .hn-page:is(.zoho-page, .salesforce-page, .cs-page, .appsheet-page) .hn-service-bg {
     background: var(--hn-mist);
   }
-  .hn-page:is(.zoho-page, .salesforce-page, .cs-page) .hn-service-info {
+  .hn-page:is(.zoho-page, .salesforce-page, .cs-page, .appsheet-page) .hn-service-info {
     position: relative;
     top: auto;
     /* as tall as the longest description (home-new.js), so every picture
@@ -3120,13 +3124,13 @@ img.hn-avatar {
     color: var(--hn-navy);
     text-shadow: none;
   }
-  .hn-page:is(.zoho-page, .salesforce-page, .cs-page) .hn-service-info h3 {
+  .hn-page:is(.zoho-page, .salesforce-page, .cs-page, .appsheet-page) .hn-service-info h3 {
     color: var(--hn-navy);
   }
-  .hn-page:is(.zoho-page, .salesforce-page, .cs-page) .hn-service-info p {
+  .hn-page:is(.zoho-page, .salesforce-page, .cs-page, .appsheet-page) .hn-service-info p {
     color: #3d4f57;
   }
-  .hn-page:is(.zoho-page, .salesforce-page, .cs-page) .hn-service-bg img:not(.hn-service-backdrop) {
+  .hn-page:is(.zoho-page, .salesforce-page, .cs-page, .appsheet-page) .hn-service-bg img:not(.hn-service-backdrop) {
     position: relative;
     inset: auto;
     /* never stretched: when the list is the taller side (narrow desktops),
@@ -3137,11 +3141,11 @@ img.hn-avatar {
     -webkit-mask-image: none;
     mask-image: none;
   }
-  .hn-page:is(.zoho-page, .salesforce-page, .cs-page) .hn-service-bg .hn-service-backdrop {
+  .hn-page:is(.zoho-page, .salesforce-page, .cs-page, .appsheet-page) .hn-service-bg .hn-service-backdrop {
     display: none;
   }
   /* the six services fill the card's height in equal rows */
-  .hn-page:is(.zoho-page, .salesforce-page, .cs-page) .hn-service-menu {
+  .hn-page:is(.zoho-page, .salesforce-page, .cs-page, .appsheet-page) .hn-service-menu {
     display: grid;
     grid-auto-rows: 1fr;
   }
@@ -3151,25 +3155,25 @@ img.hn-avatar {
    slide. Now: the picture (rounded, nothing over it) and the description
    as plain text under it. */
 @media (max-width: 767.98px) {
-  .hn-page:is(.zoho-page, .salesforce-page, .cs-page) .hn-service-bg .hn-service-backdrop,
-  .hn-page:is(.zoho-page, .salesforce-page, .cs-page) .hn-service-body::before {
+  .hn-page:is(.zoho-page, .salesforce-page, .cs-page, .appsheet-page) .hn-service-bg .hn-service-backdrop,
+  .hn-page:is(.zoho-page, .salesforce-page, .cs-page, .appsheet-page) .hn-service-body::before {
     display: none;
   }
-  /* .hn-page:is(.zoho-page, .salesforce-page, .cs-page) .hn-service-body {
+  /* .hn-page:is(.zoho-page, .salesforce-page, .cs-page, .appsheet-page) .hn-service-body {
     padding: 4px 14px 18px;
   }
-  .hn-page:is(.zoho-page, .salesforce-page, .cs-page) .hn-service-body::after {
+  .hn-page:is(.zoho-page, .salesforce-page, .cs-page, .appsheet-page) .hn-service-body::after {
     margin: 18px -14px -18px;
   }
      padding on the panel kept 22px of every CLOSED panel showing (grey
      gaps between the services); the space is now margins on what is inside,
      which fold away with the panel */
   /* frosted card over the picture, replaced (feedback 15 Dec: "not proper")
-  .hn-page:is(.zoho-page, .salesforce-page, .cs-page) .hn-service-body::after {
+  .hn-page:is(.zoho-page, .salesforce-page, .cs-page, .appsheet-page) .hn-service-body::after {
     order: 2; ( after the card (the picture and card are ordered 0 and 1) )
     margin-top: 18px; ( the line under the panel, full width )
   }
-  .hn-page:is(.zoho-page, .salesforce-page, .cs-page) .hn-service-bg img:not(.hn-service-backdrop) {
+  .hn-page:is(.zoho-page, .salesforce-page, .cs-page, .appsheet-page) .hn-service-bg img:not(.hn-service-backdrop) {
     order: 0;
     ( margin-top: 0; )
     width: calc(100% - 28px);
@@ -3179,7 +3183,7 @@ img.hn-avatar {
     mask-image: none;
     will-change: transform;
   }
-  .hn-page:is(.zoho-page, .salesforce-page, .cs-page) .hn-service-info {
+  .hn-page:is(.zoho-page, .salesforce-page, .cs-page, .appsheet-page) .hn-service-info {
     order: 1;
     position: relative;
     z-index: 1;
@@ -3194,17 +3198,17 @@ img.hn-avatar {
     box-shadow: 0 12px 26px rgba(25, 43, 51, 0.12);
     will-change: transform;
   }
-  .hn-page:is(.zoho-page, .salesforce-page, .cs-page) .hn-service-info p {
+  .hn-page:is(.zoho-page, .salesforce-page, .cs-page, .appsheet-page) .hn-service-info p {
     color: #24363e;
   }
   */
   /* the open service is one plain block, continuing the tapped row: the
      same light background and orange edge, the whole picture (rounded),
      then the description as ordinary text under it. Nothing overlaps. */
-  .hn-page:is(.zoho-page, .salesforce-page, .cs-page) .hn-service-bg.is-active {
+  .hn-page:is(.zoho-page, .salesforce-page, .cs-page, .appsheet-page) .hn-service-bg.is-active {
     box-shadow: inset 3px 0 0 var(--hn-orange, #f15a26);
   }
-  .hn-page:is(.zoho-page, .salesforce-page, .cs-page) .hn-service-bg img:not(.hn-service-backdrop) {
+  .hn-page:is(.zoho-page, .salesforce-page, .cs-page, .appsheet-page) .hn-service-bg img:not(.hn-service-backdrop) {
     order: 0;
     width: calc(100% - 36px);
     height: auto;
@@ -3215,7 +3219,7 @@ img.hn-avatar {
     -webkit-mask-image: none;
     mask-image: none;
   }
-  .hn-page:is(.zoho-page, .salesforce-page, .cs-page) .hn-service-info {
+  .hn-page:is(.zoho-page, .salesforce-page, .cs-page, .appsheet-page) .hn-service-info {
     order: 1;
     position: static;
     margin: 0;
@@ -3225,11 +3229,11 @@ img.hn-avatar {
     box-shadow: none;
     text-shadow: none;
   }
-  .hn-page:is(.zoho-page, .salesforce-page, .cs-page) .hn-service-info p {
+  .hn-page:is(.zoho-page, .salesforce-page, .cs-page, .appsheet-page) .hn-service-info p {
     margin: 0;
     color: #3d4f57;
   }
-  .hn-page:is(.zoho-page, .salesforce-page, .cs-page) .hn-service-body::after {
+  .hn-page:is(.zoho-page, .salesforce-page, .cs-page, .appsheet-page) .hn-service-body::after {
     order: 2; /* the line under the panel, full width, last */
   }
   /* a list of separate cards (feedback 15 Dec: "more user friendly"):
@@ -3238,15 +3242,15 @@ img.hn-avatar {
      the picture and text, with an orange edge. The arrow points down on a
      closed card and up on the open one, so it shows what a tap will do.
      Every title starts at the same place (the open one used to shift). */
-  .hn-page:is(.zoho-page, .salesforce-page, .cs-page) .hn-spotlight {
+  .hn-page:is(.zoho-page, .salesforce-page, .cs-page, .appsheet-page) .hn-spotlight {
     overflow: visible;
     border: 0;
     border-radius: 0;
     background: none;
     box-shadow: none;
   }
-  .hn-page:is(.zoho-page, .salesforce-page, .cs-page) .hn-service-choice,
-  .hn-page:is(.zoho-page, .salesforce-page, .cs-page) .hn-service-choice.is-active {
+  .hn-page:is(.zoho-page, .salesforce-page, .cs-page, .appsheet-page) .hn-service-choice,
+  .hn-page:is(.zoho-page, .salesforce-page, .cs-page, .appsheet-page) .hn-service-choice.is-active {
     overflow: hidden;
     padding: 16px 12px 16px 16px;
     border: 0;
@@ -3255,42 +3259,42 @@ img.hn-avatar {
     box-shadow: inset 0 0 0 1px rgba(25, 43, 51, 0.1), 0 4px 14px rgba(25, 43, 51, 0.05);
     transition: border-radius 0.4s ease, box-shadow 0.4s ease, color 0.35s;
   }
-  .hn-page:is(.zoho-page, .salesforce-page, .cs-page) .hn-service-choice:not([data-service="0"]) {
+  .hn-page:is(.zoho-page, .salesforce-page, .cs-page, .appsheet-page) .hn-service-choice:not([data-service="0"]) {
     margin-top: 10px;
   }
-  .hn-page:is(.zoho-page, .salesforce-page, .cs-page) .hn-service-choice.is-active {
+  .hn-page:is(.zoho-page, .salesforce-page, .cs-page, .appsheet-page) .hn-service-choice.is-active {
     border-radius: 16px 16px 0 0;
     /* top and right edges only: the card carries on into the panel below */
     box-shadow: inset 0 1px 0 rgba(241, 90, 38, 0.3), inset -1px 0 0 rgba(241, 90, 38, 0.3);
   }
-  .hn-page:is(.zoho-page, .salesforce-page, .cs-page) .hn-service-choice .hn-choice-arrow {
+  .hn-page:is(.zoho-page, .salesforce-page, .cs-page, .appsheet-page) .hn-service-choice .hn-choice-arrow {
     transform: rotate(135deg); /* ↗ turned to point down: "open" */
   }
-  .hn-page:is(.zoho-page, .salesforce-page, .cs-page) .hn-service-choice.is-active .hn-choice-arrow {
+  .hn-page:is(.zoho-page, .salesforce-page, .cs-page, .appsheet-page) .hn-service-choice.is-active .hn-choice-arrow {
     transform: rotate(-45deg); /* pointing up: "close" */
   }
-  .hn-page:is(.zoho-page, .salesforce-page, .cs-page) .hn-service-bg {
+  .hn-page:is(.zoho-page, .salesforce-page, .cs-page, .appsheet-page) .hn-service-bg {
     border-radius: 0 0 16px 16px;
     background: #fff;
   }
-  .hn-page:is(.zoho-page, .salesforce-page, .cs-page) .hn-service-bg.is-active {
+  .hn-page:is(.zoho-page, .salesforce-page, .cs-page, .appsheet-page) .hn-service-bg.is-active {
     box-shadow:
       inset 3px 0 0 var(--hn-orange, #f15a26),
       inset -1px 0 0 rgba(241, 90, 38, 0.3),
       inset 0 -1px 0 rgba(241, 90, 38, 0.3),
       0 16px 24px -12px rgba(25, 43, 51, 0.16);
   }
-  .hn-page:is(.zoho-page, .salesforce-page, .cs-page) .hn-service-body {
+  .hn-page:is(.zoho-page, .salesforce-page, .cs-page, .appsheet-page) .hn-service-body {
     border-radius: 0 0 16px 16px;
   }
-  .hn-page:is(.zoho-page, .salesforce-page, .cs-page) .hn-service-bg img:not(.hn-service-backdrop) {
+  .hn-page:is(.zoho-page, .salesforce-page, .cs-page, .appsheet-page) .hn-service-bg img:not(.hn-service-backdrop) {
     width: calc(100% - 30px);
     margin: 0 14px 0 16px;
   }
-  .hn-page:is(.zoho-page, .salesforce-page, .cs-page) .hn-service-info {
+  .hn-page:is(.zoho-page, .salesforce-page, .cs-page, .appsheet-page) .hn-service-info {
     padding: 14px 16px 18px 17px;
   }
-  .hn-page:is(.zoho-page, .salesforce-page, .cs-page) .hn-service-body::after {
+  .hn-page:is(.zoho-page, .salesforce-page, .cs-page, .appsheet-page) .hn-service-body::after {
     display: none; /* the cards are apart: no line needed */
   }
 }
@@ -3299,10 +3303,10 @@ img.hn-avatar {
    centred, starting ~85px below the label and ending ~85px above the
    last line). Desktop only; stacked, it keeps its 4:3 shape. */
 @media (min-width: 992px) {
-  .hn-page:is(.zoho-page, .salesforce-page, .cs-page) .hn-overview-grid {
+  .hn-page:is(.zoho-page, .salesforce-page, .cs-page, .appsheet-page) .hn-overview-grid {
     align-items: stretch;
   }
-  .hn-page:is(.zoho-page, .salesforce-page, .cs-page) .hn-overview-media {
+  .hn-page:is(.zoho-page, .salesforce-page, .cs-page, .appsheet-page) .hn-overview-media {
     aspect-ratio: auto;
     height: 100%;
   }
@@ -3400,7 +3404,7 @@ img.hn-avatar {
   color: #fff;
 }
 /* the overview's numbers on white: the deeper orange (#c7410f) */
-.hn-page.cs-page .hn-overview.hn-light .hn-overview-points b {
+.hn-page:is(.cs-page, .appsheet-page) .hn-overview.hn-light .hn-overview-points b {
   color: #c7410f;
 }
 /* the case studies on the soft grey band: label, captions and button */
@@ -3418,28 +3422,29 @@ img.hn-avatar {
 /* * Salesforce overview picture (17 Dec), set as in the design: the
    portrait team photo in a slightly tall frame with an orange line on top
    and smaller rounded corners, centred beside the text (it was stretched
-   to the text's height with a landscape photo). */
-.hn-page.salesforce-page .hn-overview-media {
+   to the text's height with a landscape photo).
+   (18 Dec: and the AppSheet page's "Why Media Clock" photo) */
+.hn-page:is(.salesforce-page, .appsheet-page) .hn-overview-media {
   aspect-ratio: 503 / 565;
   border-radius: 12px;
   border-top: 5px solid var(--hn-orange);
   background: #e8ecee;
   box-shadow: 0 18px 45px rgba(25, 43, 51, 0.09);
 }
-.hn-page.salesforce-page .hn-overview-media img {
+.hn-page:is(.salesforce-page, .appsheet-page) .hn-overview-media img {
   object-position: center;
 }
 @media (min-width: 992px) {
-  .hn-page.salesforce-page .hn-overview-grid {
+  .hn-page:is(.salesforce-page, .appsheet-page) .hn-overview-grid {
     align-items: center;
   }
-  .hn-page.salesforce-page .hn-overview-media {
+  .hn-page:is(.salesforce-page, .appsheet-page) .hn-overview-media {
     aspect-ratio: 503 / 565;
     height: auto;
   }
 }
 @media (max-width: 991.98px) {
-  .hn-page.salesforce-page .hn-overview-media {
+  .hn-page:is(.salesforce-page, .appsheet-page) .hn-overview-media {
     width: 100%;
     max-width: 560px;
   }

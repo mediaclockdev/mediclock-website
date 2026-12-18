@@ -1251,3 +1251,438 @@
     transform: none;
   }
 }
+
+/* ============================================================
+   * Integration cards (integrations.php, 18 Dec; the AppSheet page)
+   Heading beside a two-across grid of cards; a card lifts on hover, as the
+   outcome cards do.
+   ============================================================ */
+.pf-int-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 72px;
+  align-items: start;
+}
+.pf-int-copy h2 {
+  margin: 12px 0 16px;
+  font-size: var(--hn-h2);
+  line-height: 1.15;
+}
+.hn-page .pf-int-copy > p {
+  max-width: 480px;
+  margin: 0;
+  color: var(--hn-on-dark);
+  font-size: 18px;
+  line-height: 1.6;
+}
+.pf-int-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pf-int-card {
+  position: relative;
+  padding: 24px;
+  border: 1px solid var(--hn-line-dark);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.02);
+}
+.pf-int-icon {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  margin-bottom: 20px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.06);
+}
+.pf-int-icon svg {
+  width: 34px;
+  height: 34px;
+}
+.pf-int-num {
+  position: absolute;
+  top: 24px;
+  right: 24px;
+  color: var(--hn-orange);
+  font: 800 14px var(--hn-head);
+}
+.pf-int-card h3 {
+  margin: 0 0 8px;
+  font: 700 21px/1.3 var(--hn-head);
+  letter-spacing: -0.02em;
+}
+.pf-int-card p {
+  margin: 0;
+  color: var(--hn-on-dark);
+  font-size: 16px;
+  line-height: 1.55;
+}
+.pf-integrations.hn-light .pf-int-card {
+  border-color: var(--hn-line);
+  background: var(--hn-mist);
+}
+.pf-integrations.hn-light .pf-int-icon {
+  background: #fff;
+}
+.hn-page .pf-integrations.hn-light .pf-int-copy > p,
+.pf-integrations.hn-light .pf-int-card p {
+  color: var(--hn-muted);
+}
+@media (hover: hover) {
+  .pf-int-card {
+    transition:
+      opacity 0.7s var(--hn-ease),
+      transform 0.45s var(--hn-ease),
+      border-color 0.3s var(--hn-ease),
+      background-color 0.3s var(--hn-ease);
+  }
+  .hn-js .pf-int-card.hn-reveal.is-in:hover,
+  .pf-int-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(241, 90, 38, 0.5);
+  }
+}
+/* desktop: the heading stays in view beside the cards */
+@media (min-width: 992px) {
+  .pf-int-copy {
+    position: sticky;
+    top: 110px;
+  }
+}
+@media (max-width: 991.98px) {
+  .pf-int-layout {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .hn-page .pf-int-copy > p {
+    max-width: none;
+  }
+}
+@media (max-width: 575.98px) {
+  .pf-int-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .pf-int-card {
+    padding: 20px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pf-int-card,
+  .hn-js .pf-int-card.hn-reveal.is-in:hover {
+    transform: none;
+    transition: none;
+  }
+}
+
+/* ============================================================
+   * AppSheet page — "Why AppSheet" (reasons.php), "What you can build"
+   (usecases.php) and "Core AppSheet services" (service-grid.php). Layouts
+   from the appsheet.html design; spacing, gaps and type are the CRM and
+   Zoho pages' (18 Dec; were the design's own, which looked off beside the
+   other bands): the shared band padding and .hn-section-head, the overview's
+   64px column gap, and its row sizes (18px number, 17px text).
+   ============================================================ */
+.pf-why-list,
+.pf-uc-list,
+.pf-sg-grid {
+  --pf-row-title: 23px;   /* as the homepage's services list */
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hn-page :is(.pf-why-item, .pf-uc-item, .pf-sg-cell) h3 {
+  margin: 0 0 6px;
+  font-size: var(--pf-row-title);
+  line-height: 1.3;
+}
+.hn-page :is(.pf-why-item, .pf-uc-item, .pf-sg-cell) p {
+  margin: 0;
+  color: var(--hn-muted);
+  font-size: 17px;
+  line-height: 1.55;
+}
+.hn-page .hn-dark :is(.pf-why-item, .pf-uc-item, .pf-sg-cell) p {
+  color: var(--hn-on-dark);
+}
+/* the number sits on its title's line */
+:is(.pf-why-no, .pf-uc-no, .pf-sg-no) {
+  color: var(--hn-orange);
+  font: 800 19px / calc(var(--pf-row-title) * 1.3) var(--hn-head);
+  white-space: nowrap;   /* "01 /" stays on one line */
+}
+
+/* * Why: heading left, numbered reasons right */
+.pf-why-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 64px;
+  align-items: start;
+}
+.pf-why-copy h2 {
+  margin: 12px 0 16px;
+  font-size: var(--hn-h2);
+  line-height: 1.15;
+}
+.hn-page .pf-why-intro {
+  max-width: 520px;
+  margin: 0;
+  color: var(--hn-muted);
+  font-size: 18px;
+  line-height: 1.6;
+}
+.hn-page .hn-dark .pf-why-intro {
+  color: var(--hn-on-dark);
+}
+.pf-why-item {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 16px;
+  padding: 24px 0;
+  border-bottom: 1px solid var(--hn-line);
+}
+.pf-why-item:first-child {
+  padding-top: 0;
+}
+.pf-why-item:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+.pf-why.hn-dark .pf-why-item {
+  border-color: var(--hn-line-dark);
+}
+.hn-js .pf-why-item.hn-reveal,
+.hn-js .pf-sg-in.hn-reveal {
+  transition-delay: calc(var(--pf-i) * 90ms);
+}
+
+/* * What you can build: ruled rows left, the chosen row's picture right */
+.pf-uc-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 64px;
+  align-items: start;
+}
+.pf-uc-list {
+  border-top: 1px solid var(--hn-line);
+}
+.pf-uc-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 22px;
+  gap: 16px;
+  align-items: start;
+  padding: 24px 4px 24px 0;
+  border-bottom: 1px solid var(--hn-line);
+  transition:
+    padding 0.25s,
+    background-color 0.25s;
+}
+.pf-uc-btn {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+/* the whole row is the button's target */
+.pf-uc-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.pf-uc-btn:focus-visible {
+  outline: none;
+}
+.pf-uc-btn:focus-visible::after {
+  outline: 2px solid var(--hn-orange);
+  outline-offset: 2px;
+}
+.pf-uc-arrow {
+  margin-top: 4px;
+  color: #9ca9ae;
+  transition:
+    transform 0.2s,
+    color 0.2s;
+}
+.pf-uc-item.is-active .pf-uc-btn,
+.pf-uc-item.is-active .pf-uc-arrow {
+  color: var(--hn-orange);
+}
+.pf-uc-item.is-active .pf-uc-arrow {
+  transform: translateX(4px);
+}
+@media (hover: hover) {
+  .pf-uc-item:hover {
+    padding-left: 8px;
+    background: #f8fafb;
+  }
+}
+.pf-uc-visual {
+  position: sticky;
+  top: 110px;
+  min-width: 0;
+}
+.pf-uc-frame {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  border-top: 5px solid var(--hn-orange);
+  border-radius: 4px;
+  background: #eef2f3;
+}
+.pf-uc-pic {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.35s ease,
+    visibility 0s 0.35s;
+}
+.pf-uc-pic.is-active {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.35s ease;
+}
+.pf-uc-caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding-top: 14px;
+  color: #5c6d76;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.5;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.pf-uc-caption span:first-child {
+  flex: none;
+  color: #c7410f; /* the site's deep orange, readable at this size */
+}
+.pf-uc-caption b {
+  font-weight: inherit;
+}
+.pf-uc-name {
+  text-align: right;
+}
+
+/* * Core services: two across with thin lines between */
+.pf-sg-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--hn-line);
+}
+.pf-sg-cell {
+  padding: 32px 32px 32px 0;
+  border-bottom: 1px solid var(--hn-line);
+}
+.pf-sg-cell:nth-child(even) {
+  padding: 32px 0 32px 32px;
+  border-left: 1px solid var(--hn-line);
+}
+.pf-sg.hn-dark :is(.pf-sg-grid, .pf-sg-cell) {
+  border-color: var(--hn-line-dark);
+}
+.pf-sg-in {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr);
+  gap: 16px;
+}
+/* desktop: no line under the last row, which ends at the band's own padding */
+@media (min-width: 768px) {
+  .pf-sg-cell:nth-last-child(1),
+  .pf-sg-cell:nth-child(odd):nth-last-child(2) {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+}
+
+@media (max-width: 991.98px) {
+  .pf-why-list,
+  .pf-uc-list,
+  .pf-sg-grid {
+    --pf-row-title: 20px;
+  }
+  .pf-why-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+  .hn-page .pf-why-intro {
+    max-width: none;
+  }
+  .pf-uc-body {
+    gap: 28px;
+  }
+  .pf-uc-item {
+    grid-template-columns: 32px minmax(0, 1fr) 20px;
+    gap: 10px;
+    padding: 18px 4px 18px 0;
+  }
+  .pf-uc-arrow {
+    width: 18px;
+    margin-top: 2px;
+  }
+  .pf-uc-visual {
+    top: 90px;
+  }
+  .pf-why-item {
+    grid-template-columns: 38px minmax(0, 1fr);
+    gap: 10px;
+    padding: 18px 0;
+  }
+  .pf-sg-in {
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: 10px;
+  }
+  .pf-sg-cell {
+    padding: 24px 20px 24px 0;
+  }
+  .pf-sg-cell:nth-child(even) {
+    padding: 24px 0 24px 20px;
+  }
+}
+@media (max-width: 767.98px) {
+  .pf-uc-body,
+  .pf-sg-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pf-uc-visual {
+    position: static;
+  }
+  .pf-sg-cell,
+  .pf-sg-cell:nth-child(even) {
+    padding: 18px 0;
+    border-left: 0;
+  }
+  .pf-sg-cell:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pf-uc-item,
+  .pf-uc-btn,
+  .pf-uc-arrow,
+  .pf-uc-pic,
+  .pf-uc-pic.is-active,
+  .hn-js .pf-why-item.hn-reveal,
+  .hn-js .pf-sg-in.hn-reveal {
+    transition: none;
+  }
+}

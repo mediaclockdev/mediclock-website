@@ -9,16 +9,22 @@
    in one after another, then each row's pair fades up in turn.
 
    Each row is its own <li>, so a screen reader hears it as one line:
-   "Before: … becomes After: …". */
+   "Before: … becomes After: …".
+
+   Also on the AppSheet page (18 Dec), with two optional settings the CRM
+   page leaves out: 'intro' (a line beside the heading) and 'theme' => 'dark'. */
 $crmT = $crm['transformation'];
 ?>
-<section class="crm-transform hn-section hn-light" id="transformation" aria-labelledby="crm-transform-title">
+<section class="crm-transform hn-section <?= ($crmT['theme'] ?? 'light') === 'dark' ? 'hn-dark' : 'hn-light' ?>" id="transformation" aria-labelledby="crm-transform-title">
     <div class="hn-shell">
         <div class="hn-section-head">
             <div>
                 <span class="hn-eyebrow"><?= $e($crmT['eyebrow']) ?></span>
                 <h2 class="hn-reveal" id="crm-transform-title"><?= $e($crmT['title']) ?> <span class="hn-accent"><?= $e($crmT['accent']) ?></span></h2>
             </div>
+            <?php if (!empty($crmT['intro'])): ?>
+            <p class="hn-reveal"><?= $e($crmT['intro']) ?></p>
+            <?php endif; ?>
         </div>
         <div class="crm-transform-grid hn-reveal">
             <div class="crm-transform-heads" aria-hidden="true">
