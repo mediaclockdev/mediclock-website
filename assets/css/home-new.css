@@ -1377,6 +1377,8 @@
   color: var(--hn-on-dark);
 }
 /* on a light band */
+/* (was: every box filled with --hn-mist and all text muted, which looked
+   grey and washed out (18 Dec)
 .hn-ecosystem.hn-light .hn-eco-suite,
 .hn-ecosystem.hn-light .hn-eco-app,
 .hn-ecosystem.hn-light .hn-eco-tiles li {
@@ -1387,6 +1389,29 @@
 .hn-page .hn-ecosystem.hn-light .hn-eco-app p,
 .hn-ecosystem.hn-light .hn-eco-more span {
   color: var(--hn-muted);
+} */
+/* now: the suite card and the rows are the same white cards with a soft
+   shadow (a navy suite card was tried: it stood out alone) */
+.hn-ecosystem.hn-light .hn-eco-suite,
+.hn-ecosystem.hn-light .hn-eco-app {
+  border-color: var(--hn-line);
+  background: #fff;
+  box-shadow: 0 10px 28px rgba(25, 43, 51, 0.06);
+}
+/* the suite's tiles: the same soft orange as the rows' codes */
+.hn-ecosystem.hn-light .hn-eco-tiles li {
+  border-color: rgba(241, 90, 38, 0.3);
+  background: rgba(241, 90, 38, 0.06);
+}
+.hn-page .hn-ecosystem.hn-light .hn-eco-suite > p,
+.hn-ecosystem.hn-light .hn-eco-more span {
+  color: #4f6068;
+}
+.hn-ecosystem.hn-light .hn-eco-app:hover {
+  border-color: rgba(241, 90, 38, 0.55);
+}
+.hn-page .hn-ecosystem.hn-light .hn-eco-app p {
+  color: #4f6068;
 }
 @media (max-width: 991.98px) {
   .hn-eco-grid {
@@ -1470,8 +1495,10 @@
   line-height: 1.4;
 }
 .hn-ecosystem.hn-light .hn-eco-tags li {
-  border-color: var(--hn-line);
-  color: var(--hn-muted);
+  border-color: rgba(21, 38, 46, 0.2);
+  /* color: var(--hn-muted); */
+  color: var(--hn-ink);
+  font-weight: 600;
 }
 @media (max-width: 767.98px) {
   .hn-eco-app--tags {

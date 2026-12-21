@@ -10,7 +10,8 @@ include 'includes/layout/header.php';
 // * Hero
 // was (SEO h1, 17 Dec): $hero_title    = 'Stunning Website Development';
 $hero_title    = 'Professional Website Design and Development Services';
-$hero_sub      = 'Where creativity meets technology';
+// was (SEO sheet, 21 Dec): $hero_sub      = 'Where creativity meets technology';
+$hero_sub      = 'Reliable Website Development for High-Performing Websites';
 $hero_cta      = 'Schedule a call';
 $hero_cta_href = mc_tel();
 $hero_image    = 'pages/website-development/hero.webp';

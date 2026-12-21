@@ -17,7 +17,8 @@ $ios_tick = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 // * Hero — the same proposal-card hero every other service page uses
 // was (SEO h1, 17 Dec): $hero_title    = 'iOS App Development Melbourne';
 $hero_title    = 'iOS App Development Services in Melbourne';
-$hero_sub      = 'Custom iPhone and iPad apps, from first idea to App Store.';
+// was (SEO sheet, 21 Dec): $hero_sub      = 'Custom iPhone and iPad apps, from first idea to App Store.';
+$hero_sub      = 'Custom iOS App Development for Businesses & Individuals';
 $hero_cta      = 'Schedule a call';
 $hero_cta_href = 'tel:' . $ios_tel;
 $hero_image    = 'pages/ios-development/hero.webp';

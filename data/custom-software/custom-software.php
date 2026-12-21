@@ -142,8 +142,10 @@ return [
                 'alt'   => 'Business systems connected and kept in sync',
             ],
         ],
-        // light: why custom (dark), this (light), our process (dark)
-        'theme'   => 'light',
+        // dark, as in the design (18 Dec; was light): case studies (light),
+        // this (dark), our process (light)
+        // 'theme'   => 'light',
+        'theme'   => 'dark',
     ],
 
     // * Our process -> home-new "Our process" (six steps)
@@ -160,8 +162,9 @@ return [
             ['Launch', 'Managing deployment, data migration and onboarding so the transition stays controlled.'],
             ['Support & Improvement', 'Monitoring performance, optimising workflows and adding useful features as your business grows.'],
         ],
-        // dark: what we build (light), this (dark), tech stack (light)
-        'theme'   => 'dark',
+        // light, as in the design (18 Dec; was dark): this (light), tech stack (dark)
+        // 'theme'   => 'dark',
+        'theme'   => 'light',
     ],
 
     // * Tech stack -> home-new ecosystem: the card on the left sums up the
@@ -187,8 +190,10 @@ return [
             ['OPS', 'Cloud and DevOps', 'Automated deployments, secure environments and infrastructure that scales with demand.', ['AWS', 'Google Cloud', 'Azure', 'Docker', 'Kubernetes']],
             ['APP', 'Mobile', 'Reliable iOS and Android applications for customers, teams and field operations.', ['React Native', 'Flutter', 'Swift', 'Kotlin']],
         ],
-        // light: our process (dark), this (light), case studies (white)
-        'theme'   => 'light',
+        // dark, as in the design and like the Zoho page's apps (18 Dec; was
+        // light): our process (light), this (dark), engagement models (light)
+        // 'theme'   => 'light',
+        'theme'   => 'dark',
         // the card is only as tall as its content (it was stretched to the
         // rows, leaving a gap) and stays in view as the rows scroll (16 Dec)
         'sticky'  => true,
@@ -202,9 +207,9 @@ return [
         'accent'  => 'Real Business Challenges.',
         'title_end' => '',   // nothing after the orange part (the homepage's: "Projects")
         'more'    => 'View All Case Studies',
-        // the design's soft grey: the tech stack above is white too (the
-        // design's two project sections are one here, so the bands are one short)
-        'mist'    => true,
+        // white, as on the homepage: why custom (dark), this, what we build (dark)
+        // (18 Dec; the soft grey band was only on this page)
+        // 'mist'    => true,
     ],
 
     // * Why Media Clock -> home-new about band: the years since 2017, the
@@ -223,12 +228,12 @@ return [
             ['You Always Know What Is Happening.', 'Reviewable milestones, regular demonstrations and direct access to the people building the product.', 'Visible delivery'],
             ['Support Does Not End at Launch.', 'Maintenance, monitoring and future releases keep the software useful as the business changes.', 'Long-term ownership'],
         ],
-        // dark: case studies (white), this (dark), engagement models (light)
+        // dark: engagement models (light), this (dark), FAQ (light)
         'theme'   => 'dark',
     ],
 
-    // * Engagement models -> platform picture panels; each panel's points
-    //   are the design's three ticks
+    // * Engagement models -> platform engagement rows (18 Dec; was the picture
+    //   panels, whose 'title' and 'text' lines are kept commented out)
     'engagement' => [
         'id'      => 'engagement',
         'eyebrow' => 'Engagement models',
@@ -237,31 +242,48 @@ return [
         'intro'   => 'Whether the scope is defined or still evolving, we structure the engagement around your product, priorities and internal capacity.',
         'items'   => [
             [
-                'title'  => 'Defined Project',
-                'text'   => 'A clear scope with a clear path to launch. Best for MVPs, portals and focused software projects with agreed requirements, deliverables and timelines.',
+                // 'title'  => 'Defined Project',
+                // 'text'   => 'A clear scope with a clear path to launch. Best for MVPs, portals and focused software projects with agreed requirements, deliverables and timelines.',
+                'label'   => 'Defined project',
+                'heading' => 'A Clear Scope with a Clear Path to Launch.',
+                'text'    => 'Best for MVPs, portals and focused software projects with agreed requirements, deliverables and timelines.',
                 'points' => ['Agreed scope and milestones', 'Defined timeline and investment', 'Structured reviews and handover'],
-                // STAND-IN (square, 1200 × 1200 + 800): from the Salesforce page
-                'image'  => 'pages/salesforce/clouds/sales.webp',
-                'alt'    => 'Project lead presenting a plan to two colleagues',
+                // the design's own photo (18 Dec), 1200 × 800 + 800 wide; was a stand-in:
+                // 'image'  => 'pages/salesforce/clouds/sales.webp',
+                // 'alt'    => 'Project lead presenting a plan to two colleagues',
+                'image'   => 'pages/custom-software/engagement/defined-project.webp',
+                'alt'     => 'Project lead presenting a scope and timeline to two colleagues',
             ],
             [
-                'title'  => 'Flexible Delivery',
-                'text'   => 'A consistent team for an evolving product. Best for larger platforms and products that need continuous design, engineering and changing priorities.',
+                // 'title'  => 'Flexible Delivery',
+                // 'text'   => 'A consistent team for an evolving product. Best for larger platforms and products that need continuous design, engineering and changing priorities.',
+                'label'   => 'Flexible delivery',
+                'heading' => 'A Consistent Team for an Evolving Product.',
+                'text'    => 'Best for larger platforms and products that need continuous design, engineering and changing priorities.',
                 'points' => ['Dedicated design and development capacity', 'Flexible sprint priorities', 'Direct collaboration with your team'],
-                // STAND-IN: from the Salesforce page
-                'image'  => 'pages/salesforce/clouds/integrations.webp',
-                'alt'    => 'Engineer working on connected systems',
+                // the design's own photo (18 Dec), 1200 × 800 + 800 wide; was a stand-in:
+                // 'image'  => 'pages/salesforce/clouds/integrations.webp',
+                // 'alt'    => 'Engineer working on connected systems',
+                'image'   => 'pages/custom-software/engagement/flexible-delivery.webp',
+                'alt'     => 'Software team reviewing a sprint board together',
             ],
             [
-                'title'  => 'Continuous Improvement',
-                'text'   => 'Keep your software reliable after launch. Best for businesses that need dependable maintenance, monitoring and continued feature development.',
+                // 'title'  => 'Continuous Improvement',
+                // 'text'   => 'Keep your software reliable after launch. Best for businesses that need dependable maintenance, monitoring and continued feature development.',
+                'label'   => 'Continuous improvement',
+                'heading' => 'Keep Your Software Reliable After Launch.',
+                'text'    => 'Best for businesses that need dependable maintenance, monitoring and continued feature development.',
                 'points' => ['Maintenance and security updates', 'Monitoring and performance optimisation', 'New features and integrations'],
-                // STAND-IN: from the Salesforce page
-                'image'  => 'pages/salesforce/clouds/agentforce.webp',
-                'alt'    => 'Manager reviewing a software performance summary on a tablet',
+                // the design's own photo (18 Dec), 1200 × 800 + 800 wide; was a stand-in:
+                // 'image'  => 'pages/salesforce/clouds/agentforce.webp',
+                // 'alt'    => 'Manager reviewing a software performance summary on a tablet',
+                'image'   => 'pages/custom-software/engagement/continuous-improvement.webp',
+                'alt'     => 'Team monitoring and improving a live software platform',
             ],
         ],
-        // light: why Media Clock (dark), this (light), FAQ (dark)
+        'cta'     => 'Discuss Your Project',
+        'cta_href'=> '#contact',
+        // light: tech stack (dark), this (light), why Media Clock (dark)
         'theme'   => 'light',
     ],
 
@@ -291,7 +313,8 @@ return [
         'page_context' => 'Custom software development page',
         // the form keeps the site's own "Send Project Enquiry", as on the
         // CRM, Zoho and Salesforce pages (the design's: "Book a free scoping call")
-        // light: FAQ (dark), this (light), footer (dark)
-        'theme'        => 'light',
+        // dark, as the homepage's (18 Dec; was light): FAQ (light), this (dark)
+        // 'theme'        => 'light',
+        'theme'        => 'dark',
     ],
 ];

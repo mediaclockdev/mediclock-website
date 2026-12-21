@@ -10,7 +10,8 @@ include 'includes/layout/header.php';
 // * Hero
 // was (SEO h1, 17 Dec): $hero_title    = 'Digital Marketing Agency';
 $hero_title    = 'Digital Marketing Services for Business Growth';
-$hero_sub      = 'Get quality leads, Make more sales';
+// was (SEO sheet, 21 Dec): $hero_sub      = 'Get quality leads, Make more sales';
+$hero_sub      = 'SEO, Paid Advertising & Social Media Marketing Services';
 $hero_cta      = 'Let’s Start';
 $hero_cta_href = mc_tel();
 $hero_image    = 'pages/digital-marketing/hero.webp';

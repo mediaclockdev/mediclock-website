@@ -10,7 +10,8 @@ include 'includes/layout/header.php';
 // * Hero
 // was (SEO h1, 17 Dec): $hero_title = 'Custom Web Application Developers';
 $hero_title = 'Custom Web Application Development Services';
-$hero_sub   = 'Business Automation and Concept Development';
+// was (SEO sheet, 21 Dec): $hero_sub   = 'Business Automation and Concept Development';
+$hero_sub   = 'Tailored Web Application and Business Software Solutions';
 $hero_cta   = '';
 $hero_image = 'pages/web-application/hero.webp';
 $hero_form  = true;

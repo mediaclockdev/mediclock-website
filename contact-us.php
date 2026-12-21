@@ -11,7 +11,8 @@ include 'includes/layout/header.php';
 // * Hero : no proposal card on this page, the consultation form is below
 // was (SEO h1, 17 Dec): $hero_title    = "Let's Connect and Grow";
 $hero_title    = 'Contact Media Clock – Let\'s Discuss Your Project';
-$hero_sub      = 'Start Your Journey Here';
+// was (SEO sheet, 21 Dec): $hero_sub      = 'Start Your Journey Here';
+$hero_sub      = 'Talk to Our Digital Development Team';
 $hero_cta      = 'Schedule a Meeting';
 $hero_cta_href = mc_tel();
 $hero_image    = 'pages/contact-us/hero.webp';

@@ -39,6 +39,7 @@ $blogSlug = fn(string $s): string => 'cat-' . strtolower(preg_replace('/[^a-z0-9
 // $hero_eyebrow = 'Media Clock Journal'; // off: it sat on the photo's on-screen text; About us has none either
 // was (SEO h1, 17 Dec): $hero_title   = 'Ideas Worth Building On';
 $hero_title   = 'Technology and Digital Marketing Insights';
+$hero_sub     = 'Latest Insights on Technology & Digital Marketing';   // SEO sheet, 21 Dec
 $hero_cta     = '';
 $hero_image   = 'pages/about-us/hero.webp';
 include 'includes/components/hero.php';

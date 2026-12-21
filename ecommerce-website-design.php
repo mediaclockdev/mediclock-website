@@ -9,7 +9,8 @@ include 'includes/layout/header.php';
 // * Hero
 // was (SEO h1, 17 Dec): $hero_title    = 'eCommerce Website Designers';
 $hero_title    = 'Custom eCommerce Website Design and Development';
-$hero_sub      = 'Make your online business easy';
+// was (SEO sheet, 21 Dec): $hero_sub      = 'Make your online business easy';
+$hero_sub      = 'Building Online Stores That Drive Sales and Growth';
 $hero_cta      = 'Schedule a call';
 $hero_cta_href = mc_tel();
 $hero_image    = 'pages/ecommerce-website-design/hero.webp';

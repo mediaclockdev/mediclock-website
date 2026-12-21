@@ -5,16 +5,13 @@ User-agent: ClaudeBot
 User-agent: PerplexityBot
 User-agent: Google-Extended
 Allow: /
-
-# Duplicate copies of real pages (?query, tracking tags, extra slashes)
-Disallow: /*?
-Disallow: //
-Disallow: /*//
-
-# Other websites hosted on this server
-Disallow: /website_
-
-# Images, CSS and JS (they carry ?v= version numbers)
 Allow: /assets/
+Disallow: /website_
+Disallow: /*?utm_
+Disallow: /*&utm_
+Disallow: /*?gclid
+Disallow: /*&gclid
+Disallow: /*?fbclid
+Disallow: /*&fbclid
 
 Sitemap: https://mediaclock.com.au/sitemap.xml

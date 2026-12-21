@@ -10,6 +10,7 @@ include 'includes/layout/header.php';
 // * Hero
 // was (SEO h1, 17 Dec): $hero_title    = 'User Interface (UI) & User Experience (UX) Designers';
 $hero_title    = 'Professional UI/UX Design Services';
+$hero_sub      = 'User-Friendly UI/UX Design for Websites & Apps';   // SEO sheet, 21 Dec
 $hero_cta      = 'Schedule a call';
 $hero_cta_href = mc_tel();
 $hero_image    = 'pages/ui-ux-design/hero.webp';

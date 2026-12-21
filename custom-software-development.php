@@ -105,12 +105,14 @@ include 'includes/layout/header.php';
     <!-- scroll progress bar along the top of the window -->
     <div class="hn-progress" aria-hidden="true"></div>
     <?php
-// Order as in the design; the bands alternate dark / light: hero (dark),
-// overview (light), why custom (dark), what we build (light), our process
-// (dark), tech stack (light), case studies (white), why Media Clock (dark),
-// engagement models (light), FAQ (dark), enquiry (light), footer (dark).
-// The design's "Selected work" is folded into the case studies (one
-// projects section, with real projects).
+// The bands strictly alternate dark / light, no two neighbours alike (18 Dec):
+// hero (dark), overview (light), why custom (dark), case studies (light),
+// what we build (dark), our process (light), tech stack (dark), engagement
+// models (light), why Media Clock (dark), FAQ (light), enquiry (dark, then
+// the dark footer, as on the homepage).
+// The case studies sit where the design has its "Selected work" (the two are
+// one section here, with real projects); engagement models comes before why
+// Media Clock (the design: after) so the colours alternate.
 
 // * Hero — the CRM page's, with this page's copy (no tools strip: the design has none)
 $crm = ['hero' => $cs['hero']];
@@ -124,6 +126,11 @@ include 'includes/sections/home-new/overview.php';
 // * Why custom — platform value columns (four)
 $pf_value = $cs['why'];
 include 'includes/sections/platform/value.php';
+
+// * Featured case studies — home-new projects, with the homepage's real projects
+$hn_work = $cs['work'] + ['items' => (require __DIR__ . '/data/home-new/home.php')['work']];
+include 'includes/sections/home-new/work.php';
+unset($hn_work);
 
 // * What we build — the service pages' roadmap design (17 Dec; was home-new "What we do")
 // $hn_services = $cs['services'];
@@ -140,26 +147,25 @@ include 'includes/sections/home-new/process.php';
 $hn_ecosystem = $cs['stack'];
 include 'includes/sections/home-new/ecosystem.php';
 
-// * Featured case studies — home-new projects, with the homepage's real projects
-$hn_work = $cs['work'] + ['items' => (require __DIR__ . '/data/home-new/home.php')['work']];
-include 'includes/sections/home-new/work.php';
-unset($hn_work);
+// * Engagement models — rows, picture left and text right, as in the design
+//   (18 Dec; was the platform picture panels)
+// $pf_clouds = $cs['engagement'];
+// include 'includes/sections/platform/clouds.php';
+$pf_engagement = $cs['engagement'];
+include 'includes/sections/platform/engagement.php';
 
 // * Why Media Clock — home-new about band
 $hn_about = $cs['about'];
 include 'includes/sections/home-new/about.php';
 
-// * Engagement models — platform picture panels
-$pf_clouds = $cs['engagement'];
-include 'includes/sections/platform/clouds.php';
-
-// * FAQ — the site's shared FAQ component, dark here (the bands alternate)
+// * FAQ — the site's shared FAQ component, light here (the bands alternate)
 $faq_id      = 'faq';
 $faq_eyebrow = $cs['faq']['eyebrow'];
 $faq_title   = $cs['faq']['title'];
 $faq_lead    = $cs['faq']['lead'];
 $faq_items   = $cs['faq']['items'];
-$faq_theme   = 'dark';
+// $faq_theme   = 'dark';
+$faq_theme   = 'light';
 include 'includes/components/faq.php';
 
 // * Start a conversation — home-new enquiry band

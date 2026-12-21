@@ -10,7 +10,8 @@ include 'includes/layout/header.php';
 // * Hero
 // was (SEO h1, 17 Dec): $hero_title = 'Custom Mobile App Developers';
 $hero_title = 'Custom Mobile App Development for Businesses & Individuals';
-$hero_sub   = 'Business Automation and Concept Development';
+// was (SEO sheet, 21 Dec): $hero_sub   = 'Business Automation and Concept Development';
+$hero_sub   = 'Experienced iOS & Android App Developers';
 $hero_cta   = '';
 $hero_image = 'pages/mobile-app-development/hero.webp';
 $hero_form  = true;

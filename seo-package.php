@@ -12,7 +12,8 @@ include 'includes/layout/header.php';
 // * Hero
 // was (SEO h1, 17 Dec): $hero_title    = 'SEO packages built around what your website actually needs';
 $hero_title    = 'SEO Packages for Businesses in Australia';
-$hero_sub      = 'Basic to Custom, built for Australian businesses.';
+// was (SEO sheet, 21 Dec): $hero_sub      = 'Basic to Custom, built for Australian businesses.';
+$hero_sub      = 'Affordable SEO Packages for Small Businesses';
 $hero_cta      = 'Explore SEO Packages';
 $hero_cta_href = '#packages';
 $hero_image    = 'hero-service.webp';

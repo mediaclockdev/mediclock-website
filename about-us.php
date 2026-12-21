@@ -11,6 +11,7 @@ include 'includes/layout/header.php';
 //   shape Portfolio, Careers and Contact Us use (a statement, not the page name)
 // was (SEO h1, 17 Dec): $hero_title = 'Built Around Your Business';
 $hero_title = 'About Media Clock – Your Digital Development Partner';
+$hero_sub   = 'Building Digital Experiences That Drive Business Growth';   // SEO sheet, 21 Dec
 $hero_cta   = '';
 $hero_image = 'pages/about-us/hero.webp';
 include 'includes/components/hero.php';
