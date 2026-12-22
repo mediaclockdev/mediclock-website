@@ -896,6 +896,7 @@ p {
   font-size: clamp(1.3rem, 2.6vw, 35px);
   font-weight: 600;
   line-height: 1.5;
+  letter-spacing: normal; /* it is an h2 now: undo the general h2 tightening */
   color: #fff;
   max-width: 24ch;
   margin: 0 0 30px;

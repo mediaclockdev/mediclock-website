@@ -57,7 +57,8 @@ require_once dirname(__DIR__) . '/img.php';
                 <?php endif; ?>
 
                 <?php if ($hero_sub): ?>
-                <p class="service-hero-sub"><?= $h($hero_sub) ?></p>
+                <?php /* h2 for SEO (22 Dec; was <p class="service-hero-sub">); looks the same, see main.css */ ?>
+                <h2 class="service-hero-sub"><?= $h($hero_sub) ?></h2>
                 <?php endif; ?>
 
                 <?php if ($hero_cta === ''): /* CTA switched off for this page */ ?>

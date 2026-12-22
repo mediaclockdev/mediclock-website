@@ -18,7 +18,8 @@ $crmH = $crm['hero'];
         <div class="hn-hero-copy">
             <span class="hn-eyebrow"><?= $e($crmH['eyebrow']) ?></span>
             <h1 class="crm-hero-title" id="crm-hero-title"><?= $e($crmH['title_a']) ?><br /><?= $e($crmH['title_b']) ?><span class="hn-accent"><?= $e($crmH['title_accent']) ?></span></h1>
-            <p class="hn-hero-lead is-shown"><?= $e($crmH['lead']) ?></p>
+            <?php /* h2 for SEO (22 Dec; was <p class="hn-hero-lead is-shown">); looks the same, see home-new.css */ ?>
+            <h2 class="hn-hero-lead is-shown"><?= $e($crmH['lead']) ?></h2>
             <div class="hn-hero-actions">
                 <a class="hn-btn" href="#contact"><?= $e($crmH['cta']) ?></a>
                 <?php /* <a class="hn-btn hn-btn-ghost" href="#included"><?= $e($crmH['cta_2']) ?></a> */ ?>

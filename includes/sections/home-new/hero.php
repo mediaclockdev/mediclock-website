@@ -65,7 +65,8 @@ $hnFirst  = $hnSlides[0];
                     <span class="hn-ln hn-ln-accent"><span class="hn-t2"><?= $e($hnFirst['b']) ?></span></span>
                 </span>
             </h1>
-            <p class="hn-hero-lead is-shown"><?= $e($hnFirst['sub']) ?></p>
+            <?php /* h2 for SEO (22 Dec; was <p class="hn-hero-lead is-shown">); looks the same, see home-new.css */ ?>
+            <h2 class="hn-hero-lead is-shown"><?= $e($hnFirst['sub']) ?></h2>
             <div class="hn-hero-actions">
                 <!-- <a class="hn-btn" href="#contact">Discuss your idea <span aria-hidden="true">↗</span></a>
                 <a class="hn-btn hn-btn-ghost" href="#work">See our work</a> -->

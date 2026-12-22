@@ -608,6 +608,10 @@
   max-width: 610px;
   min-height: 3.2em;
   margin: 18px 0 28px;
+  /* an h2 (homepage and service heroes): keep the body text look, not the heading one */
+  font-family: inherit;
+  font-weight: inherit;
+  letter-spacing: inherit;
   font-size: 20px;
   line-height: 1.6;
   color: #bdc9ce;
