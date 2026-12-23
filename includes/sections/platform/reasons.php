@@ -10,6 +10,10 @@
          'intro'   => '…',
          'items'   => [ ['Title', 'Text'], … ],
          'theme'   => 'dark',                     // optional (default light)
+         'split'   => true,                       // optional: the custom software design's
+                                                  // look (23 Dec): a line down the middle,
+                                                  // bigger titles, "01" without the slash and
+                                                  // a heading that stays in view on scroll
      ];
    Styles: platform.css (.pf-why). */
 $pfR = ($pf_reasons ?? []) + [
@@ -20,9 +24,10 @@ $pfR = ($pf_reasons ?? []) + [
     'intro'   => '',
     'items'   => [],
     'theme'   => 'light',
+    'split'   => false,
 ];
 ?>
-<section class="hn-section <?= $pfR['theme'] === 'dark' ? 'hn-dark' : 'hn-light' ?> pf-why" id="<?= $e($pfR['id']) ?>" aria-labelledby="pf-why-title">
+<section class="hn-section <?= $pfR['theme'] === 'dark' ? 'hn-dark' : 'hn-light' ?> pf-why<?= $pfR['split'] ? ' pf-why--split' : '' ?>" id="<?= $e($pfR['id']) ?>" aria-labelledby="pf-why-title">
     <div class="hn-shell pf-why-grid">
         <div class="pf-why-copy">
             <span class="hn-eyebrow"><?= $e($pfR['eyebrow']) ?></span>
@@ -34,7 +39,7 @@ $pfR = ($pf_reasons ?? []) + [
         <ol class="pf-why-list">
             <?php foreach ($pfR['items'] as $pfI => [$pfTitle, $pfText]): ?>
             <li class="pf-why-item hn-reveal" style="--pf-i:<?= $pfI ?>">
-                <span class="pf-why-no" aria-hidden="true"><?= str_pad((string) ($pfI + 1), 2, '0', STR_PAD_LEFT) ?> /</span>
+                <span class="pf-why-no" aria-hidden="true"><?= str_pad((string) ($pfI + 1), 2, '0', STR_PAD_LEFT) ?><?= $pfR['split'] ? '' : ' /' ?></span>
                 <div>
                     <h3><?= $e($pfTitle) ?></h3>
                     <p><?= $e($pfText) ?></p>

@@ -1665,6 +1665,18 @@
   .pf-uc-visual {
     position: static;
   }
+  /* platform.js puts the picture inside the chosen row, right under its text,
+     so tapping a row shows its picture there; the row names it already */
+  .pf-uc-item .pf-uc-visual {
+    grid-column: 1 / -1;
+    margin-top: 6px;
+  }
+  .pf-uc-item .pf-uc-caption {
+    display: none;
+  }
+  .pf-uc-item.is-active .pf-uc-arrow {
+    transform: rotate(90deg);
+  }
   .pf-sg-cell,
   .pf-sg-cell:nth-child(even) {
     padding: 18px 0;
@@ -1835,6 +1847,755 @@
     transition: none;
   }
   .pf-eng-row:hover .pf-eng-media img {
+    transform: none;
+  }
+}
+
+/* ============================================================
+   * Why Custom (.pf-why--split, custom software page) — 23 Dec, measured
+   from the design: narrower heading column that stays in view, a line down
+   the middle, bigger titles, and on desktop the design's big heading that
+   fills its column. The band padding stays the site's. Tablets and phones: one column, the line
+   goes across the top of the list instead.
+   ============================================================ */
+.pf-why--split .pf-why-grid {
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(64px, 8vw, 112px);
+}
+.pf-why--split .pf-why-list {
+  --pf-row-title: clamp(25px, 2.4vw, 34px);
+  padding-left: clamp(34px, 4vw, 58px);
+  border-left: 1px solid var(--hn-line);
+}
+.pf-why--split.hn-dark .pf-why-list {
+  border-color: var(--hn-line-dark);
+}
+.pf-why--split .pf-why-item {
+  grid-template-columns: 58px minmax(0, 1fr);
+  gap: 18px;
+  padding: 30px 0;
+}
+.pf-why--split .pf-why-item:first-child {
+  padding-top: 2px;
+}
+.pf-why--split .pf-why-item:last-child {
+  padding-bottom: 2px;
+}
+.hn-page .pf-why--split .pf-why-item h3 {
+  margin-bottom: 10px;
+  line-height: 1.15;
+}
+.hn-page .pf-why--split .pf-why-item p {
+  max-width: 520px;
+  line-height: 1.6;
+}
+.pf-why--split .pf-why-no {
+  font: 700 15px / 1.7 "DM Sans", var(--font-body);
+}
+@media (min-width: 992px) {
+  .pf-why--split .pf-why-copy {
+    position: sticky;
+    top: 130px;
+    padding-right: clamp(0px, 3vw, 34px);
+  }
+  .pf-why--split .pf-why-copy h2 {
+    margin: 12px 0 16px; /* the homepage's gaps (was the design's 22px 0 28px) */
+    font-size: clamp(46px, 5.5vw, 70px); /* var(--hn-h2) = the other bands' size */
+    line-height: 1.04;
+  }
+  .hn-page .pf-why--split .pf-why-intro {
+    font-size: 19px;
+    line-height: 1.65;
+  }
+}
+@media (max-width: 991.98px) {
+  .pf-why--split .pf-why-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+  }
+  .pf-why--split .pf-why-list {
+    padding: 28px 0 0;
+    border-left: 0;
+    border-top: 1px solid var(--hn-line);
+  }
+  .pf-why--split .pf-why-item {
+    grid-template-columns: 40px minmax(0, 1fr);
+    gap: 12px;
+    padding: 24px 0;
+  }
+}
+
+/* ============================================================
+   * Selected Work (.pf-sel, custom software page) — 23 Dec, measured from
+   the design: three cards in a ruled grid under an orange line. The band
+   padding stays the site's, like Why Custom above it.
+   ============================================================ */
+.pf-sel {
+  --pf-sel-line: var(--hn-line);
+}
+.pf-sel.hn-dark {
+  --pf-sel-line: var(--hn-line-dark);
+}
+.pf-sel-head {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 72px;
+  align-items: end;
+  margin-bottom: 26px; /* the homepage's gap (was the design's, larger) */
+}
+.pf-sel-head h2 {
+  margin-top: 12px;
+  max-width: 720px;
+  font-size: clamp(46px, 5.5vw, 70px);
+  line-height: 1.04;
+}
+.hn-page .pf-sel-intro {
+  max-width: 520px;
+  margin: 0 0 8px;
+  color: var(--hn-muted);
+  font-size: 20px;
+  line-height: 1.6;
+}
+.pf-sel-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 2px solid var(--hn-orange);
+  border-left: 1px solid var(--pf-sel-line);
+}
+.pf-sel-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 24px 22px 22px;
+  border-right: 1px solid var(--pf-sel-line);
+  border-bottom: 1px solid var(--pf-sel-line);
+}
+.pf-sel-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+.pf-sel-no {
+  color: var(--hn-orange);
+  font-size: 15px;
+  font-weight: 700;
+}
+.pf-sel-type {
+  color: var(--hn-muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-align: right;
+  text-transform: uppercase;
+}
+.pf-sel-media {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #eef2f4;
+}
+.pf-sel-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  /* the whole screen and phone, none cut off; multiply lets the grey box
+     show through the pictures' white backdrop */
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  transition: transform 0.6s var(--hn-ease);
+}
+.hn-page .pf-sel-card h3 {
+  margin-top: 22px;
+  font-size: clamp(25px, 2.4vw, 34px);
+  line-height: 1.15;
+}
+.hn-page .pf-sel-card p {
+  margin: 12px 0 22px;
+  color: var(--hn-muted);
+  font-size: 16px;
+  line-height: 1.55;
+}
+.hn-page .pf-sel.hn-dark :is(.pf-sel-intro, .pf-sel-type, .pf-sel-card p) {
+  color: var(--hn-on-dark);
+}
+.pf-sel-result {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 18px;
+  border-top: 1px solid var(--pf-sel-line);
+  font-size: 15px;
+  font-weight: 700;
+}
+.pf-sel-result span {
+  color: var(--hn-orange);
+  font: 700 20px / 1 var(--hn-head);
+  transition: transform 0.3s var(--hn-ease);
+}
+.pf-sel-more {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--hn-band); /* as the homepage's button: 64px, 24px on tablets and phones */
+}
+.pf-sel-more .hn-btn {
+  min-width: 170px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .pf-sel-card:hover .pf-sel-media img {
+    transform: scale(1.035);
+  }
+  .pf-sel-card:hover .pf-sel-result span {
+    transform: translateX(5px);
+  }
+}
+@media (max-width: 991.98px) {
+  .pf-sel-head {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    margin-bottom: 26px;
+  }
+  .pf-sel-head h2 {
+    margin-top: 12px;
+    font-size: var(--hn-h2);
+    line-height: 1.15;
+  }
+  .hn-page .pf-sel-intro {
+    max-width: 680px;
+    margin: 0;
+    font-size: 18px;
+  }
+  .pf-sel-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pf-sel-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 767.98px) {
+  .pf-sel-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pf-sel-card {
+    padding: 22px 18px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pf-sel-media img,
+  .pf-sel-result span {
+    transition: none;
+  }
+  .pf-sel-card:hover .pf-sel-media img {
+    transform: none;
+  }
+}
+
+/* ============================================================
+   * What We Build (.pf-sol, custom software page) — 23 Dec, measured from
+   the design: heading (on the left, as in the other sections), six ticked boxes in a ruled grid. The band
+   padding stays the site's, like the two sections above it.
+   ============================================================ */
+.pf-sol {
+  --pf-sol-line: var(--hn-line);
+}
+.pf-sol.hn-dark {
+  --pf-sol-line: var(--hn-line-dark);
+}
+.pf-sol-head {
+  margin-bottom: 26px; /* the homepage's gap (was the design's, larger) */
+  /* text-align: center; (the design's) starts on the left like every other section */
+}
+.pf-sol.hn-dark .hn-eyebrow {
+  color: var(--hn-on-dark);
+}
+.hn-page .pf-sol-head h2 {
+  max-width: 920px;
+  margin: 12px 0 0;
+  font-size: clamp(46px, 5.5vw, 70px);
+  line-height: 1.04;
+}
+.pf-sol-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 2px solid var(--hn-orange);
+  border-left: 1px solid var(--pf-sol-line);
+}
+/* tick, title and text sit on rows shared by the whole line of boxes, so they
+   start level even when one title or text is longer (the design pushes them to
+   the bottom of each box, which left the titles at different heights) */
+.pf-sol-item {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: auto auto 1fr; /* browsers without subgrid */
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  align-items: start;
+  padding: 28px 26px;
+  border-right: 1px solid var(--pf-sol-line);
+  border-bottom: 1px solid var(--pf-sol-line);
+}
+.pf-sol-check {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--hn-orange);
+  border-radius: 50%;
+  color: var(--hn-orange);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1;
+}
+.hn-page .pf-sol-item h3 {
+  max-width: 310px;
+  margin-top: 50px;
+  font-size: clamp(25px, 2.4vw, 34px);
+  line-height: 1.15;
+}
+.hn-page .pf-sol-item p {
+  max-width: 330px;
+  margin: 14px 0 0;
+  color: var(--hn-muted);
+  font-size: 16px;
+  line-height: 1.6;
+}
+.hn-page .pf-sol.hn-dark .pf-sol-item p {
+  color: var(--hn-on-dark);
+}
+@media (hover: hover) and (pointer: fine) {
+  .pf-sol-item {
+    transition: background-color 0.3s var(--hn-ease);
+  }
+  .pf-sol-item:hover {
+    background: var(--hn-mist);
+  }
+  .pf-sol.hn-dark .pf-sol-item:hover {
+    background: var(--hn-navy-2);
+  }
+}
+@media (max-width: 991.98px) {
+  .pf-sol-head {
+    margin-bottom: 26px;
+  }
+  .hn-page .pf-sol-head h2 {
+    margin-top: 12px;
+    font-size: var(--hn-h2);
+    line-height: 1.15;
+  }
+  .pf-sol-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .hn-page .pf-sol-item h3 {
+    margin-top: 34px;
+  }
+}
+@media (max-width: 767.98px) {
+  .pf-sol-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pf-sol-item {
+    padding: 24px 22px;
+  }
+  .hn-page .pf-sol-item h3 {
+    margin-top: 22px;
+  }
+}
+
+/* ============================================================
+   * Tech Stack cards (.pf-ts, custom software page) — 23 Dec, measured from
+   the design: heading left and intro right, three cards over two wider ones.
+   The label, title, text and tags sit on rows shared across each line of
+   cards, so they stay level. The band padding stays the site's.
+   ============================================================ */
+.pf-ts {
+  --pf-ts-line: var(--hn-line);
+  --pf-ts-card: #fff;
+  --pf-ts-over: var(--hn-mist);
+  --pf-ts-tag: var(--hn-mist);
+}
+.pf-ts.hn-dark {
+  --pf-ts-line: var(--hn-line-dark);
+  --pf-ts-card: #223a45;
+  --pf-ts-over: #294550;
+  --pf-ts-tag: rgba(18, 33, 40, 0.44);
+}
+.pf-ts-head {
+  display: grid;
+  grid-template-columns: 1.04fr 0.96fr;
+  gap: clamp(48px, 7vw, 96px);
+  align-items: end;
+  margin-bottom: 26px; /* the homepage's gap (was the design's, larger) */
+}
+.hn-page .pf-ts-head h2 {
+  margin-top: 12px;
+  max-width: 720px;
+  font-size: clamp(46px, 5.5vw, 70px);
+  line-height: 1.04;
+}
+.hn-page .pf-ts-intro {
+  max-width: 540px;
+  margin: 0 0 8px;
+  color: var(--hn-muted);
+  font-size: 19px;
+  line-height: 1.7;
+}
+.pf-ts-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  column-gap: 20px;
+  margin-bottom: -20px; /* the last line's own card margin */
+}
+.pf-ts-card {
+  display: grid;
+  grid-column: span 2;
+  grid-row: span 4;
+  grid-template-rows: auto auto 1fr auto; /* browsers without subgrid */
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  align-items: start;
+  margin-bottom: 20px;
+  padding: 26px 24px;
+  border: 1px solid var(--pf-ts-line);
+  border-top: 3px solid var(--hn-orange);
+  border-radius: 16px;
+  background: var(--pf-ts-card);
+}
+.pf-ts-card:nth-child(n + 4) {
+  grid-column: span 3;
+}
+.pf-ts-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+.pf-ts-no {
+  color: var(--hn-orange);
+  font: 800 18px / 1 var(--hn-head);
+}
+.pf-ts-label {
+  color: var(--hn-muted);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.7;
+  letter-spacing: 0.1em;
+  text-align: right;
+  text-transform: uppercase;
+}
+.hn-page .pf-ts-card h3 {
+  font-size: clamp(25px, 2.4vw, 34px);
+  line-height: 1.15;
+}
+.hn-page .pf-ts-card p {
+  max-width: 48ch;
+  margin: 12px 0 22px;
+  color: var(--hn-muted);
+  font-size: 16px;
+  line-height: 1.6;
+}
+.hn-page .pf-ts.hn-dark :is(.pf-ts-intro, .pf-ts-label, .pf-ts-card p) {
+  color: var(--hn-on-dark);
+}
+.pf-ts-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pf-ts-tags li {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 5px 11px;
+  border: 1px solid var(--pf-ts-line);
+  border-radius: 8px;
+  background: var(--pf-ts-tag);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+.pf-ts-tags li::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: var(--hn-orange);
+}
+@media (hover: hover) and (pointer: fine) {
+  .pf-ts-card {
+    transition:
+      transform 0.35s var(--hn-ease),
+      background-color 0.35s var(--hn-ease);
+  }
+  .pf-ts-card:hover {
+    transform: translateY(-5px);
+    background: var(--pf-ts-over);
+  }
+}
+@media (max-width: 991.98px) {
+  .pf-ts-head {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    margin-bottom: 26px;
+  }
+  .hn-page .pf-ts-head h2 {
+    margin-top: 12px;
+    font-size: var(--hn-h2);
+    line-height: 1.15;
+  }
+  .hn-page .pf-ts-intro {
+    max-width: 680px;
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.6;
+  }
+  .pf-ts-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pf-ts-card:nth-child(n) {
+    grid-column: auto;
+  }
+  .pf-ts-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 767.98px) {
+  .pf-ts-grid {
+    grid-template-columns: minmax(0, 1fr);
+    margin-bottom: -16px;
+  }
+  .pf-ts-card {
+    margin-bottom: 16px;
+    padding: 24px 20px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pf-ts-card {
+    transition: none;
+  }
+  .pf-ts-card:hover {
+    transform: none;
+  }
+}
+
+/* ============================================================
+   * Featured Case Studies cards (.pf-cs, custom software page) — 23 Dec,
+   measured from the design: heading left and intro right, three linked cards
+   and a centred button. The type, title, text and link sit on rows shared
+   across each line of cards, so they stay level.
+   ============================================================ */
+.pf-cs {
+  --pf-cs-line: var(--hn-line);
+  --pf-cs-card: #fff;
+}
+.pf-cs.hn-dark {
+  --pf-cs-line: var(--hn-line-dark);
+  --pf-cs-card: #223a45;
+}
+.pf-cs-head {
+  display: grid;
+  grid-template-columns: 1.04fr 0.96fr;
+  gap: clamp(48px, 7vw, 96px);
+  align-items: end;
+  margin-bottom: 26px; /* the homepage's gap (was the design's, larger) */
+}
+.hn-page .pf-cs-head h2 {
+  margin-top: 12px;
+  max-width: 760px;
+  font-size: clamp(46px, 5.5vw, 70px);
+  line-height: 1.04;
+}
+.hn-page .pf-cs-intro {
+  max-width: 540px;
+  margin: 0 0 8px;
+  color: var(--hn-muted);
+  font-size: 19px;
+  line-height: 1.7;
+}
+.pf-cs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 22px;
+  margin-bottom: -22px; /* the last line's own card margin */
+}
+.pf-cs-card {
+  display: grid;
+  grid-row: span 5;
+  grid-template-rows: auto auto auto 1fr auto; /* browsers without subgrid */
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  margin-bottom: 22px;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--pf-cs-line);
+  border-radius: 18px;
+  background: var(--pf-cs-card);
+  color: inherit;
+  text-decoration: none;
+}
+.pf-cs-media {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #292b31; /* the pictures' own backdrop, so no device is cropped */
+}
+.pf-cs-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.pf-cs-body {
+  display: grid;
+  grid-row: span 4;
+  grid-template-rows: auto auto 1fr auto;
+  grid-template-rows: subgrid;
+  row-gap: 0;
+  align-items: start;
+  padding: 26px 24px 24px;
+}
+.pf-cs-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+.pf-cs-no {
+  color: var(--hn-orange);
+  font: 800 16px / 1.7 var(--hn-head);
+}
+.pf-cs-type {
+  color: var(--hn-muted);
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.7;
+  letter-spacing: 0.1em;
+  text-align: right;
+  text-transform: uppercase;
+}
+.hn-page .pf-cs-card h3 {
+  font-size: clamp(25px, 2.4vw, 34px);
+  line-height: 1.15;
+}
+.hn-page .pf-cs-card p {
+  margin: 13px 0 24px;
+  color: var(--hn-muted);
+  font-size: 16px;
+  line-height: 1.6;
+}
+.hn-page .pf-cs.hn-dark :is(.pf-cs-intro, .pf-cs-type, .pf-cs-card p) {
+  color: var(--hn-on-dark);
+}
+.pf-cs-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 18px;
+  border-top: 1px solid var(--pf-cs-line);
+  font-size: 15px;
+  font-weight: 800;
+}
+.pf-cs-link span {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--pf-cs-line);
+  border-radius: 50%;
+  color: var(--hn-orange);
+  font-family: var(--hn-head);
+  font-size: 17px;
+}
+.pf-cs-more {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--hn-band); /* as the homepage's button: 64px, 24px on tablets and phones */
+}
+.pf-cs-more .hn-btn {
+  min-width: 210px;
+}
+.pf-cs-card:focus-visible {
+  outline: 3px solid var(--hn-orange);
+  outline-offset: 3px;
+}
+@media (hover: hover) and (pointer: fine) {
+  .pf-cs-card {
+    transition:
+      transform 0.35s var(--hn-ease),
+      border-color 0.35s var(--hn-ease),
+      box-shadow 0.35s var(--hn-ease);
+  }
+  .pf-cs-media img {
+    transition: transform 0.65s var(--hn-ease);
+  }
+  .pf-cs-link span {
+    transition: all 0.3s var(--hn-ease);
+  }
+  .pf-cs-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(241, 90, 38, 0.36);
+    box-shadow: 0 18px 40px rgba(21, 38, 46, 0.1);
+  }
+  .pf-cs-card:hover .pf-cs-media img {
+    transform: scale(1.04);
+  }
+  .pf-cs-card:hover .pf-cs-link span {
+    transform: rotate(45deg);
+    border-color: var(--hn-orange);
+    background: var(--hn-orange);
+    color: #fff;
+  }
+}
+@media (max-width: 991.98px) {
+  .pf-cs-head {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+    margin-bottom: 26px;
+  }
+  .hn-page .pf-cs-head h2 {
+    margin-top: 12px;
+    font-size: var(--hn-h2);
+    line-height: 1.15;
+  }
+  .hn-page .pf-cs-intro {
+    max-width: 680px;
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.6;
+  }
+  .pf-cs-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pf-cs-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 767.98px) {
+  .pf-cs-grid {
+    grid-template-columns: minmax(0, 1fr);
+    margin-bottom: -18px;
+  }
+  .pf-cs-card {
+    margin-bottom: 18px;
+  }
+  .pf-cs-body {
+    padding: 24px 20px 22px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pf-cs-card,
+  .pf-cs-card * {
+    transition: none;
+  }
+  .pf-cs-card:hover,
+  .pf-cs-card:hover .pf-cs-media img {
     transform: none;
   }
 }

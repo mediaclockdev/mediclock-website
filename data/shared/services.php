@@ -16,6 +16,7 @@ return [
     'Development' => [
         ['Mobile App Development',    'mobile-app-development'],
         ['iOS App Development',       'ios-development'],
+        ['Custom Software Development', 'custom-software-development'], // live since 23 Dec 2026
         ['Web Application',           'web-application'],
         ['Website Development',       'website-development'],
         ['eCommerce Website Design',  'ecommerce-website-design'],

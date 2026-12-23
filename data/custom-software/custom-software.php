@@ -41,7 +41,8 @@ return [
     //   /custom-software-development/ but is kept out of Google (noindex, no
     //   canonical), out of the sitemap and unlinked from the menu and footer.
     //   Set true at launch (and add it to the sitemap and the menu).
-    'live' => false,
+    // 'live' => false,
+    'live' => true, // public since 23 Dec 2026 (sitemap.xml, data/shared/services.php)
 
     // * Hero (the CRM hero: home-new's hero with a photo)
     'hero' => [
@@ -83,8 +84,12 @@ return [
     'why' => [
         'id'      => 'why-custom',
         'eyebrow' => 'Why custom',
-        'title'   => 'When Standard Software Starts',
-        'accent'  => 'Holding You Back.',
+        // 'title'   => 'When Standard Software Starts',
+        // 'accent'  => 'Holding You Back.',
+        // the orange part starts at "Starts", as in the design (23 Dec)
+        'title'   => 'When Standard Software',
+        'accent'  => 'Starts Holding You Back.',
+        'split'   => true,   // the design's look, see platform/reasons.php
         'intro'   => 'Ready-made tools can help you get started. As your business grows, disconnected systems and manual work begin costing more than software built properly around you.',
         'items'   => [
             ['Rigid Workflows', 'Stop changing the way your team works to fit someone else’s product.'],
@@ -92,17 +97,60 @@ return [
             ['Scaling Limits', 'Remove the bottlenecks that appear as customer demand, data and teams grow.'],
             ['Rising Software Costs', 'Reduce compounding licence fees and invest in technology your business controls.'],
         ],
-        // dark: overview (light), this (dark), what we build (light)
+        // dark: overview (light), this (dark), selected work (light)
         'theme'   => 'dark',
     ],
 
-    // * What we build -> home-new "What we do". The design has no pictures
-    //   here; these are the homepage's service pictures that match each one
+    // * Selected work -> platform/selected.php (23 Dec): the design's own
+    //   content, with pictures from the homepage's recent projects. To change
+    //   one, put another path in 'image' (its phone copy is …-900.webp)
+    'selected' => [
+        'eyebrow' => 'Selected work',
+        'title'   => 'Custom Software',
+        'accent'  => 'Delivered at Scale.',
+        'intro'   => 'A look at bespoke platforms, internal tools and integrations engineered around real business needs.',
+        'items'   => [
+            [
+                'title'  => 'Logistics Operations Portal',
+                'type'   => 'Logistics · Web app',
+                'text'   => 'One place for live route tracking, dispatch, driver workflows and operational reporting.',
+                'result' => 'Faster, clearer dispatch',
+                'image'  => 'pages/home-new/work/richards-aluminium-platform.webp',
+                'alt'    => 'Richards Aluminium sliding window designer with dimensions and panels, shown on a desktop screen and a phone',
+            ],
+            [
+                'title'  => 'Financial Management Platform',
+                'type'   => 'Finance · SaaS platform',
+                'text'   => 'Forecasting, reconciliation and reporting tools built around complex finance workflows.',
+                'result' => 'Reliable data at scale',
+                'image'  => 'pages/home-new/work/tas-precision.webp',
+                'alt'    => 'Tas Precision job management dashboard with jobs, claims and upcoming appointments, shown on a desktop screen and a phone',
+            ],
+            [
+                'title'  => 'Field Operations Application',
+                'type'   => 'Operations · Mobile & API',
+                'text'   => 'A practical mobile experience connected directly to scheduling, inventory and core systems.',
+                'result' => 'Less manual administration',
+                'image'  => 'pages/home-new/work/hazcom.webp',
+                'alt'    => 'HazCom safety dashboard with hazard reports and an employee directory, shown on a desktop screen and a phone',
+            ],
+        ],
+        'more'    => 'Visit Portfolio',
+        // light: why custom (dark), this (light), what we build (dark)
+        'theme'   => 'light',
+    ],
+
+    // * What we build -> platform/solutions.php (23 Dec, as in the design:
+    //   titles and texts only). 'ratio', 'intro', 'image' and 'alt' are only
+    //   for the old design with a picture (platform/services.php)
     'services' => [
         'ratio'   => '4 / 3',   // What we do frame: these pictures are 16:9 (Zoho and Salesforce use square ones)
         'eyebrow' => 'What we build',
-        'title'   => 'Custom Software for Every',
-        'accent'  => 'Part of Your Business.',
+        // 'title'   => 'Custom Software for Every',
+        // 'accent'  => 'Part of Your Business.',
+        // the orange part starts at "Every", as in the design (23 Dec)
+        'title'   => 'Custom Software for',
+        'accent'  => 'Every Part of Your Business.',
         'intro'   => 'Web and mobile software, portals, internal tools, platforms and integrations, built around how your teams and customers work.',
         'items'   => [
             [
@@ -142,7 +190,7 @@ return [
                 'alt'   => 'Business systems connected and kept in sync',
             ],
         ],
-        // dark, as in the design (18 Dec; was light): case studies (light),
+        // dark, as in the design (18 Dec; was light): selected work (light),
         // this (dark), our process (light)
         // 'theme'   => 'light',
         'theme'   => 'dark',
@@ -167,8 +215,9 @@ return [
         'theme'   => 'light',
     ],
 
-    // * Tech stack -> home-new ecosystem: the card on the left sums up the
-    //   five layers; each row is a layer, its tools as tags
+    // * Tech stack -> platform/techstack.php (23 Dec, as in the design): the
+    //   'cards'. 'suite', 'apps' and 'sticky' are only for the old look
+    //   (home-new ecosystem: a card on the left, a row for each layer)
     'stack' => [
         'id'      => 'tech-stack',
         'eyebrow' => 'Tech stack',
@@ -190,8 +239,15 @@ return [
             ['OPS', 'Cloud and DevOps', 'Automated deployments, secure environments and infrastructure that scales with demand.', ['AWS', 'Google Cloud', 'Azure', 'Docker', 'Kubernetes']],
             ['APP', 'Mobile', 'Reliable iOS and Android applications for customers, teams and field operations.', ['React Native', 'Flutter', 'Swift', 'Kotlin']],
         ],
+        'cards'   => [
+            ['label' => 'Interface layer', 'title' => 'Frontend', 'text' => 'Fast, accessible interfaces built for complex customer and operational workflows.', 'tools' => ['React', 'Next.js', 'TypeScript', 'Vue.js', 'Tailwind CSS']],
+            ['label' => 'Core logic', 'title' => 'Backend', 'text' => 'Secure APIs and services engineered for reliability, clear maintenance and growth.', 'tools' => ['Node.js', 'Python', '.NET', 'Go', 'GraphQL']],
+            ['label' => 'Data layer', 'title' => 'Databases', 'text' => 'Structured, dependable data systems designed for reporting, search and real-time use.', 'tools' => ['PostgreSQL', 'MongoDB', 'Redis', 'MySQL']],
+            ['label' => 'Infrastructure', 'title' => 'Cloud and DevOps', 'text' => 'Automated deployments, secure environments and infrastructure that scales with demand.', 'tools' => ['AWS', 'Google Cloud', 'Azure', 'Docker', 'Kubernetes']],
+            ['label' => 'Mobile delivery', 'title' => 'Mobile', 'text' => 'Reliable iOS and Android applications for customers, teams and field operations.', 'tools' => ['React Native', 'Flutter', 'Swift', 'Kotlin']],
+        ],
         // dark, as in the design and like the Zoho page's apps (18 Dec; was
-        // light): our process (light), this (dark), engagement models (light)
+        // light): our process (light), this (dark), case studies (light)
         // 'theme'   => 'light',
         'theme'   => 'dark',
         // the card is only as tall as its content (it was stretched to the
@@ -199,15 +255,41 @@ return [
         'sticky'  => true,
     ],
 
-    // * Featured case studies -> home-new projects, with the homepage's
-    //   real projects (custom-software-development.php reads them)
+    // * Featured case studies -> platform/cases.php (23 Dec): the design's own
+    //   content, with pictures of three of our projects. Every card opens the
+    //   portfolio for now; add 'url' => '…' to a card once it has its own page.
+    //   'title_end' is only for the old look (home-new projects)
     'work' => [
         'eyebrow' => 'Featured case studies',
         'title'   => 'Software Built Around',
         'accent'  => 'Real Business Challenges.',
+        'intro'   => 'Explore custom platforms and applications designed to simplify operations, support teams and improve the customer experience.',
+        'cards'   => [
+            [
+                'title' => 'Total Inspection',
+                'type'  => 'Inspections · Mobile & Web',
+                'text'  => 'A custom inspection management platform helping field teams capture findings, produce reports and manage operational workflows across mobile and desktop.',
+                'image' => 'pages/custom-software/work/total-inspections.webp',
+                'alt'   => 'Total Inspection mobile application and management dashboard',
+            ],
+            [
+                'title' => 'Operations Platform',
+                'type'  => 'Operations · Web Platform',
+                'text'  => 'A centralised business platform designed to replace disconnected tools, automate repetitive work and give teams clearer operational visibility.',
+                'image' => 'pages/custom-software/work/instrowest.webp',
+                'alt'   => 'Calibration management dashboard and checklist, shown on a desktop screen and a phone',
+            ],
+            [
+                'title' => 'Customer Portal',
+                'type'  => 'Customer Experience · Portal',
+                'text'  => 'A secure self-service experience built to simplify customer communication, documents, bookings and account management in one place.',
+                'image' => 'pages/custom-software/work/trevor.webp',
+                'alt'   => 'Safety audit platform, shown on a desktop screen and a phone',
+            ],
+        ],
         'title_end' => '',   // nothing after the orange part (the homepage's: "Projects")
         'more'    => 'View All Case Studies',
-        // white, as on the homepage: why custom (dark), this, what we build (dark)
+        // white, as on the homepage: tech stack (dark), this, why Media Clock (dark)
         // (18 Dec; the soft grey band was only on this page)
         // 'mist'    => true,
     ],
@@ -228,7 +310,7 @@ return [
             ['You Always Know What Is Happening.', 'Reviewable milestones, regular demonstrations and direct access to the people building the product.', 'Visible delivery'],
             ['Support Does Not End at Launch.', 'Maintenance, monitoring and future releases keep the software useful as the business changes.', 'Long-term ownership'],
         ],
-        // dark: engagement models (light), this (dark), FAQ (light)
+        // dark: case studies (light), this (dark), engagement models (light)
         'theme'   => 'dark',
     ],
 
@@ -283,7 +365,7 @@ return [
         ],
         'cta'     => 'Discuss Your Project',
         'cta_href'=> '#contact',
-        // light: tech stack (dark), this (light), why Media Clock (dark)
+        // light: why Media Clock (dark), this (light), FAQ (dark)
         'theme'   => 'light',
     ],
 
@@ -313,8 +395,8 @@ return [
         'page_context' => 'Custom software development page',
         // the form keeps the site's own "Send Project Enquiry", as on the
         // CRM, Zoho and Salesforce pages (the design's: "Book a free scoping call")
-        // dark, as the homepage's (18 Dec; was light): FAQ (light), this (dark)
-        // 'theme'        => 'light',
-        'theme'        => 'dark',
+        // light, as in the design (23 Dec; was dark): FAQ (dark), this (light), footer (dark)
+        // 'theme'        => 'dark',
+        'theme'        => 'light',
     ],
 ];

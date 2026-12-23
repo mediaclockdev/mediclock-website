@@ -3,7 +3,7 @@
    arrow; the chosen row is orange and its picture shows on the right under an
    orange top line, with "01 / 04" and its name below. Hover (mouse),
    click/tap or the up/down arrow keys choose a row. Phones: one column, the
-   picture under the rows.
+   picture inside the chosen row, under its text (platform.js).
 
      $pf_usecases = [
          'id'      => 'use-cases',             // optional (default 'use-cases')

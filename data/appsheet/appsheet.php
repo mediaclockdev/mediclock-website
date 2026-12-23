@@ -111,7 +111,7 @@ return [
                 'title' => 'Approval Workflows',
                 'text'  => 'Give requests a clear owner, decision and status.',
                 // the design's approval-workflows.jpg
-                'image' => 'pages/appsheet/uses/approvals.webp',
+                'image' => 'pages/appsheet/uses/approval-workflows.webp',
                 'alt'   => 'Manager approving purchase, leave and expense requests in an app on a laptop',
             ],
             [

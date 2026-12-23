@@ -156,7 +156,10 @@
 
   /* * What you can build, AppSheet page (usecases.php) — one row chosen at a
      time: its picture fades in and the line under it names it. Hover (after
-     a moment), click/tap, or the up/down arrow keys. */
+     a moment), click/tap, or the up/down arrow keys. Phones: the picture sits
+     inside the chosen row, under its text (below the whole list, a tap changed
+     it off screen); the tapped row is held where it was, then the picture is
+     brought fully into view. */
   document.querySelectorAll("[data-pf-usecases]").forEach(function (root) {
     const items = [...root.querySelectorAll(".pf-uc-item")];
     const btns = [...root.querySelectorAll(".pf-uc-btn")];
@@ -165,7 +168,17 @@
     const name = root.querySelector(".pf-uc-name");
     if (!items.length || btns.length !== items.length) return;
     const hover = matchMedia("(hover: hover)");
+    const phone = matchMedia("(max-width: 767.98px)");
+    const still = matchMedia("(prefers-reduced-motion: reduce)");
+    const visual = root.querySelector(".pf-uc-visual");
+    let current = 0;
+    const place = function () {
+      if (!visual) return;
+      const home = phone.matches ? items[current] : root;
+      if (visual.parentElement !== home) home.appendChild(visual);
+    };
     const choose = function (index) {
+      current = index;
       items.forEach(function (item, i) {
         item.classList.toggle("is-active", i === index);
         btns[i].setAttribute("aria-pressed", i === index ? "true" : "false");
@@ -173,11 +186,37 @@
       });
       if (count) count.textContent = String(index + 1).padStart(2, "0");
       if (name) name.textContent = btns[index].textContent;
+      place();
     };
+    let holding = 0;
+    const tap = function (index) {
+      const item = items[index];
+      if (!phone.matches || index === current) {
+        choose(index);
+        return;
+      }
+      const startTop = item.getBoundingClientRect().top;
+      const until = performance.now() + 120;
+      choose(index);
+      cancelAnimationFrame(holding);
+      (function hold() {
+        const drift = item.getBoundingClientRect().top - startTop;
+        if (Math.abs(drift) > 0.5) window.scrollBy({ top: drift, behavior: "instant" });
+        if (performance.now() < until) {
+          holding = requestAnimationFrame(hold);
+          return;
+        }
+        const r = item.getBoundingClientRect();
+        const below = r.bottom - (window.innerHeight - 16);
+        if (below > 0) window.scrollBy({ top: Math.min(below, r.top - 90), behavior: still.matches ? "instant" : "smooth" });
+      })();
+    };
+    place();
+    phone.addEventListener("change", place);
     let timer = 0;
     items.forEach(function (item, index) {
       item.addEventListener("pointerenter", function (ev) {
-        if (ev.pointerType !== "mouse" || !hover.matches) return;
+        if (ev.pointerType !== "mouse" || !hover.matches || phone.matches) return;
         clearTimeout(timer);
         timer = setTimeout(function () {
           choose(index);
@@ -188,15 +227,15 @@
       });
       btns[index].addEventListener("click", function () {
         clearTimeout(timer);
-        choose(index);
+        tap(index);
       });
       btns[index].addEventListener("keydown", function (ev) {
         const step = { ArrowDown: 1, ArrowUp: -1 }[ev.key];
         if (!step) return;
         ev.preventDefault();
         const next = (index + step + items.length) % items.length;
-        btns[next].focus();
-        choose(next);
+        btns[next].focus({ preventScroll: phone.matches });
+        tap(next);
       });
     });
   });

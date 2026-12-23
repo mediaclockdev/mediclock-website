@@ -8,9 +8,9 @@
    the platform value columns and picture panels, and the site's shared
    FAQ. Which design section is which: data/custom-software/custom-software.php.
 
-   Until approved ('live' => false there) the page works at this address
-   but is kept out of Google (noindex, no canonical), out of the sitemap,
-   and is not linked from the menu or footer.
+   Public since 23 Dec 2026: in Google, the sitemap and the Services menu.
+   'live' => false there hides it from Google again (noindex, no canonical);
+   then take it out of sitemap.xml and data/shared/services.php as well.
 
    Not the Melbourne / Perth advertisement pages
    (custom-software-development-melbourne.php / -perth.php), which stay as
@@ -105,14 +105,11 @@ include 'includes/layout/header.php';
     <!-- scroll progress bar along the top of the window -->
     <div class="hn-progress" aria-hidden="true"></div>
     <?php
-// The bands strictly alternate dark / light, no two neighbours alike (18 Dec):
-// hero (dark), overview (light), why custom (dark), case studies (light),
-// what we build (dark), our process (light), tech stack (dark), engagement
-// models (light), why Media Clock (dark), FAQ (light), enquiry (dark, then
-// the dark footer, as on the homepage).
-// The case studies sit where the design has its "Selected work" (the two are
-// one section here, with real projects); engagement models comes before why
-// Media Clock (the design: after) so the colours alternate.
+// The design's own order (23 Dec), and the bands strictly alternate dark /
+// light, no two neighbours alike: hero (dark), overview (light), why custom
+// (dark), selected work (light), what we build (dark), our process (light),
+// tech stack (dark), case studies (light), why Media Clock (dark), engagement
+// models (light), FAQ (dark), enquiry (light), footer (dark).
 
 // * Hero — the CRM page's, with this page's copy (no tools strip: the design has none)
 $crm = ['hero' => $cs['hero']];
@@ -123,29 +120,50 @@ unset($crm);
 $hn_overview = $cs['overview'];
 include 'includes/sections/home-new/overview.php';
 
-// * Why custom — platform value columns (four)
-$pf_value = $cs['why'];
-include 'includes/sections/platform/value.php';
+// * Why custom — platform reasons
+// 23 Dec: heading left and the four reasons listed on the right, as in the
+// design (was four columns)
+// $pf_value = $cs['why'];
+// include 'includes/sections/platform/value.php';
+$pf_reasons = $cs['why'];
+include 'includes/sections/platform/reasons.php';
 
-// * Featured case studies — home-new projects, with the homepage's real projects
-$hn_work = $cs['work'] + ['items' => (require __DIR__ . '/data/home-new/home.php')['work']];
-include 'includes/sections/home-new/work.php';
-unset($hn_work);
+// * Selected work — three project cards, as in the design (23 Dec)
+$pf_selected = $cs['selected'];
+include 'includes/sections/platform/selected.php';
 
-// * What we build — the service pages' roadmap design (17 Dec; was home-new "What we do")
+// * What we build — heading and six ticked boxes, as in the design
+//   (23 Dec; was the service pages' roadmap design, before that home-new "What we do")
 // $hn_services = $cs['services'];
 // include 'includes/sections/home-new/services.php';
 // unset($hn_services);
-$pf_services = $cs['services'];
-include 'includes/sections/platform/services.php';
+// $pf_services = $cs['services'];
+// include 'includes/sections/platform/services.php';
+$pf_solutions = $cs['services'];
+include 'includes/sections/platform/solutions.php';
 
 // * Our process — home-new "Our process"
 $hn_process = $cs['process'];
 include 'includes/sections/home-new/process.php';
 
-// * Tech stack — home-new ecosystem, each layer's tools as tags
-$hn_ecosystem = $cs['stack'];
-include 'includes/sections/home-new/ecosystem.php';
+// * Tech stack — five cards, each layer's tools as tags, as in the design
+//   (23 Dec; was home-new ecosystem)
+// $hn_ecosystem = $cs['stack'];
+// include 'includes/sections/home-new/ecosystem.php';
+$pf_stack = $cs['stack'];
+include 'includes/sections/platform/techstack.php';
+
+// * Featured case studies — three cards, as in the design (23 Dec; was
+//   home-new projects, with the homepage's real projects)
+// $hn_work = $cs['work'] + ['items' => (require __DIR__ . '/data/home-new/home.php')['work']];
+// include 'includes/sections/home-new/work.php';
+// unset($hn_work);
+$pf_cases = $cs['work'];
+include 'includes/sections/platform/cases.php';
+
+// * Why Media Clock — home-new about band
+$hn_about = $cs['about'];
+include 'includes/sections/home-new/about.php';
 
 // * Engagement models — rows, picture left and text right, as in the design
 //   (18 Dec; was the platform picture panels)
@@ -154,18 +172,13 @@ include 'includes/sections/home-new/ecosystem.php';
 $pf_engagement = $cs['engagement'];
 include 'includes/sections/platform/engagement.php';
 
-// * Why Media Clock — home-new about band
-$hn_about = $cs['about'];
-include 'includes/sections/home-new/about.php';
-
-// * FAQ — the site's shared FAQ component, light here (the bands alternate)
+// * FAQ — the site's shared FAQ component, dark here (the bands alternate)
 $faq_id      = 'faq';
 $faq_eyebrow = $cs['faq']['eyebrow'];
 $faq_title   = $cs['faq']['title'];
 $faq_lead    = $cs['faq']['lead'];
 $faq_items   = $cs['faq']['items'];
-// $faq_theme   = 'dark';
-$faq_theme   = 'light';
+$faq_theme   = 'dark';
 include 'includes/components/faq.php';
 
 // * Start a conversation — home-new enquiry band

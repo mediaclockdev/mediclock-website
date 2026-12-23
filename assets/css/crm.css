@@ -849,11 +849,19 @@ html:not(.hn-js) .crm-deliver-item::after {
   }
 }
 @media (max-width: 767.98px) {
-  /* the strip wraps onto two rows: no dots, so none is left at a row's start */
-  .appsheet-page .crm-tools .crm-tools-list {
-    gap: 8px 28px;
-  }
+  /* dots between the names here too, as on desktop (23 Dec, tester; they were
+     hidden), just closer together so the four still fit one row */
   .appsheet-page .crm-tools .crm-tools-list li::before {
+    margin: 0 12px;
+  }
+}
+@media (max-width: 619.98px) {
+  /* two rows of two: no dot before the 3rd name, as it starts a row */
+  .appsheet-page .crm-tools .crm-tools-list {
+    max-width: 300px; /* room for two names, not three */
+    margin-inline: auto;
+  }
+  .appsheet-page .crm-tools .crm-tools-list li:nth-child(odd)::before {
     display: none;
   }
 }
