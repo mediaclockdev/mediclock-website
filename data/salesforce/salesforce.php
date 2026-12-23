@@ -246,13 +246,13 @@ return [
             ],
         ],
         'alt_label' => 'Or consider an alternative',
-        // no 'page': the link opens the enquiry form (no Odoo or AppSheet page
-        // yet). Zoho links to its own page (live since 15 Dec 2026)
+        // no 'page': the link opens the enquiry form (no Odoo page
+        // yet). Zoho and AppSheet link to their own pages
         'alternatives' => [
             // ['name' => 'Zoho', 'text' => 'Connected suite, faster rollout and lower ownership cost.', 'link' => 'Explore Zoho'],
             ['name' => 'Zoho', 'text' => 'Connected suite, faster rollout and lower ownership cost.', 'link' => 'Explore Zoho', 'page' => 'zoho-implementation'],
             ['name' => 'Odoo', 'text' => 'Inventory, manufacturing and broader ERP requirements.', 'link' => 'Explore Odoo'],
-            ['name' => 'AppSheet', 'text' => 'Quick internal apps built around existing data and workflows.', 'link' => 'Explore AppSheet'],
+            ['name' => 'AppSheet', 'text' => 'Quick internal apps built around existing data and workflows.', 'link' => 'Explore AppSheet', 'page' => 'google-appsheet-development'],
             ['name' => 'Custom Software', 'text' => 'Proprietary products and workflows that need a tailored system.', 'link' => 'Explore Custom'],
         ],
         // light: value (dark), this (light), FAQ (dark)

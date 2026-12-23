@@ -63,13 +63,26 @@ require_once dirname(__DIR__) . '/img.php';
                 <div class="col-12 col-lg-3 footer-col">
                     <h2 class="footer-heading">Services</h2>
                     <?php
-                    /* every service in services.php, in the order the header menu
-                       shows them — it used to be a hand-picked five, which left
-                       four pages reachable from the header but not the footer */
+                    /* seven main services, one or more from each menu group (23 Dec
+                       2026; it was every service in services.php, now fourteen: the
+                       header menu still lists them all). To swap one, change its slug
+                       here; the names come from services.php */
+                    $footerServices = [
+                        'mobile-app-development',
+                        'custom-software-development',
+                        'website-development',
+                        'ui-ux-design',
+                        'digital-marketing',
+                        'crm-implementation',
+                        'google-appsheet-development',
+                    ];
+                    $footerLabels = [];
+                    foreach ($services as $items) foreach ($items as [$label, $slug]) $footerLabels[$slug] = $label;
                     $footerCurrent = $nav_current ?? current_slug();
-                    foreach ($services as $items): foreach ($items as [$label, $slug]): ?>
+                    // foreach ($services as $items): foreach ($items as [$label, $slug]):
+                    foreach ($footerServices as $slug): if (!isset($footerLabels[$slug])) continue; $label = $footerLabels[$slug]; ?>
                     <a href="<?= htmlspecialchars(page_url($slug), ENT_QUOTES, 'UTF-8') ?>"<?= $slug === $footerCurrent ? ' class="current"' : '' ?>><?= htmlspecialchars($label, ENT_QUOTES, 'UTF-8') ?></a>
-                    <?php endforeach; endforeach; unset($footerCurrent); ?>
+                    <?php endforeach; unset($footerCurrent, $footerServices, $footerLabels); ?>
                 </div>
 
             </div>

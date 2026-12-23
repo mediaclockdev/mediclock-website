@@ -1,7 +1,8 @@
 <?php
 /* ============================================================
    * Services — single source of truth
-   The header mega menu, the footer column and the hero's
+   The header mega menu, the footer column (seven of them, picked
+   in includes/layout/footer.php) and the hero's
    "Select your Service" dropdown all read this one array, so a
    service is added or renamed in exactly one place.
 
@@ -39,5 +40,9 @@ return [
         // live since 15 Dec 2026
         ['Zoho Implementation',       'zoho-implementation'],
         ['Salesforce Implementation', 'salesforce-implementation'],
+    ],
+    // live since 23 Dec 2026
+    'Business Automation' => [
+        ['Google AppSheet',           'google-appsheet-development'],
     ],
 ];

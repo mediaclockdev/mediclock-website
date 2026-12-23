@@ -2400,10 +2400,14 @@
 }
 .pf-cs-head {
   display: grid;
-  grid-template-columns: 1.04fr 0.96fr;
-  gap: clamp(48px, 7vw, 96px);
-  align-items: end;
-  margin-bottom: 26px; /* the homepage's gap (was the design's, larger) */
+  /* grid-template-columns: 1.04fr 0.96fr;
+  gap: clamp(48px, 7vw, 96px); the heading broke into four lines */
+  grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  gap: 48px;
+  /* align-items: end; the intro sat at the bottom, with a large empty space
+     above it (23 Dec, tester): now level with the heading's first line */
+  align-items: start;
+  margin-bottom: 44px; /* was 26px: more room between heading and pictures (tester) */
 }
 .hn-page .pf-cs-head h2 {
   margin-top: 12px;
@@ -2413,7 +2417,8 @@
 }
 .hn-page .pf-cs-intro {
   max-width: 540px;
-  margin: 0 0 8px;
+  /* margin: 0 0 8px; */
+  margin: 46px 0 0; /* past the small label, to the heading's first line */
   color: var(--hn-muted);
   font-size: 19px;
   line-height: 1.7;
@@ -2557,7 +2562,7 @@
   .pf-cs-head {
     grid-template-columns: minmax(0, 1fr);
     gap: 14px;
-    margin-bottom: 26px;
+    margin-bottom: 32px; /* was 26px */
   }
   .hn-page .pf-cs-head h2 {
     margin-top: 12px;

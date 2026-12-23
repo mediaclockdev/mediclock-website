@@ -217,7 +217,7 @@ return [
             // ['name' => 'Salesforce', 'text' => 'Complex enterprise sales and governance.', 'link' => 'Explore Salesforce'],
             ['name' => 'Salesforce', 'text' => 'Complex enterprise sales and governance.', 'link' => 'Explore Salesforce', 'page' => 'salesforce-implementation'],
             ['name' => 'Odoo', 'text' => 'Heavy inventory, manufacturing and full ERP.', 'link' => 'Explore Odoo'],
-            ['name' => 'AppSheet', 'text' => 'Quick internal apps built around Google Sheets.', 'link' => 'Explore AppSheet'],
+            ['name' => 'AppSheet', 'text' => 'Quick internal apps built around Google Sheets.', 'link' => 'Explore AppSheet', 'page' => 'google-appsheet-development'],
             ['name' => 'Custom Software', 'text' => 'Proprietary products and unique workflows.', 'link' => 'Explore Custom'],
         ],
         // light: business outcomes (dark), this (light), FAQ (dark)

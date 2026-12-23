@@ -8,9 +8,8 @@
    integrations.php (the cards). Which design
    section is which: data/appsheet/appsheet.php.
 
-   Until approved ('live' => false there) the page works at this address
-   but is kept out of Google (noindex, no canonical), out of the sitemap,
-   and is not linked from the menu or footer.
+   Public since 23 Dec 2026 (menu: Business Automation, footer, sitemap).
+   'live' => false there hides it from Google again (noindex, no canonical).
 
    The site header and footer are the shared ones.
    ============================================================ */
@@ -37,7 +36,7 @@ $page_fonts       = 'https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;5
 /* speed: tracking tags wait for the first scroll/tap (see layout/header.php), as on the homepage */
 $page_delay_tags  = true;
 
-/* not approved yet: keep it out of Google, and point no canonical at it */
+/* hidden ('live' => false): keep it out of Google, and point no canonical at it */
 if (empty($as['live'])) {
     $page_robots    = 'noindex, nofollow';
     $page_canonical = '';

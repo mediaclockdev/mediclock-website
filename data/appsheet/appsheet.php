@@ -26,12 +26,14 @@
    enquiry form is the same on every page).
    ============================================================ */
 return [
-    // * false until the page is approved: it works at
+    // * false hides the page again: it works at
     //   /google-appsheet-development/ but is kept out of Google (noindex, no
     //   canonical), out of the sitemap and unlinked from the menu and footer.
-    //   At launch: set true, add it to sitemap.xml and data/shared/services.php,
-    //   and give the Zoho page's "Explore AppSheet" link its 'page'.
-    'live' => false,
+    //   Hiding it also means taking it out of sitemap.xml and
+    //   data/shared/services.php, and off the Zoho and Salesforce pages'
+    //   "Explore AppSheet" links.
+    // 'live' => false,
+    'live' => true, // public since 23 Dec 2026 (sitemap.xml, data/shared/services.php)
 
     // * Hero (the CRM hero: home-new's hero with a photo)
     'hero' => [
