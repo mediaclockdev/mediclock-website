@@ -105,6 +105,22 @@
   }
 }
 
+/* custom software banner (its own photo, 24 Dec) is a dark picture already:
+   a lighter tint on tablets and phones, or it all but disappears */
+@media (max-width: 991.98px) {
+  .hn-page.cs-page .crm-hero {
+    --hn-hero-pos: right center;
+  }
+  .hn-page.cs-page .crm-hero::before {
+    background: linear-gradient(90deg, rgba(25, 43, 51, 0.82) 0%, rgba(25, 43, 51, 0.6) 55%, rgba(25, 43, 51, 0.1) 100%);
+  }
+}
+@media (max-width: 767.98px) {
+  .hn-page.cs-page .crm-hero::before {
+    background: linear-gradient(180deg, rgba(25, 43, 51, 0.6) 0%, rgba(25, 43, 51, 0.62) 55%, rgba(25, 43, 51, 0.3) 100%);
+  }
+}
+
 /* (no longer needed: the enquiry band is light now, so dark / light alternate)
 .crm-platforms + .hn-cta {
   border-top: 1px solid rgba(255, 255, 255, 0.1);
@@ -451,9 +467,10 @@ html:not(.hn-js) .crm-deliver-item::after {
   .hn-page.salesforce-page .crm-hero {
     --hn-hero-pos: 90% center;
   }
-  /* custom software page (stand-in photo for now): the woman at the desk */
+  /* custom software page (its own photo, 24 Dec): the screens on the desk
+     (was 64%, for the stand-in photo) */
   .hn-page.cs-page .crm-hero {
-    --hn-hero-pos: 64% center;
+    --hn-hero-pos: 82% center;
   }
   .crm-hero::before {
     background: linear-gradient(180deg, rgba(25, 43, 51, 0.62) 0%, rgba(25, 43, 51, 0.78) 100%);

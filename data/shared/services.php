@@ -44,5 +44,6 @@ return [
     // live since 23 Dec 2026
     'Business Automation' => [
         ['Google AppSheet',           'google-appsheet-development'],
+        ['AI Automation',             'ai-automation-services'], // live since 24 Dec 2026
     ],
 ];

@@ -1,0 +1,645 @@
+/* ============================================================
+   ai.css — the AI Automation Services page's own sections (24 Dec, from the
+   ai.html design), in includes/sections/ai/. Fonts, heading sizes, band
+   padding and heading gaps are the site's (home-new.css), so it matches the
+   homepage and the other service pages. The rest of the page uses crm.css
+   (hero, comparison rows) and platform.css (picture panels).
+   ============================================================ */
+.ai-page :is(.ai-ov-list, .ai-build-list, .ai-resp-list, .ai-tech-row ul) {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.ai-page .hn-light {
+  --ai-line: var(--hn-line);
+  --ai-soft: var(--hn-muted);
+}
+.ai-page .hn-dark {
+  --ai-line: var(--hn-line-dark);
+  --ai-soft: var(--hn-on-dark);
+}
+/* hero: the photo's dark wall ends at the middle; a slightly smaller title
+   (9.3cqw on the AppSheet page) ends before it */
+.hn-page.appsheet-page.ai-page .crm-hero-title {
+  font-size: min(clamp(2.4rem, 5.4vw, 72px), 8.9cqw);
+}
+/* phones: the photo's bright screen is right behind the copy, so the tint is stronger */
+@media (max-width: 767.98px) {
+  .hn-page.appsheet-page.ai-page .crm-hero::before {
+    background: linear-gradient(180deg, rgba(25, 43, 51, 0.78) 0%, rgba(25, 43, 51, 0.88) 45%, rgba(25, 43, 51, 0.8) 100%);
+  }
+}
+/* the gap under every heading is the site's (26 / 22 / 18px); the picture
+   panels add their own margin on top, so it is taken off here */
+.ai-page .pf-cloud-panels {
+  margin-top: 0;
+}
+/* tablets: the intro is narrower, so each heading keeps to two lines
+   (white, then orange) and the small labels to one */
+@media (min-width: 768px) and (max-width: 991.98px) {
+  .ai-page .hn-section-head {
+    gap: 28px;
+  }
+  .ai-page .hn-section-head > p {
+    flex: 0 0 300px;
+  }
+  .ai-page.appsheet-page .hn-section-head h2 .hn-accent {
+    display: block;
+  }
+  .ai-page .hn-eyebrow {
+    white-space: nowrap;
+  }
+}
+/* phones: the longest label ("AI Technologies & Integrations") on one line */
+@media (max-width: 767.98px) {
+  .ai-page .ai-tech .hn-eyebrow {
+    gap: 8px;
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+  }
+  .ai-page .ai-tech .hn-eyebrow::before {
+    width: 22px;
+  }
+}
+/* a row's title button: its ::after covers the row, so all of it is clickable */
+.ai-row-btn {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.ai-row-btn::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.ai-row-btn:focus-visible {
+  outline: none;
+}
+.ai-row-btn:focus-visible::after {
+  outline: 3px solid var(--hn-orange);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* * Overview — two equal columns; the intro lines up with the photo below */
+.ai-ov-head,
+.ai-ov-body {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 36px;
+}
+.ai-ov-head {
+  align-items: end; /* the intro ends level with the heading, as in every band */
+  margin-bottom: 26px;
+}
+.ai-page .ai-ov-head h2 {
+  margin-top: 12px;
+  font-size: var(--hn-h2);
+  line-height: 1.15;
+}
+.ai-page .ai-ov-head > p {
+  color: var(--ai-soft);
+  font-size: 18px;
+  line-height: 1.6;
+}
+.ai-ov-list {
+  position: relative;
+  display: grid;
+  grid-auto-rows: 1fr;
+  border-top: 1px solid var(--ai-line);
+}
+.ai-ov-list::before {
+  content: "";
+  position: absolute;
+  top: -2px;
+  left: 0;
+  width: 72px;
+  height: 3px;
+  background: var(--hn-orange);
+}
+.ai-ov-list li {
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+  border-bottom: 1px solid var(--ai-line);
+}
+.ai-ov-no {
+  color: var(--hn-orange);
+  font: 800 25px / 1 var(--hn-head);
+  letter-spacing: -0.05em;
+}
+.ai-page .ai-ov-list h3 {
+  font-size: clamp(20px, 1.75vw, 25px);
+  line-height: 1.3;
+}
+.ai-ov-photo {
+  margin: 0;
+  aspect-ratio: 1.45;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--hn-mist);
+}
+.ai-ov-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* * What we build */
+.ai-build-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.07fr);
+  align-items: start;
+  gap: 62px;
+}
+.ai-build-list {
+  padding-left: 25px !important;
+  border-left: 1px solid var(--ai-line);
+}
+.ai-build-item {
+  position: relative;
+  border-bottom: 1px solid var(--ai-line);
+}
+/* the open service's orange bar, on the list's line */
+.ai-build-item::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: -26px;
+  width: 2px;
+  background: var(--hn-orange);
+  transform: scaleY(0);
+  transition: transform 0.4s var(--hn-ease);
+}
+.ai-build-item.is-active::before {
+  transform: none;
+}
+.ai-page .ai-build-item h3 {
+  font-size: clamp(18px, 1.55vw, 22px);
+  line-height: 1.3;
+}
+.ai-build-item .ai-row-btn {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) 30px;
+  align-items: center;
+  gap: 15px;
+  width: 100%;
+  min-height: 65px;
+  padding: 17px 0;
+}
+.ai-build-no {
+  color: var(--hn-orange);
+  font-size: 14px;
+  letter-spacing: 0;
+}
+.ai-build-plus {
+  position: relative;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--ai-line);
+  border-radius: 50%;
+  transition:
+    background 0.3s,
+    border-color 0.3s,
+    color 0.3s,
+    transform 0.3s;
+}
+.ai-build-plus::before,
+.ai-build-plus::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 11px;
+  height: 2px;
+  margin: -1px 0 0 -5.5px;
+  background: currentColor;
+}
+.ai-build-plus::after {
+  transform: rotate(90deg);
+}
+.ai-build-item.is-active .ai-build-plus {
+  border-color: var(--hn-orange);
+  background: var(--hn-orange);
+  color: #fff;
+  transform: rotate(45deg);
+}
+.ai-build-more {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.42s var(--hn-ease),
+    opacity 0.32s,
+    visibility 0.42s;
+}
+.is-active > .ai-build-more {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  opacity: 1;
+}
+.ai-build-in {
+  min-height: 0;
+  overflow: hidden;
+}
+.ai-page .ai-build-in p {
+  max-width: 480px;
+  margin: 0 45px 22px 43px;
+  color: var(--ai-soft);
+  font-size: 16px;
+  line-height: 1.6;
+}
+.ai-build-visual {
+  position: relative;
+  aspect-ratio: 1.23;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--hn-mist);
+}
+.ai-build-pic {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  visibility: hidden;
+  transform: scale(1.045);
+  transition:
+    opacity 0.5s ease,
+    transform 0.65s ease,
+    visibility 0.5s;
+}
+.ai-build-pic.is-active {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+/* * How an AI workflow works: now the site's "Our process" section, styled in
+   home-new.css. This page's own version (ai/flow.php), no longer used:
+.ai-flow-track {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 30px;
+  padding-top: 45px !important;
+}
+.ai-flow-track::before,
+.ai-flow-track::after {
+  content: "";
+  position: absolute;
+  top: 8px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--ai-line);
+}
+.ai-flow-track::after {
+  background: var(--hn-orange);
+  transform-origin: left top;
+  transition: transform 3.2s linear;
+}
+.ai-flow-step {
+  position: relative;
+  transition: opacity 0.4s calc(var(--ai-i) * 0.8s);
+}
+.ai-flow-step::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: -45px;
+  left: 0;
+  width: 17px;
+  height: 17px;
+  border: 3px solid var(--hn-orange);
+  border-radius: 50%;
+  background: var(--hn-orange);
+  box-shadow: 0 0 0 5px rgba(241, 90, 38, 0.1);
+  transition: all 0.3s calc(var(--ai-i) * 0.8s);
+}
+.ai-flow-no {
+  display: block;
+  color: var(--hn-orange);
+  font: 800 clamp(37px, 4vw, 54px) / 1 var(--hn-head);
+  letter-spacing: -0.06em;
+  transition: color 0.35s calc(var(--ai-i) * 0.8s);
+}
+.ai-page .ai-flow-step h3 {
+  margin: 20px 0 10px;
+  font-size: clamp(20px, 1.7vw, 24px);
+  line-height: 1.3;
+}
+.ai-page .ai-flow-step p {
+  max-width: 250px;
+  color: var(--ai-soft);
+  font-size: 16px;
+  line-height: 1.6;
+}
+.ai-flow-track.is-waiting::after {
+  transform: scaleX(0);
+  transition: none;
+}
+.ai-flow-track.is-waiting .ai-flow-step {
+  opacity: 0.6;
+}
+.ai-flow-track.is-waiting .ai-flow-step::before {
+  border-color: #899aa3;
+  background: #fff;
+  box-shadow: none;
+}
+.ai-flow-track.is-waiting .ai-flow-no {
+  color: #8e9ca3;
+}
+*/
+
+/* * AI technologies & integrations */
+.ai-tech-rows {
+  border-bottom: 1px solid var(--ai-line);
+}
+.ai-tech-row {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.4fr);
+  align-items: center;
+  gap: 40px;
+  padding: 30px 0;
+  border-top: 1px solid var(--ai-line);
+}
+.ai-page .ai-tech-row h3 {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  font-size: clamp(20px, 1.75vw, 24px);
+  line-height: 1.3;
+}
+.ai-tech-no {
+  color: var(--hn-orange);
+  font-size: 15px;
+  letter-spacing: 0;
+}
+.ai-tech-row ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.ai-tech-row li {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 54px;
+  padding: 10px 16px;
+  border: 1px solid var(--ai-line);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.03);
+  font-size: 15px;
+  font-weight: 600;
+  transition:
+    border-color 0.25s,
+    background 0.25s,
+    transform 0.25s;
+}
+.ai-tech-row li svg {
+  width: 24px;
+  height: 24px;
+  fill: none;
+  stroke: var(--hn-orange);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ai-tech-row li img {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+}
+.ai-page .ai-tech-note {
+  margin-top: 22px;
+  color: var(--ai-soft);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* * Responsible AI */
+.ai-resp-list {
+  border-bottom: 1px solid var(--ai-line);
+}
+.ai-resp-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: clamp(75px, 13%, 150px) minmax(0, 1fr) minmax(0, 1.18fr);
+  align-items: center;
+  column-gap: clamp(20px, 3vw, 44px);
+  min-height: 108px;
+  padding: 18px 0;
+  border-top: 1px solid var(--ai-line);
+  transition: padding 0.55s var(--hn-ease);
+}
+.ai-resp-item.is-active {
+  padding: 30px 0;
+}
+.ai-resp-no {
+  color: #87959c;
+  font: 500 clamp(29px, 3.5vw, 46px) / 1 var(--hn-head);
+  letter-spacing: -0.07em;
+  transition: color 0.35s;
+}
+.ai-resp-item.is-active .ai-resp-no {
+  color: var(--hn-orange);
+}
+.ai-resp-photo {
+  grid-area: 1 / 2;
+  height: 0;
+  overflow: hidden;
+  border-radius: 14px;
+  background: var(--hn-mist);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    height 0.55s var(--hn-ease),
+    opacity 0.35s,
+    visibility 0.55s;
+}
+.ai-resp-item.is-active .ai-resp-photo {
+  height: 250px;
+  opacity: 1;
+  visibility: visible;
+}
+.ai-resp-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ai-resp-copy {
+  grid-area: 1 / 3;
+}
+.ai-page .ai-resp-copy h3 {
+  font-size: clamp(22px, 2.6vw, 34px);
+  line-height: 1.18;
+}
+.ai-resp-more {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    grid-template-rows 0.45s var(--hn-ease),
+    opacity 0.4s,
+    visibility 0.45s;
+}
+.ai-resp-more > div {
+  min-height: 0;
+  overflow: hidden;
+}
+.ai-resp-item.is-active .ai-resp-more {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+}
+.ai-page .ai-resp-more p {
+  max-width: 440px;
+  padding-top: 13px;
+  color: var(--ai-soft);
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+@media (hover: hover) {
+  .ai-tech-row li:hover {
+    border-color: rgba(241, 90, 38, 0.6);
+    background: rgba(255, 255, 255, 0.07);
+    transform: translateY(-2px);
+  }
+}
+@media (max-width: 991.98px) {
+  .ai-ov-head {
+    margin-bottom: 22px;
+  }
+  .ai-build-body {
+    gap: 30px;
+  }
+  .ai-build-list {
+    padding-left: 18px !important;
+  }
+  .ai-build-item::before {
+    left: -19px;
+  }
+  .ai-build-item .ai-row-btn {
+    gap: 10px;
+  }
+  .ai-page .ai-build-in p {
+    margin: 0 20px 20px 38px;
+  }
+  .ai-build-visual {
+    position: sticky;
+    top: 96px;
+    aspect-ratio: 1;
+  }
+  .ai-resp-item.is-active .ai-resp-photo {
+    height: 200px;
+  }
+}
+@media (max-width: 767.98px) {
+  .ai-ov-head,
+  .ai-ov-body,
+  .ai-build-body,
+  .ai-tech-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .ai-ov-head {
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .ai-ov-body {
+    gap: 24px;
+  }
+  .ai-ov-list li {
+    min-height: 76px;
+  }
+  /* inside the open service (ai.js), under its text */
+  .ai-build-visual {
+    position: relative;
+    top: auto;
+    aspect-ratio: 1.3;
+  }
+  .ai-build-in .ai-build-visual {
+    margin-bottom: 22px;
+  }
+  /* (ai/flow.php, no longer used)
+  .ai-flow-track {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 26px;
+    padding: 0 0 0 46px !important;
+  }
+  .ai-flow-track::before,
+  .ai-flow-track::after {
+    top: 0;
+    left: 8px;
+    width: 2px;
+    height: 100%;
+  }
+  .ai-flow-track.is-waiting::after {
+    transform: scaleY(0);
+  }
+  .ai-flow-step::before {
+    top: 10px;
+    left: -46px;
+  }
+  .ai-page .ai-flow-step h3 {
+    margin: 10px 0 6px;
+  }
+  .ai-page .ai-flow-step p {
+    max-width: none;
+  }
+  */
+  .ai-tech-row {
+    gap: 18px;
+    padding: 24px 0;
+  }
+  .ai-tech-row ul {
+    gap: 9px;
+  }
+  .ai-tech-row li {
+    min-height: 48px;
+    padding: 8px 13px;
+  }
+  .ai-resp-item {
+    grid-template-columns: 44px minmax(0, 1fr);
+    column-gap: 12px;
+    min-height: 78px;
+  }
+  .ai-resp-item.is-active {
+    padding: 22px 0;
+  }
+  .ai-resp-no {
+    align-self: start;
+    font-size: 27px;
+  }
+  .ai-resp-copy {
+    grid-area: 1 / 2;
+  }
+  .ai-resp-photo {
+    grid-area: 2 / 1 / 3 / -1;
+  }
+  .ai-resp-item.is-active .ai-resp-photo {
+    height: 215px;
+    margin-top: 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ai-page .ai-build-item::before,
+  .ai-page :is(.ai-build-plus, .ai-build-more, .ai-build-pic, .ai-resp-item, .ai-resp-photo, .ai-resp-no, .ai-resp-more, .ai-tech-row li) {
+    transition: none;
+  }
+}

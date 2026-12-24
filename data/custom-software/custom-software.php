@@ -32,9 +32,9 @@
    Not used from the design: its form's "What do you need help with?" menu
    (the site's enquiry form is the same on every page).
 
-   PICTURES: the design's own pictures are not here yet, so the hero,
-   overview and engagement panels show STAND-INS from other pages (marked
-   below). Swap them for this page's pictures before it goes live.
+   PICTURES: the page's own since 24 Dec 2026, in
+   assets/images/pages/custom-software/ (they were stand-ins from other
+   pages; the old paths are kept commented out below).
    ============================================================ */
 return [
     // * false until the page is approved: the page works at
@@ -56,10 +56,12 @@ return [
         'cta'          => 'Book a Free Scoping Call',
         'cta_2'        => 'See What We Build',
         'cta_2_href'   => '#services',
-        // STAND-IN: the web application page's hero (1919 × 1130), until the
-        // design's hero picture is here (1920 × 1080, with a 960 × 540 copy)
-        'image'        => 'pages/web-application/hero.webp',
-        'image_sm'     => 'pages/web-application/hero.webp',
+        // the page's own picture (24 Dec), 1920 × 1080 + 960 × 540; was a
+        // stand-in, the web application page's hero:
+        // 'image'        => 'pages/web-application/hero.webp',
+        // 'image_sm'     => 'pages/web-application/hero.webp',
+        'image'        => 'pages/custom-software/hero.webp',
+        'image_sm'     => 'pages/custom-software/hero-960.webp',
     ],
 
     // * Overview -> home-new overview, first band after the hero
@@ -73,10 +75,14 @@ return [
             'Teams with a clear idea who need a reliable partner to build it.',
             'Companies that need a mobile app or portal their customers can use.',
         ],
-        // STAND-IN: the Zoho page's overview picture (1200 × 900 + 800 × 600)
-        'image'    => 'pages/zoho/overview.webp',
-        'image_sm' => 'pages/zoho/overview-800.webp',
-        'alt'      => 'Team discussing a software project around a laptop',
+        // the page's own picture (24 Dec), 1200 × 900 + 800 × 600; was a
+        // stand-in, the Zoho page's:
+        // 'image'    => 'pages/zoho/overview.webp',
+        // 'image_sm' => 'pages/zoho/overview-800.webp',
+        // 'alt'      => 'Team discussing a software project around a laptop',
+        'image'    => 'pages/custom-software/overview.webp',
+        'image_sm' => 'pages/custom-software/overview-800.webp',
+        'alt'      => 'Three colleagues planning software screens on paper around a table',
         'theme'    => 'light',
     ],
 
