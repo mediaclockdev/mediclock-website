@@ -45,8 +45,12 @@ return [
         'cta'          => 'Book a Scoping Call',
         'cta_2'        => 'Explore AppSheet',
         'cta_2_href'   => '#why-appsheet',
-        'image'        => 'pages/appsheet/hero.webp',      // 1920 × 1080
-        'image_sm'     => 'pages/appsheet/hero-960.webp',  // 960 × 540, phones
+        // 24 Dec: the wall's edge drew a line down the banner (tester); the new files
+        // are the same photo with only that edge faded out
+        // 'image'        => 'pages/appsheet/hero.webp',      // 1920 × 1080
+        'image'        => 'pages/appsheet/hero-soft.webp',      // 1920 × 1080
+        // 'image_sm'     => 'pages/appsheet/hero-960.webp',  // 960 × 540, phones
+        'image_sm'     => 'pages/appsheet/hero-soft-960.webp',  // 960 × 540, phones
     ],
 
     // * Strip at the foot of the hero

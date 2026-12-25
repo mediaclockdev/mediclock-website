@@ -40,8 +40,12 @@ return [
         'cta_2_href'   => '#what-we-build',
         // the design's own hero picture (hero-background.png), cropped a little
         // tighter: plain dark wall under the copy, the screen on the right
-        'image'        => 'pages/ai-automation/hero.webp',      // 1920 × 1080
-        'image_sm'     => 'pages/ai-automation/hero-960.webp',  // 960 × 540, phones
+        // 24 Dec: the wall's edge drew a line down the banner (tester, point 28); the new
+        // files are the same photo with only that edge faded out
+        // 'image'        => 'pages/ai-automation/hero.webp',      // 1920 × 1080
+        'image'        => 'pages/ai-automation/hero-soft.webp',      // 1920 × 1080
+        // 'image_sm'     => 'pages/ai-automation/hero-960.webp',  // 960 × 540, phones
+        'image_sm'     => 'pages/ai-automation/hero-soft-960.webp',  // 960 × 540, phones
     ],
 
     // * AI automation overview: three numbered rows beside a photo
